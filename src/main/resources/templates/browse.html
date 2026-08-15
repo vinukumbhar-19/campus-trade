@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Items — Campus Trade</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #182848;
+            --primary-mid: #4b6cb7;
+            --surface: #f5f7fb;
+            --card-bg: #ffffff;
+            --text-muted: #6c757d;
+        }
+        body {
+            background: var(--surface);
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+        .navbar {
+            background: var(--primary-dark);
+            padding: 0.75rem 0;
+        }
+        .navbar-brand {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #fff !important;
+        }
+        .btn-nav {
+            font-weight: 500;
+            padding: 0.4rem 1rem;
+            border-radius: 8px;
+        }
+        .search-bar {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            margin-bottom: 2rem;
+        }
+        .item-card {
+            background: var(--card-bg);
+            border: none;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            transition: transform 0.2s, box-shadow 0.2s;
+            height: 100%;
+        }
+        .item-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+        .item-img {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-mid));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 3rem;
+        }
+        .item-price {
+            color: var(--primary-dark);
+            font-weight: 800;
+            font-size: 1.25rem;
+        }
+        .badge-category {
+            background: var(--surface);
+            color: var(--primary-dark);
+            font-weight: 500;
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+        }
+        .btn-sell {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-mid));
+            border: none;
+            border-radius: 12px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">Campus Trade</a>
+            <div>
+                <a href="/sell" class="btn btn-light btn-sm btn-nav me-2">Sell Item</a>
+                <a href="/profile" class="btn btn-outline-light btn-sm btn-nav me-2">Profile</a>
+                <a href="/logout" class="btn btn-light btn-sm btn-nav">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        
+        <div class="search-bar">
+            <form action="/browse" method="get" class="row g-2">
+                <div class="col-md-6">
+                    <input type="text" name="search" class="form-control" placeholder="Search items..." th:value="${searchQuery}">
+                </div>
+                <div class="col-md-3">
+                    <select name="category" class="form-select">
+                        <option value="">All Categories</option>
+                        <option th:each="cat : ${categories}" th:value="${cat}" th:text="${cat}" th:selected="${cat == selectedCategory}"></option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-primary w-100">Search</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold m-0" th:text="${searchQuery} ? 'Search Results' : (${selectedCategory} ? ${selectedCategory} : 'All Items')">All Items</h2>
+            <a href="/sell" class="btn btn-sell">+ Sell Something</a>
+        </div>
+
+        <div class="row g-4">
+            <div th:if="${#lists.isEmpty(items)}" class="text-center py-5 text-muted">
+                <h4>No items found</h4>
+                <p>Be the first to <a href="/sell">list something</a>!</p>
+            </div>
+
+            <div class="col-md-6 col-lg-4 col-xl-3" th:each="item : ${items}">
+                <a th:href="@{/item/{id}(id=${item.id})}" class="text-decoration-none text-dark">
+                    <div class="item-card">
+                        <div class="item-img" th:text="${item.imageUrl} ? '' : '📦'">
+                            <img th:if="${item.imageUrl}" th:src="${item.imageUrl}" style="width:100%;height:100%;object-fit:cover;">
+                        </div>
+                        <div class="p-3">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <span class="badge-category" th:text="${item.category}">Category</span>
+                                <span class="item-price" th:text="'₹' + ${item.price}">₹0</span>
+                            </div>
+                            <h5 class="fw-bold mb-1" th:text="${item.title}">Item Title</h5>
+                            <p class="text-muted small mb-2" th:text="${item.itemCondition}">Condition</p>
+                            <p class="text-muted small mb-0" th:text="'By ' + ${item.seller.name}">Seller</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

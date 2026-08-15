@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Listings — Campus Trade</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+
+        :root {
+            --primary-dark: #182848;
+            --primary-mid: #4b6cb7;
+            --surface: #f5f7fb;
+        }
+
+        body {
+            background: var(--surface);
+            font-family: system-ui, -apple-system,
+                         "Segoe UI", Roboto, sans-serif;
+        }
+
+        .navbar {
+            background: var(--primary-dark);
+            padding: 0.75rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #fff !important;
+        }
+
+        .listing-card {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+            height: 100%;
+            transition: 0.2s;
+        }
+
+        .listing-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .item-img {
+            height: 180px;
+            background: linear-gradient(
+                135deg,
+                var(--primary-dark),
+                var(--primary-mid)
+            );
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: white;
+            font-size: 3rem;
+        }
+
+        .item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .price {
+            color: var(--primary-dark);
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .btn-edit {
+            background: var(--primary-dark);
+            color: white;
+            border-radius: 8px;
+        }
+
+        .btn-edit:hover {
+            background: var(--primary-mid);
+            color: white;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-dark">
+
+    <div class="container">
+
+        <a class="navbar-brand" href="/">
+            Campus Trade
+        </a>
+
+        <div>
+
+            <button onclick="history.back()"
+                    class="btn btn-outline-light btn-sm me-2">
+                ← Back
+            </button>
+
+            <a href="/profile"
+               class="btn btn-outline-light btn-sm me-2">
+                Profile
+            </a>
+
+            <a href="/logout"
+               class="btn btn-light btn-sm">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<div class="container py-5">
+
+
+    <!-- Header -->
+
+    <div class="d-flex
+                justify-content-between
+                align-items-center
+                mb-4
+                flex-wrap
+                gap-3">
+
+        <div>
+
+            <h1 class="fw-bold mb-1">
+                My Listings
+            </h1>
+
+            <p class="text-muted mb-0">
+                Items you have listed on Campus Trade
+            </p>
+
+        </div>
+
+
+        <a href="/sell"
+           class="btn btn-primary">
+            + Sell Item
+        </a>
+
+    </div>
+
+
+    <!-- Success -->
+
+    <div th:if="${success}"
+         class="alert alert-success">
+
+        <span th:text="${success}">
+            Success
+        </span>
+
+    </div>
+
+
+    <!-- Error -->
+
+    <div th:if="${error}"
+         class="alert alert-danger">
+
+        <span th:text="${error}">
+            Error
+        </span>
+
+    </div>
+
+
+    <!-- Empty -->
+
+    <div th:if="${#lists.isEmpty(items)}"
+         class="text-center py-5">
+
+        <div style="font-size: 4rem;">
+            📦
+        </div>
+
+        <h4 class="fw-bold mt-3">
+            No listings yet
+        </h4>
+
+        <p class="text-muted">
+            You haven't listed any items.
+        </p>
+
+        <a href="/sell"
+           class="btn btn-primary">
+            List Your First Item
+        </a>
+
+    </div>
+
+
+    <!-- Listings -->
+
+    <div class="row g-4"
+         th:unless="${#lists.isEmpty(items)}">
+
+
+        <div class="col-md-6 col-lg-4"
+             th:each="item : ${items}">
+
+
+            <div class="listing-card">
+
+
+                <!-- Image -->
+
+                <div class="item-img">
+
+                    <span th:if="${item.imageUrl == null or item.imageUrl.isBlank()}">
+                        📦
+                    </span>
+
+                    <img th:if="${item.imageUrl != null and !item.imageUrl.isBlank()}"
+                         th:src="${item.imageUrl}"
+                         th:alt="${item.title}">
+
+                </div>
+
+
+                <div class="p-3">
+
+
+                    <!-- Category -->
+
+                    <span class="badge bg-light text-dark mb-2"
+                          th:text="${item.category}">
+                        Category
+                    </span>
+
+
+                    <!-- Title -->
+
+                    <h5 class="fw-bold"
+                        th:text="${item.title}">
+                        Item Title
+                    </h5>
+
+
+                    <!-- Price -->
+
+                    <div class="price mb-2"
+                         th:text="'₹' + ${item.price}">
+                        ₹0
+                    </div>
+
+
+                    <!-- Condition -->
+
+                    <p class="text-muted small mb-3"
+                       th:text="${item.itemCondition}">
+                        Condition
+                    </p>
+
+
+                    <!-- Buttons -->
+
+                    <div class="d-flex gap-2">
+
+
+                        <!-- View -->
+
+                        <a th:href="@{/item/{id}(id=${item.id})}"
+                           class="btn btn-outline-primary btn-sm flex-grow-1">
+                            View
+                        </a>
+
+
+                        <!-- Edit -->
+
+                        <a th:href="@{/item/{id}/edit(id=${item.id})}"
+                           class="btn btn-edit btn-sm">
+                            Edit
+                        </a>
+
+
+                        <!-- Delete -->
+
+                        <form th:action="@{/item/{id}/delete(id=${item.id})}"
+                              method="post"
+                              onsubmit="return confirm('Delete this listing?');">
+
+                            <button type="submit"
+                                    class="btn btn-outline-danger btn-sm">
+                                Delete
+                            </button>
+
+                        </form>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</body>
+
+</html>
