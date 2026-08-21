@@ -23,12 +23,14 @@ public class Item {
     @Column(nullable = false, length = 50)
     private String category;
 
-    // CHANGED: "condition" is SQL reserved keyword
     @Column(name = "item_condition", nullable = false, length = 50)
     private String itemCondition;
 
     @Column(name = "image_url", length = 500)
     private String imageUrl;
+
+   @Column(length = 20)
+    private String status = "AVAILABLE";
 
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "seller_id", nullable = false)
@@ -39,9 +41,9 @@ public class Item {
 
     public Item() {
         this.createdAt = LocalDateTime.now();
+        this.status = "AVAILABLE";
     }
 
-    // Getters & Setters
     public Long getId() {
         return id;
     }
@@ -96,6 +98,14 @@ public class Item {
 
     public void setImageUrl(String imageUrl) {
         this.imageUrl = imageUrl;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 
     public User getSeller() {

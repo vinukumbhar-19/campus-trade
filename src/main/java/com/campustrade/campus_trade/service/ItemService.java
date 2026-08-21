@@ -20,40 +20,67 @@ public class ItemService {
     }
 
     public Item createItem(Item item) {
+
+        if (item.getStatus() == null ||
+                item.getStatus().isBlank()) {
+
+            item.setStatus("AVAILABLE");
+        }
+
         return itemRepository.save(item);
     }
 
     public List<Item> getAllItems() {
-        return itemRepository.findAllByOrderByCreatedAtDesc();
+
+        return itemRepository
+                .findByStatusIgnoreCaseOrderByCreatedAtDesc(
+                        "AVAILABLE"
+                );
+    }
+
+    public List<Item> getAllItemsIncludingSold() {
+
+        return itemRepository
+                .findAllByOrderByCreatedAtDesc();
     }
 
     public Item getItemById(Long id) {
+
         return itemRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Item not found."));
+                .orElseThrow(() ->
+                        new IllegalArgumentException(
+                                "Item not found."
+                        )
+                );
     }
 
     public List<Item> getItemsBySeller(User seller) {
+
         return itemRepository.findBySeller(seller);
     }
 
     public List<Item> searchByCategory(String category) {
-        return itemRepository.findByCategoryIgnoreCase(category);
+
+        return itemRepository.findByCategoryIgnoreCase(
+                category
+        );
     }
 
     public List<Item> searchByKeyword(String keyword) {
-        return itemRepository.findByTitleContainingIgnoreCase(keyword);
+
+        return itemRepository.findByTitleContainingIgnoreCase(
+                keyword
+        );
     }
 
-    // ---------- Update Item ----------
-
-    public Item updateItem(Long id, Item updatedItem, User currentUser) {
+    public Item updateItem(
+            Long id,
+            Item updatedItem,
+            User currentUser) {
 
         Item item = getItemById(id);
 
-        if (!item.getSeller().getId().equals(currentUser.getId())) {
-            throw new IllegalArgumentException(
-                    "You can only edit your own items.");
-        }
+        checkOwnership(item, currentUser);
 
         item.setTitle(updatedItem.getTitle());
         item.setDescription(updatedItem.getDescription());
@@ -62,20 +89,68 @@ public class ItemService {
         item.setItemCondition(updatedItem.getItemCondition());
         item.setImageUrl(updatedItem.getImageUrl());
 
+        /*
+         * Keep the existing status.
+         */
+        if (item.getStatus() == null ||
+                item.getStatus().isBlank()) {
+
+            item.setStatus("AVAILABLE");
+        }
+
         return itemRepository.save(item);
     }
 
-    // ---------- Delete Item ----------
-
-    public void deleteItem(Long id, User currentUser) {
+    public void markAsSold(
+            Long id,
+            User currentUser) {
 
         Item item = getItemById(id);
 
-        if (!item.getSeller().getId().equals(currentUser.getId())) {
-            throw new IllegalArgumentException(
-                    "You can only delete your own items.");
-        }
+        checkOwnership(item, currentUser);
+
+        item.setStatus("SOLD");
+
+        itemRepository.save(item);
+    }
+
+    public void markAsAvailable(
+            Long id,
+            User currentUser) {
+
+        Item item = getItemById(id);
+
+        checkOwnership(item, currentUser);
+
+        item.setStatus("AVAILABLE");
+
+        itemRepository.save(item);
+    }
+
+    public void deleteItem(
+            Long id,
+            User currentUser) {
+
+        Item item = getItemById(id);
+
+        checkOwnership(item, currentUser);
 
         itemRepository.delete(item);
+    }
+
+    private void checkOwnership(
+            Item item,
+            User currentUser) {
+
+        if (item.getSeller() == null ||
+                currentUser == null ||
+                !item.getSeller()
+                        .getId()
+                        .equals(currentUser.getId())) {
+
+            throw new IllegalArgumentException(
+                    "You can only modify your own items."
+            );
+        }
     }
 }

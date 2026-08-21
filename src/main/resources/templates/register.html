@@ -1,242 +1,996 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title>Register — Campus Trade</title>
-    <meta name="description" content="Create your free Campus Trade account to start buying, selling, and trading with students.">
-    
-    <link rel="preconnect" href="https://cdn.jsdelivr.net">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Register | Campus Trade</title>
+
+    <meta
+        name="description"
+        content="Create your Campus Trade account and start buying, selling and trading with students.">
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+
     <style>
+
+        /* =====================================================
+           CAMPUS TRADE THEME
+        ====================================================== */
+
         :root {
-            --primary: #182848;
-            --primary-mid: #4b6cb7;
-            --surface: #f5f7fb;
-            --radius: 18px;
-            --shadow: 0 8px 30px rgba(24, 40, 72, 0.1);
+
+            --primary-dark: #071A2B;
+            --primary-mid: #0D3B5C;
+            --primary-blue: #168AAD;
+            --primary-teal: #00C2B8;
+            --accent: #5DEDE4;
+
+            --background: #071A2B;
+            --card-bg: #102F47;
+            --input-bg: #0B263D;
+
+            --text-main: #EAF4F4;
+            --text-secondary: #A9C0D0;
+            --text-light: #7895A8;
+
+            --border: rgba(255,255,255,0.09);
+
+            --danger: #FF5C70;
+            --success: #35D49A;
+
+            --shadow:
+                0 25px 70px rgba(0,0,0,0.35);
+
+            --transition:
+                0.25s cubic-bezier(0.4,0,0.2,1);
         }
 
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --surface: #0f172a;
-            }
-            body {
-                background: var(--surface);
-                color: #e2e8f0;
-            }
-            .auth-box {
-                background: #1e293b;
-                color: #e2e8f0;
-            }
-            .form-control {
-                background: #334155;
-                border-color: #475569;
-                color: #e2e8f0;
-            }
-            .form-control:focus {
-                background: #334155;
-                border-color: var(--primary-mid);
-                color: #e2e8f0;
-                box-shadow: 0 0 0 0.25rem rgba(75, 108, 183, 0.25);
-            }
-            .text-muted {
-                color: #94a3b8 !important;
-            }
-        }
+
+        /* =====================================================
+           RESET
+        ====================================================== */
 
         * {
+            margin: 0;
+            padding: 0;
             box-sizing: border-box;
         }
 
-        body {
-            background: var(--surface);
-            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding: 1.5rem;
+
+        html {
+            scroll-behavior: smooth;
         }
+
+
+        body {
+
+            min-height: 100vh;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            padding:
+                30px 15px;
+
+            background:
+
+                radial-gradient(
+                    circle at 10% 10%,
+                    rgba(0,194,184,0.08),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 90% 80%,
+                    rgba(22,138,173,0.08),
+                    transparent 30%
+                ),
+
+                var(--background);
+
+            color:
+                var(--text-main);
+
+            font-family:
+                Inter,
+                system-ui,
+                -apple-system,
+                "Segoe UI",
+                Roboto,
+                Arial,
+                sans-serif;
+
+            line-height:
+                1.6;
+
+            -webkit-font-smoothing:
+                antialiased;
+        }
+
+
+        a {
+            text-decoration:
+                none;
+        }
+
+
+        /* =====================================================
+           MAIN
+        ====================================================== */
+
+        .register-container {
+
+            width:
+                100%;
+
+            max-width:
+                470px;
+
+            margin:
+                auto;
+        }
+
+
+        /* =====================================================
+           REGISTER CARD
+        ====================================================== */
 
         .auth-box {
-            width: 100%;
-            max-width: 440px;
-            margin: 0 auto;
-            padding: clamp(1.5rem, 5vw, 2.5rem);
-            background: #fff;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
+
+            width:
+                100%;
+
+            background:
+                var(--card-bg);
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                28px;
+
+            padding:
+                38px;
+
+            box-shadow:
+                var(--shadow);
+
+            position:
+                relative;
+
+            overflow:
+                hidden;
         }
+
+
+        .auth-box::before {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            width:
+                280px;
+
+            height:
+                280px;
+
+            border-radius:
+                50%;
+
+            background:
+                rgba(0,194,184,0.05);
+
+            top:
+                -170px;
+
+            right:
+                -100px;
+
+            pointer-events:
+                none;
+        }
+
+
+        .auth-box::after {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            width:
+                220px;
+
+            height:
+                220px;
+
+            border-radius:
+                50%;
+
+            background:
+                rgba(22,138,173,0.05);
+
+            bottom:
+                -150px;
+
+            left:
+                -100px;
+
+            pointer-events:
+                none;
+        }
+
+
+        /* =====================================================
+           HEADER
+        ====================================================== */
 
         .auth-header {
-            text-align: center;
-            margin-bottom: 1.75rem;
+
+            text-align:
+                center;
+
+            margin-bottom:
+                28px;
+
+            position:
+                relative;
+
+            z-index:
+                2;
         }
+
+
+        .brand-icon {
+
+            width:
+                66px;
+
+            height:
+                66px;
+
+            margin:
+                0 auto 17px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            border-radius:
+                19px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--primary-teal),
+                    var(--primary-blue)
+                );
+
+            color:
+                #FFFFFF;
+
+            font-size:
+                28px;
+
+            box-shadow:
+                0 10px 28px
+                rgba(0,194,184,0.20);
+        }
+
 
         .auth-header h1 {
-            font-size: 1.75rem;
-            font-weight: 800;
-            color: var(--primary);
-            margin-bottom: 0.25rem;
-            letter-spacing: -0.02em;
+
+            font-size:
+                clamp(1.7rem,4vw,2.15rem);
+
+            font-weight:
+                800;
+
+            color:
+                var(--text-main);
+
+            letter-spacing:
+                -0.7px;
+
+            margin-bottom:
+                5px;
         }
+
 
         .auth-header p {
-            color: #6c757d;
-            margin: 0;
+
+            color:
+                var(--text-secondary);
+
+            font-size:
+                13px;
+
+            margin:
+                0;
         }
 
-        /* Floating labels for accessibility + aesthetics */
-        .form-floating {
-            margin-bottom: 1rem;
+
+        /* =====================================================
+           FORM
+        ====================================================== */
+
+        .register-form {
+
+            position:
+                relative;
+
+            z-index:
+                2;
         }
+
+
+        .form-floating {
+
+            margin-bottom:
+                16px;
+        }
+
 
         .form-floating > .form-control {
-            border-radius: 12px;
-            border: 1.5px solid #dee2e6;
-            height: calc(3.5rem + 2px);
-            line-height: 1.25;
+
+            height:
+                58px;
+
+            background:
+                var(--input-bg);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.10);
+
+            border-radius:
+                12px;
+
+            color:
+                var(--text-main);
+
+            padding:
+                1rem 1rem;
+
+            font-size:
+                13px;
+
+            transition:
+                var(--transition);
         }
+
+
+        .form-floating > .form-control::placeholder {
+
+            color:
+                transparent;
+        }
+
 
         .form-floating > .form-control:focus {
-            border-color: var(--primary-mid);
-            box-shadow: 0 0 0 0.2rem rgba(75, 108, 183, 0.15);
+
+            background:
+                var(--input-bg);
+
+            color:
+                #FFFFFF;
+
+            border-color:
+                var(--primary-teal);
+
+            box-shadow:
+                0 0 0 3px
+                rgba(0,194,184,0.10);
+
+            outline:
+                none;
         }
+
 
         .form-floating > label {
-            color: #6c757d;
-            padding-left: 1rem;
+
+            color:
+                var(--text-light);
+
+            padding:
+                1rem;
         }
 
-        /* Password wrapper */
-        .password-wrap {
-            position: relative;
+
+        .form-floating > .form-control:focus ~ label,
+        .form-floating > .form-control:not(:placeholder-shown) ~ label {
+
+            color:
+                var(--accent);
         }
+
+
+        /* =====================================================
+           PASSWORD
+        ====================================================== */
+
+        .password-wrap {
+
+            position:
+                relative;
+        }
+
 
         .password-wrap .form-control {
-            padding-right: 3rem;
+
+            padding-right:
+                50px;
         }
+
 
         .btn-toggle-password {
-            position: absolute;
-            right: 0.75rem;
-            top: 50%;
-            transform: translateY(-50%);
-            background: none;
-            border: none;
-            color: #6c757d;
-            cursor: pointer;
-            padding: 0.25rem;
-            z-index: 5;
+
+            position:
+                absolute;
+
+            right:
+                10px;
+
+            top:
+                50%;
+
+            transform:
+                translateY(-50%);
+
+            width:
+                34px;
+
+            height:
+                34px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            background:
+                transparent;
+
+            border:
+                none;
+
+            color:
+                var(--text-light);
+
+            border-radius:
+                8px;
+
+            cursor:
+                pointer;
+
+            z-index:
+                10;
+
+            transition:
+                var(--transition);
         }
+
+
+        .btn-toggle-password:hover {
+
+            background:
+                rgba(255,255,255,0.06);
+
+            color:
+                var(--accent);
+        }
+
 
         .btn-toggle-password:focus-visible {
-            outline: 2px solid var(--primary-mid);
-            outline-offset: 2px;
-            border-radius: 4px;
+
+            outline:
+                2px solid
+                var(--primary-teal);
+
+            outline-offset:
+                2px;
         }
+
+
+        /* =====================================================
+           PASSWORD STRENGTH
+        ====================================================== */
+
+        .password-strength {
+
+            display:
+                none;
+
+            margin:
+                -5px 0 15px;
+
+            font-size:
+                10px;
+        }
+
+
+        .strength-bars {
+
+            display:
+                flex;
+
+            gap:
+                4px;
+
+            margin-top:
+                5px;
+        }
+
+
+        .strength-bar {
+
+            height:
+                4px;
+
+            flex:
+                1;
+
+            border-radius:
+                10px;
+
+            background:
+                rgba(255,255,255,0.10);
+
+            transition:
+                var(--transition);
+        }
+
+
+        .strength-text {
+
+            color:
+                var(--text-light);
+
+            margin-top:
+                4px;
+
+            display:
+                block;
+        }
+
+
+        /* =====================================================
+           VALIDATION
+        ====================================================== */
+
+        .invalid-feedback {
+
+            color:
+                #FF8795;
+
+            font-size:
+                11px;
+
+            margin-top:
+                5px;
+        }
+
+
+        .was-validated
+        .form-control:invalid {
+
+            border-color:
+                var(--danger);
+        }
+
+
+        .was-validated
+        .form-control:valid {
+
+            border-color:
+                rgba(53,212,154,0.45);
+        }
+
+
+        /* =====================================================
+           SUBMIT
+        ====================================================== */
 
         .btn-submit {
-            background: linear-gradient(135deg, var(--primary), var(--primary-mid));
-            border: none;
-            border-radius: 12px;
-            padding: 0.85rem;
-            font-weight: 600;
-            font-size: 1rem;
-            transition: all 0.2s ease;
-            margin-top: 0.5rem;
+
+            width:
+                100%;
+
+            border:
+                none;
+
+            border-radius:
+                12px;
+
+            padding:
+                13px;
+
+            margin-top:
+                5px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--primary-teal),
+                    var(--primary-blue)
+                );
+
+            color:
+                #FFFFFF;
+
+            font-size:
+                14px;
+
+            font-weight:
+                700;
+
+            transition:
+                var(--transition);
+
+            box-shadow:
+                0 7px 22px
+                rgba(0,194,184,0.18);
         }
+
 
         .btn-submit:hover:not(:disabled) {
-            transform: translateY(-1px);
-            box-shadow: 0 6px 20px rgba(24, 40, 72, 0.25);
+
+            color:
+                #FFFFFF;
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 12px 30px
+                rgba(0,194,184,0.30);
         }
 
-        .btn-submit:focus-visible {
-            outline: 3px solid rgba(75, 108, 183, 0.4);
-            outline-offset: 2px;
+
+        .btn-submit:active:not(:disabled) {
+
+            transform:
+                translateY(0);
         }
+
 
         .btn-submit:disabled {
-            opacity: 0.7;
-            cursor: not-allowed;
+
+            opacity:
+                0.7;
+
+            cursor:
+                not-allowed;
         }
 
-        /* Spinner inside button */
-        .btn-submit .spinner-border {
-            width: 1rem;
-            height: 1rem;
-            border-width: 0.15em;
-            vertical-align: middle;
-            margin-right: 0.5rem;
+
+        .spinner-border {
+
+            width:
+                15px;
+
+            height:
+                15px;
+
+            border-width:
+                2px;
+
+            margin-right:
+                7px;
+
+            vertical-align:
+                -2px;
         }
 
-        .auth-footer {
-            text-align: center;
-            margin-top: 1.5rem;
-            font-size: 0.95rem;
-        }
 
-        .auth-footer a {
-            color: var(--primary-mid);
-            font-weight: 600;
-            text-decoration: none;
-        }
-
-        .auth-footer a:hover {
-            text-decoration: underline;
-        }
+        /* =====================================================
+           TERMS
+        ====================================================== */
 
         .terms-note {
-            font-size: 0.8rem;
-            color: #6c757d;
-            text-align: center;
-            margin-top: 1rem;
-            line-height: 1.5;
+
+            color:
+                var(--text-light);
+
+            text-align:
+                center;
+
+            font-size:
+                10px;
+
+            line-height:
+                1.6;
+
+            margin:
+                18px 5px 0;
         }
+
 
         .terms-note a {
-            color: var(--primary-mid);
-            text-decoration: none;
+
+            color:
+                var(--accent);
+
+            font-weight:
+                600;
+
         }
+
 
         .terms-note a:hover {
-            text-decoration: underline;
+
+            color:
+                #FFFFFF;
+
         }
 
-        /* Validation feedback */
-        .invalid-feedback {
-            font-size: 0.875rem;
+
+        /* =====================================================
+           LOGIN FOOTER
+        ====================================================== */
+
+        .auth-footer {
+
+            text-align:
+                center;
+
+            margin:
+                22px 0 0;
+
+            padding-top:
+                20px;
+
+            border-top:
+                1px solid
+                rgba(255,255,255,0.07);
+
+            color:
+                var(--text-secondary);
+
+            font-size:
+                12px;
         }
 
-        /* Reduced motion */
-        @media (prefers-reduced-motion: reduce) {
-            * {
-                transition: none !important;
+
+        .auth-footer a {
+
+            color:
+                var(--accent);
+
+            font-weight:
+                700;
+        }
+
+
+        .auth-footer a:hover {
+
+            color:
+                #FFFFFF;
+        }
+
+
+        /* =====================================================
+           BACK TO HOME
+        ====================================================== */
+
+        .home-link {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            gap:
+                6px;
+
+            margin-top:
+                18px;
+
+            color:
+                var(--text-light);
+
+            font-size:
+                11px;
+
+            font-weight:
+                600;
+
+            transition:
+                var(--transition);
+        }
+
+
+        .home-link:hover {
+
+            color:
+                var(--accent);
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ====================================================== */
+
+        @media (max-width: 500px) {
+
+            body {
+
+                padding:
+                    20px 12px;
             }
+
+
+            .auth-box {
+
+                padding:
+                    28px 20px;
+
+                border-radius:
+                    22px;
+            }
+
+
+            .brand-icon {
+
+                width:
+                    58px;
+
+                height:
+                    58px;
+
+                font-size:
+                    24px;
+            }
+
+
+            .auth-header h1 {
+
+                font-size:
+                    1.65rem;
+            }
+
         }
+
+
+        @media (max-width: 360px) {
+
+            .auth-box {
+
+                padding:
+                    24px 16px;
+            }
+
+
+            .auth-header h1 {
+
+                font-size:
+                    1.5rem;
+            }
+
+        }
+
+
+        /* =====================================================
+           REDUCED MOTION
+        ====================================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+
+                transition:
+                    none !important;
+
+                animation:
+                    none !important;
+            }
+
+        }
+
     </style>
+
 </head>
+
 
 <body>
 
-<main class="w-100">
+
+<main class="register-container">
+
+
+    <!-- =====================================================
+         REGISTER CARD
+    ====================================================== -->
+
     <div class="auth-box">
 
+
+        <!-- =================================================
+             HEADER
+        ================================================== -->
+
         <div class="auth-header">
-            <h1>Create Account</h1>
-            <p>Join Campus Trade today</p>
+
+
+            <div class="brand-icon">
+
+                <i class="bi bi-person-plus-fill"></i>
+
+            </div>
+
+
+            <h1>
+                Create Account
+            </h1>
+
+
+            <p>
+                Join Campus Trade today
+            </p>
+
         </div>
 
-        <form action="/register" method="post" novalidate>
 
-            <!-- CSRF token (replace with your framework's token) -->
-            <input type="hidden" name="csrf_token" value="GENERATE_ON_SERVER">
 
-            <!-- Name -->
+        <!-- =================================================
+             REGISTER FORM
+        ================================================== -->
+
+        <form
+            action="/register"
+            method="post"
+            class="register-form"
+            id="registerForm"
+            novalidate>
+
+
+            <!-- =============================================
+                 NAME
+            ============================================== -->
+
             <div class="form-floating">
+
                 <input
                     type="text"
                     id="fullName"
@@ -244,29 +998,70 @@
                     class="form-control"
                     placeholder="Full Name"
                     autocomplete="name"
-                    required
                     minlength="2"
-                    maxlength="100">
-                <label for="fullName">Full Name</label>
-                <div class="invalid-feedback">Please enter your full name.</div>
+                    maxlength="100"
+                    required>
+
+                <label for="fullName">
+
+                    <i class="bi bi-person me-1"></i>
+
+                    Full Name
+
+                </label>
+
+
+                <div class="invalid-feedback">
+
+                    Please enter your full name.
+
+                </div>
+
             </div>
 
-            <!-- Email -->
+
+
+            <!-- =============================================
+                 EMAIL
+            ============================================== -->
+
             <div class="form-floating">
+
                 <input
                     type="email"
                     id="email"
                     name="email"
                     class="form-control"
-                    placeholder="Email"
+                    placeholder="Email address"
                     autocomplete="email"
                     required>
-                <label for="email">Email address</label>
-                <div class="invalid-feedback">Please enter a valid email address.</div>
+
+                <label for="email">
+
+                    <i class="bi bi-envelope me-1"></i>
+
+                    Email Address
+
+                </label>
+
+
+                <div class="invalid-feedback">
+
+                    Please enter a valid email address.
+
+                </div>
+
             </div>
 
-            <!-- Password -->
+
+
+            <!-- =============================================
+                 PASSWORD
+            ============================================== -->
+
             <div class="form-floating password-wrap">
+
+
                 <input
                     type="password"
                     id="password"
@@ -274,77 +1069,479 @@
                     class="form-control"
                     placeholder="Password"
                     autocomplete="new-password"
-                    required
                     minlength="8"
+                    required
                     aria-describedby="passwordHelp">
-                <label for="password">Password</label>
+
+
+                <label for="password">
+
+                    <i class="bi bi-lock me-1"></i>
+
+                    Password
+
+                </label>
+
+
+                <!-- PASSWORD TOGGLE -->
+
                 <button
                     type="button"
                     class="btn-toggle-password"
+                    id="togglePasswordBtn"
                     aria-label="Show password"
+                    aria-pressed="false"
                     onclick="togglePassword()">
-                    <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
-                        <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/>
-                        <path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8zm8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/>
-                    </svg>
+
+
+                    <i
+                        class="bi bi-eye"
+                        id="eyeIcon">
+                    </i>
+
+
                 </button>
-                <div class="invalid-feedback">Password must be at least 8 characters.</div>
+
+
+                <div class="invalid-feedback">
+
+                    Password must be at least 8 characters.
+
+                </div>
+
             </div>
 
-            <button type="submit" class="btn btn-primary w-100 btn-submit" id="submitBtn">
-                <span class="btn-text">Create Account</span>
+
+
+            <!-- =============================================
+                 PASSWORD STRENGTH
+            ============================================== -->
+
+            <div
+                class="password-strength"
+                id="passwordStrength">
+
+                <div class="strength-bars">
+
+                    <div class="strength-bar"
+                         id="bar1"></div>
+
+                    <div class="strength-bar"
+                         id="bar2"></div>
+
+                    <div class="strength-bar"
+                         id="bar3"></div>
+
+                    <div class="strength-bar"
+                         id="bar4"></div>
+
+                </div>
+
+
+                <span
+                    class="strength-text"
+                    id="strengthText">
+
+                    Password strength
+
+                </span>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 SUBMIT
+            ================================================== -->
+
+            <button
+                type="submit"
+                class="btn-submit"
+                id="submitBtn">
+
+
+                <span
+                    class="btn-text"
+                    id="btnText">
+
+                    <i class="bi bi-person-plus-fill me-1"></i>
+
+                    Create Account
+
+                </span>
+
+
             </button>
+
 
         </form>
 
+
+
+        <!-- =================================================
+             TERMS
+        ================================================== -->
+
         <p class="terms-note">
-            By registering, you agree to our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.
+
+            By creating an account, you agree to our
+
+            <a href="/terms">
+                Terms
+            </a>
+
+            and
+
+            <a href="/privacy">
+                Privacy Policy
+            </a>.
+
         </p>
+
+
+
+        <!-- =================================================
+             LOGIN
+        ================================================== -->
 
         <p class="auth-footer">
-            Already have an account? <a href="/login">Log in</a>
+
+            Already have an account?
+
+            <a href="/login">
+                Log in
+            </a>
+
         </p>
 
+
+
+        <!-- =================================================
+             HOME
+        ================================================== -->
+
+        <a
+            href="/"
+            class="home-link">
+
+            <i class="bi bi-arrow-left"></i>
+
+            Back to Campus Trade
+
+        </a>
+
     </div>
+
 </main>
 
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================== -->
+
 <script>
-    // Toggle password visibility
+
+
+    /* =====================================================
+       PASSWORD VISIBILITY
+    ====================================================== */
+
     function togglePassword() {
-        const input = document.getElementById('password');
-        const icon = document.getElementById('eyeIcon');
-        const isHidden = input.type === 'password';
 
-        input.type = isHidden ? 'text' : 'password';
+        const input =
+            document.getElementById("password");
 
-        // Update icon (eye / eye-slash)
-        if (isHidden) {
-            icon.innerHTML = '<path d="M13.359 11.238C15.06 9.72 16 8 16 8s-3-5.5-8-5.5a7.028 7.028 0 0 0-2.79.588l.77.771A5.944 5.944 0 0 1 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.134 13.134 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755-.165.165-.337.328-.517.486l.708.709z"/><path d="M11.297 9.176a3.5 3.5 0 0 0-4.474-4.474l.823.823a2.5 2.5 0 0 1 2.829 2.829l.822.822zm-2.943 1.299.822.822a3.5 3.5 0 0 1-4.474-4.474l.823.823a2.5 2.5 0 0 0 2.829 2.829z"/><path d="M3.35 5.47c-.18.16-.353.322-.518.487A13.134 13.134 0 0 0 1.172 8l.195.288c.335.48.83 1.12 1.465 1.755C4.121 11.332 5.881 12.5 8 12.5c.716 0 1.39-.133 2.02-.36l.77.772A7.029 7.029 0 0 1 8 13.5C3 13.5 0 8 0 8s.939-1.721 2.641-3.238l.708.709zm10.296 8.884-12-12 .708-.708 12 12-.708.708z"/>';
+        const icon =
+            document.getElementById("eyeIcon");
+
+        const button =
+            document.getElementById(
+                "togglePasswordBtn"
+            );
+
+
+        const isPassword =
+            input.type === "password";
+
+
+        input.type =
+            isPassword ? "text" : "password";
+
+
+        if (isPassword) {
+
+            icon.className =
+                "bi bi-eye-slash";
+
+            button.setAttribute(
+                "aria-label",
+                "Hide password"
+            );
+
+            button.setAttribute(
+                "aria-pressed",
+                "true"
+            );
+
         } else {
-            icon.innerHTML = '<path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/><path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8zm8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/>';
+
+            icon.className =
+                "bi bi-eye";
+
+            button.setAttribute(
+                "aria-label",
+                "Show password"
+            );
+
+            button.setAttribute(
+                "aria-pressed",
+                "false"
+            );
+
         }
+
     }
 
-    // Bootstrap validation + loading state
-    (function () {
-        'use strict';
-        const form = document.querySelector('form');
-        const btn = document.getElementById('submitBtn');
-        const btnText = btn.querySelector('.btn-text');
 
-        form.addEventListener('submit', function (event) {
-            if (!form.checkValidity()) {
-                event.preventDefault();
-                event.stopPropagation();
-            } else {
-                // Show loading state
-                btn.disabled = true;
-                btnText.innerHTML = '<span class="spinner-border" role="status" aria-hidden="true"></span> Creating account...';
+
+    /* =====================================================
+       PASSWORD STRENGTH
+    ====================================================== */
+
+    const password =
+        document.getElementById("password");
+
+    const strengthBox =
+        document.getElementById(
+            "passwordStrength"
+        );
+
+    const strengthText =
+        document.getElementById(
+            "strengthText"
+        );
+
+
+    const bars = [
+
+        document.getElementById("bar1"),
+
+        document.getElementById("bar2"),
+
+        document.getElementById("bar3"),
+
+        document.getElementById("bar4")
+
+    ];
+
+
+    password.addEventListener(
+        "input",
+        function () {
+
+
+            const value =
+                password.value;
+
+
+            if (value.length === 0) {
+
+                strengthBox.style.display =
+                    "none";
+
+                return;
+
             }
-            form.classList.add('was-validated');
-        }, false);
-    })();
+
+
+            strengthBox.style.display =
+                "block";
+
+
+            let strength =
+                0;
+
+
+            /* Length */
+
+            if (value.length >= 8) {
+                strength++;
+            }
+
+
+            /* Lowercase */
+
+            if (/[a-z]/.test(value)) {
+                strength++;
+            }
+
+
+            /* Uppercase */
+
+            if (/[A-Z]/.test(value)) {
+                strength++;
+            }
+
+
+            /* Number / special character */
+
+            if (
+                /[0-9]/.test(value) ||
+                /[^A-Za-z0-9]/.test(value)
+            ) {
+
+                strength++;
+
+            }
+
+
+            bars.forEach(
+                function (bar, index) {
+
+                    if (index < strength) {
+
+                        if (strength <= 1) {
+
+                            bar.style.background =
+                                "#FF5C70";
+
+                        } else if (strength === 2) {
+
+                            bar.style.background =
+                                "#FFB454";
+
+                        } else if (strength === 3) {
+
+                            bar.style.background =
+                                "#35D49A";
+
+                        } else {
+
+                            bar.style.background =
+                                "#00C2B8";
+
+                        }
+
+                    } else {
+
+                        bar.style.background =
+                            "rgba(255,255,255,0.10)";
+
+                    }
+
+                }
+            );
+
+
+            if (strength <= 1) {
+
+                strengthText.textContent =
+                    "Weak password";
+
+                strengthText.style.color =
+                    "#FF8795";
+
+            } else if (strength === 2) {
+
+                strengthText.textContent =
+                    "Fair password";
+
+                strengthText.style.color =
+                    "#FFB454";
+
+            } else if (strength === 3) {
+
+                strengthText.textContent =
+                    "Good password";
+
+                strengthText.style.color =
+                    "#35D49A";
+
+            } else {
+
+                strengthText.textContent =
+                    "Strong password";
+
+                strengthText.style.color =
+                    "#5DEDE4";
+
+            }
+
+        }
+    );
+
+
+
+    /* =====================================================
+       FORM VALIDATION
+    ====================================================== */
+
+    const form =
+        document.getElementById(
+            "registerForm"
+        );
+
+
+    const submitButton =
+        document.getElementById(
+            "submitBtn"
+        );
+
+
+    const buttonText =
+        document.getElementById(
+            "btnText"
+        );
+
+
+    form.addEventListener(
+        "submit",
+        function (event) {
+
+
+            if (!form.checkValidity()) {
+
+                event.preventDefault();
+
+                event.stopPropagation();
+
+                form.classList.add(
+                    "was-validated"
+                );
+
+                return;
+
+            }
+
+
+            /* Disable button */
+
+            submitButton.disabled =
+                true;
+
+
+            buttonText.innerHTML =
+
+                '<span class="spinner-border" ' +
+                'role="status" ' +
+                'aria-hidden="true"></span>' +
+
+                ' Creating account...';
+
+        }
+    );
+
 </script>
 
+
+<!-- Bootstrap JS -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
 </body>
+
 </html>

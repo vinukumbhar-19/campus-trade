@@ -2,8 +2,11 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Edit Item — Campus Trade</title>
 
@@ -13,103 +16,899 @@
     <style>
 
         :root {
-            --primary-dark: #182848;
-            --primary-mid: #4b6cb7;
-            --surface: #f5f7fb;
+            --primary-dark: #0f1f3d;
+            --primary: #183b72;
+            --primary-mid: #315fa8;
+            --primary-light: #5b86d6;
+
+            --background: #0b1730;
+            --background-light: #14284d;
+
+            --card: #172b4d;
+            --text: #f8fafc;
+            --text-muted: #aebbd0;
+
+            --border: rgba(255,255,255,0.12);
+
+            --danger: #ff6b6b;
+
+            --shadow:
+                0 20px 50px rgba(0,0,0,0.30);
+
+            --radius: 20px;
         }
+
+
+        * {
+            box-sizing: border-box;
+        }
+
 
         body {
-            background: var(--surface);
-            font-family: system-ui, -apple-system,
-                         "Segoe UI", Roboto, sans-serif;
+
+            margin: 0;
+
             min-height: 100vh;
+
+            background:
+                radial-gradient(
+                    circle at 10% 10%,
+                    rgba(49,95,168,0.25),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 90% 90%,
+                    rgba(91,134,214,0.15),
+                    transparent 30%
+                ),
+
+                linear-gradient(
+                    135deg,
+                    var(--background),
+                    var(--background-light)
+                );
+
+            color: var(--text);
+
+            font-family:
+                system-ui,
+                -apple-system,
+                "Segoe UI",
+                Roboto,
+                Arial,
+                sans-serif;
+
+            -webkit-font-smoothing: antialiased;
         }
+
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
 
         .navbar {
-            background: var(--primary-dark);
-            padding: 0.75rem 0;
+
+            background:
+                rgba(8,22,48,0.92);
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.08);
+
+            padding:
+                0.9rem 0;
+
+            backdrop-filter:
+                blur(12px);
         }
+
 
         .navbar-brand {
-            font-size: 1.35rem;
-            font-weight: 700;
-            color: #fff !important;
+
+            color:
+                #ffffff !important;
+
+            font-size:
+                1.4rem;
+
+            font-weight:
+                800;
+
+            letter-spacing:
+                -0.03em;
         }
+
+
+        .navbar-brand span {
+            color: #79a7ff;
+        }
+
+
+        .nav-btn {
+
+            border-radius:
+                10px;
+
+            padding:
+                0.45rem 1rem;
+
+            font-weight:
+                600;
+
+            transition:
+                0.2s ease;
+        }
+
+
+        .nav-btn:hover {
+
+            transform:
+                translateY(-1px);
+        }
+
+
+        /* =====================================================
+           PAGE
+        ===================================================== */
+
+        .page-wrapper {
+
+            width: 100%;
+
+            max-width: 760px;
+
+            margin:
+                0 auto;
+
+            padding:
+                45px 20px 60px;
+        }
+
+
+        /* =====================================================
+           EDIT CARD
+        ===================================================== */
 
         .edit-box {
-            max-width: 600px;
-            margin: 3rem auto;
-            background: #fff;
-            padding: 2.5rem;
-            border-radius: 20px;
-            box-shadow: 0 8px 30px rgba(24, 40, 72, 0.1);
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(29,55,98,0.98),
+                    rgba(20,40,77,0.98)
+                );
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                var(--radius);
+
+            padding:
+                clamp(1.5rem, 5vw, 2.8rem);
+
+            box-shadow:
+                var(--shadow);
+
+            position:
+                relative;
+
+            overflow:
+                hidden;
         }
+
+
+        .edit-box::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 250px;
+
+            height: 250px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(91,134,214,0.12);
+
+            top: -130px;
+
+            right: -100px;
+
+            pointer-events: none;
+        }
+
+
+        /* =====================================================
+           HEADER
+        ===================================================== */
 
         .edit-header {
-            text-align: center;
-            margin-bottom: 2rem;
+
+            text-align:
+                center;
+
+            margin-bottom:
+                2.2rem;
+
+            position:
+                relative;
+
+            z-index:
+                1;
         }
 
-        .edit-header h1 {
-            font-size: 1.75rem;
-            font-weight: 800;
-            color: var(--primary-dark);
+
+        .edit-icon {
+
+            width:
+                70px;
+
+            height:
+                70px;
+
+            margin:
+                0 auto 1rem;
+
+            border-radius:
+                18px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--primary),
+                    var(--primary-light)
+                );
+
+            font-size:
+                2rem;
+
+            box-shadow:
+                0 10px 25px rgba(0,0,0,0.2);
         }
+
+
+        .edit-header h1 {
+
+            color:
+                #ffffff;
+
+            font-size:
+                clamp(1.8rem, 5vw, 2.3rem);
+
+            font-weight:
+                800;
+
+            margin-bottom:
+                0.4rem;
+
+            letter-spacing:
+                -0.03em;
+        }
+
+
+        .edit-header p {
+
+            color:
+                var(--text-muted);
+
+            margin:
+                0;
+        }
+
+
+        /* =====================================================
+           FORM
+        ===================================================== */
+
+        .form-label {
+
+            color:
+                #e8eef8;
+
+            font-weight:
+                600;
+
+            font-size:
+                0.9rem;
+
+            margin-bottom:
+                0.45rem;
+        }
+
 
         .form-control,
         .form-select {
-            border-radius: 12px;
-            border: 1.5px solid #dee2e6;
-            padding: 0.75rem 1rem;
+
+            background:
+                rgba(255,255,255,0.055);
+
+            color:
+                #ffffff;
+
+            border:
+                1px solid rgba(255,255,255,0.15);
+
+            border-radius:
+                12px;
+
+            padding:
+                0.78rem 1rem;
+
+            transition:
+                0.2s ease;
         }
+
+
+        .form-control::placeholder {
+
+            color:
+                #8495b1;
+        }
+
 
         .form-control:focus,
         .form-select:focus {
-            border-color: var(--primary-mid);
-            box-shadow: 0 0 0 0.2rem rgba(75, 108, 183, 0.15);
+
+            background:
+                rgba(255,255,255,0.08);
+
+            color:
+                #ffffff;
+
+            border-color:
+                #6f9de8;
+
+            box-shadow:
+                0 0 0 0.2rem
+                rgba(91,134,214,0.18);
         }
+
+
+        .form-select option {
+
+            background:
+                #172b4d;
+
+            color:
+                #ffffff;
+        }
+
+
+        textarea.form-control {
+
+            min-height:
+                120px;
+
+            resize:
+                vertical;
+        }
+
+
+        .form-text {
+
+            color:
+                #91a2bd !important;
+
+            font-size:
+                0.8rem;
+
+            margin-top:
+                0.45rem;
+        }
+
+
+        /* =====================================================
+           CURRENT IMAGE
+        ===================================================== */
+
+        .current-image-box {
+
+            margin-bottom:
+                1rem;
+
+            padding:
+                1rem;
+
+            border-radius:
+                14px;
+
+            background:
+                rgba(255,255,255,0.04);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.09);
+        }
+
+
+        .current-image-title {
+
+            color:
+                #dbe6f7;
+
+            font-size:
+                0.85rem;
+
+            font-weight:
+                600;
+
+            margin-bottom:
+                0.7rem;
+        }
+
+
+        .current-image {
+
+            width:
+                100%;
+
+            max-height:
+                260px;
+
+            object-fit:
+                contain;
+
+            border-radius:
+                12px;
+
+            background:
+                #091429;
+
+            display:
+                block;
+        }
+
+
+        .no-image {
+
+            height:
+                180px;
+
+            border-radius:
+                12px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            background:
+                rgba(255,255,255,0.04);
+
+            color:
+                #8fa2bf;
+
+            font-size:
+                3rem;
+        }
+
+
+        /* =====================================================
+           UPLOAD AREA
+        ===================================================== */
+
+        .upload-area {
+
+            border:
+                2px dashed
+                rgba(121,167,255,0.45);
+
+            border-radius:
+                16px;
+
+            padding:
+                1.6rem;
+
+            text-align:
+                center;
+
+            background:
+                rgba(91,134,214,0.05);
+
+            transition:
+                0.25s ease;
+
+            cursor:
+                pointer;
+        }
+
+
+        .upload-area:hover {
+
+            border-color:
+                #79a7ff;
+
+            background:
+                rgba(91,134,214,0.10);
+        }
+
+
+        .upload-icon {
+
+            font-size:
+                2.2rem;
+
+            margin-bottom:
+                0.5rem;
+        }
+
+
+        .upload-title {
+
+            color:
+                #ffffff;
+
+            font-weight:
+                700;
+
+            margin-bottom:
+                0.25rem;
+        }
+
+
+        .upload-description {
+
+            color:
+                var(--text-muted);
+
+            font-size:
+                0.85rem;
+
+            margin-bottom:
+                1rem;
+        }
+
+
+        .file-input {
+
+            display:
+                none;
+        }
+
+
+        .choose-btn {
+
+            display:
+                inline-block;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--primary),
+                    var(--primary-light)
+                );
+
+            color:
+                #ffffff;
+
+            border:
+                none;
+
+            border-radius:
+                10px;
+
+            padding:
+                0.65rem 1.2rem;
+
+            font-weight:
+                600;
+
+            cursor:
+                pointer;
+
+            transition:
+                0.2s ease;
+        }
+
+
+        .choose-btn:hover {
+
+            transform:
+                translateY(-1px);
+
+            box-shadow:
+                0 6px 18px
+                rgba(0,0,0,0.25);
+        }
+
+
+        /* =====================================================
+           NEW IMAGE PREVIEW
+        ===================================================== */
+
+        .preview-container {
+
+            display:
+                none;
+
+            margin-top:
+                1rem;
+
+            position:
+                relative;
+        }
+
+
+        .preview-container.show {
+
+            display:
+                block;
+        }
+
+
+        .image-preview {
+
+            width:
+                100%;
+
+            max-height:
+                300px;
+
+            object-fit:
+                contain;
+
+            border-radius:
+                14px;
+
+            background:
+                #091429;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.12);
+
+            padding:
+                5px;
+        }
+
+
+        .remove-image {
+
+            position:
+                absolute;
+
+            top:
+                10px;
+
+            right:
+                10px;
+
+            width:
+                34px;
+
+            height:
+                34px;
+
+            border:
+                none;
+
+            border-radius:
+                50%;
+
+            background:
+                rgba(0,0,0,0.75);
+
+            color:
+                #ffffff;
+
+            font-size:
+                1rem;
+
+            cursor:
+                pointer;
+
+            transition:
+                0.2s ease;
+        }
+
+
+        .remove-image:hover {
+
+            background:
+                var(--danger);
+
+            transform:
+                scale(1.05);
+        }
+
+
+        /* =====================================================
+           BUTTONS
+        ===================================================== */
 
         .btn-save {
-            background: linear-gradient(
-                135deg,
-                var(--primary-dark),
-                var(--primary-mid)
-            );
-            border: none;
-            border-radius: 12px;
-            padding: 0.85rem;
-            font-weight: 600;
-            color: #fff;
+
+            width:
+                100%;
+
+            border:
+                none;
+
+            border-radius:
+                12px;
+
+            padding:
+                0.9rem;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #183b72,
+                    #527fcf
+                );
+
+            color:
+                #ffffff;
+
+            font-weight:
+                700;
+
+            font-size:
+                1rem;
+
+            transition:
+                0.25s ease;
         }
 
+
         .btn-save:hover {
-            color: #fff;
-            opacity: 0.95;
+
+            color:
+                #ffffff;
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 10px 22px
+                rgba(0,0,0,0.25);
+        }
+
+
+        .btn-cancel {
+
+            width:
+                100%;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.18);
+
+            border-radius:
+                12px;
+
+            padding:
+                0.85rem;
+
+            color:
+                #dbe6f7;
+
+            font-weight:
+                600;
+
+            background:
+                rgba(255,255,255,0.04);
+
+            text-decoration:
+                none;
+
+            text-align:
+                center;
+
+            transition:
+                0.2s ease;
+        }
+
+
+        .btn-cancel:hover {
+
+            background:
+                rgba(255,255,255,0.09);
+
+            color:
+                #ffffff;
+        }
+
+
+        /* =====================================================
+           ALERT
+        ===================================================== */
+
+        .alert {
+
+            border:
+                none;
+
+            border-radius:
+                12px;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 576px) {
+
+            .page-wrapper {
+
+                padding:
+                    25px 12px 40px;
+            }
+
+            .edit-box {
+
+                padding:
+                    1.4rem;
+            }
+
+            .nav-btn {
+
+                padding:
+                    0.4rem 0.65rem;
+
+                font-size:
+                    0.8rem;
+            }
         }
 
     </style>
+
 </head>
 
+
 <body>
+
+
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
 
 <nav class="navbar navbar-dark">
 
     <div class="container">
 
-        <a class="navbar-brand" href="/">
-            Campus Trade
+        <a class="navbar-brand"
+           href="/">
+
+            Campus <span>Trade</span>
+
         </a>
 
-        <div>
 
-            <button onclick="history.back()"
-                    class="btn btn-outline-light btn-sm me-2">
+        <div class="d-flex align-items-center">
+
+            <button
+                onclick="history.back()"
+                class="btn btn-outline-light btn-sm nav-btn me-2">
+
                 ← Back
+
             </button>
 
-            <a href="/my-listings"
-               class="btn btn-outline-light btn-sm">
+
+            <a
+                href="/my-listings"
+                class="btn btn-outline-light btn-sm nav-btn">
+
                 My Listings
+
             </a>
 
         </div>
@@ -119,96 +918,175 @@
 </nav>
 
 
-<div class="container">
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main class="page-wrapper">
+
 
     <div class="edit-box">
 
+
+        <!-- HEADER -->
+
         <div class="edit-header">
 
-            <h1>Edit Item</h1>
+            <div class="edit-icon">
+                ✏️
+            </div>
 
-            <p class="text-muted mb-0">
-                Update your item details
+
+            <h1>
+                Edit Item
+            </h1>
+
+
+            <p>
+                Update your item details and image.
             </p>
 
         </div>
 
 
-        <form th:action="@{/item/{id}/edit(id=${item.id})}"
-              th:object="${item}"
-              method="post">
+
+        <!-- ERROR -->
+
+        <div
+            th:if="${error}"
+            class="alert alert-danger mb-4"
+            role="alert"
+            th:text="${error}">
+
+            Something went wrong.
+
+        </div>
 
 
-            <!-- Title -->
+
+        <!-- FORM -->
+
+        <form
+            th:action="@{/item/{id}/edit(id=${item.id})}"
+            th:object="${item}"
+            method="post"
+            enctype="multipart/form-data">
+
+
+            <!-- =================================================
+                 TITLE
+            ================================================== -->
 
             <div class="mb-3">
 
-                <label class="form-label fw-semibold">
-                    Title
+                <label
+                    for="title"
+                    class="form-label">
+
+                    Item Title
+
                 </label>
 
-                <input type="text"
-                       th:field="*{title}"
-                       class="form-control"
-                       placeholder="e.g. Calculus Textbook"
-                       required>
+
+                <input
+                    type="text"
+                    id="title"
+                    th:field="*{title}"
+                    class="form-control"
+                    placeholder="e.g. Engineering Mathematics Book"
+                    maxlength="200"
+                    required>
 
             </div>
 
 
-            <!-- Description -->
+
+            <!-- =================================================
+                 DESCRIPTION
+            ================================================== -->
 
             <div class="mb-3">
 
-                <label class="form-label fw-semibold">
+                <label
+                    for="description"
+                    class="form-label">
+
                     Description
+
                 </label>
 
-                <textarea th:field="*{description}"
-                          class="form-control"
-                          rows="4"
-                          placeholder="Describe your item..."></textarea>
+
+                <textarea
+                    id="description"
+                    th:field="*{description}"
+                    class="form-control"
+                    rows="4"
+                    maxlength="2000"
+                    placeholder="Describe your item..."></textarea>
 
             </div>
 
 
-            <!-- Price + Category -->
+
+            <!-- =================================================
+                 PRICE + CATEGORY
+            ================================================== -->
 
             <div class="row g-3 mb-3">
 
+
                 <div class="col-md-6">
 
-                    <label class="form-label fw-semibold">
+                    <label
+                        for="price"
+                        class="form-label">
+
                         Price (₹)
+
                     </label>
 
-                    <input type="number"
-                           th:field="*{price}"
-                           class="form-control"
-                           min="0"
-                           step="0.01"
-                           required>
+
+                    <input
+                        type="number"
+                        id="price"
+                        th:field="*{price}"
+                        class="form-control"
+                        min="0"
+                        step="0.01"
+                        required>
 
                 </div>
 
 
+
                 <div class="col-md-6">
 
-                    <label class="form-label fw-semibold">
+                    <label
+                        for="category"
+                        class="form-label">
+
                         Category
+
                     </label>
 
-                    <select th:field="*{category}"
-                            class="form-select"
-                            required>
+
+                    <select
+                        id="category"
+                        th:field="*{category}"
+                        class="form-select"
+                        required>
 
                         <option value="">
                             Select category
                         </option>
 
-                        <option th:each="cat : ${categories}"
-                                th:value="${cat}"
-                                th:text="${cat}">
+
+                        <option
+                            th:each="cat : ${categories}"
+                            th:value="${cat}"
+                            th:text="${cat}">
+
                         </option>
 
                     </select>
@@ -218,25 +1096,38 @@
             </div>
 
 
-            <!-- Condition -->
 
-            <div class="mb-3">
+            <!-- =================================================
+                 CONDITION
+            ================================================== -->
 
-                <label class="form-label fw-semibold">
-                    Condition
+            <div class="mb-4">
+
+                <label
+                    for="itemCondition"
+                    class="form-label">
+
+                    Item Condition
+
                 </label>
 
-                <select th:field="*{itemCondition}"
-                        class="form-select"
-                        required>
+
+                <select
+                    id="itemCondition"
+                    th:field="*{itemCondition}"
+                    class="form-select"
+                    required>
 
                     <option value="">
                         Select condition
                     </option>
 
-                    <option th:each="condition : ${conditions}"
-                            th:value="${condition}"
-                            th:text="${condition}">
+
+                    <option
+                        th:each="condition : ${conditions}"
+                        th:value="${condition}"
+                        th:text="${condition}">
+
                     </option>
 
                 </select>
@@ -244,47 +1135,327 @@
             </div>
 
 
-            <!-- Image URL -->
+
+            <!-- =================================================
+                 CURRENT IMAGE
+            ================================================== -->
 
             <div class="mb-4">
 
-                <label class="form-label fw-semibold">
-                    Image URL
+                <label class="form-label">
+
+                    Current Image
+
                 </label>
 
-                <input type="url"
-                       th:field="*{imageUrl}"
-                       class="form-control"
-                       placeholder="https://example.com/image.jpg">
 
-                <div class="form-text">
-                    Optional. Paste a link to your item image.
+                <div class="current-image-box">
+
+
+                    <div
+                        th:if="${item.imageUrl != null and !item.imageUrl.isBlank()}">
+
+                        <div class="current-image-title">
+
+                            Current item image
+
+                        </div>
+
+
+                        <img
+                            class="current-image"
+                            th:src="${item.imageUrl}"
+                            th:alt="${item.title}">
+
+                    </div>
+
+
+                    <div
+                        th:if="${item.imageUrl == null or item.imageUrl.isBlank()}"
+                        class="no-image">
+
+                        📦
+
+                    </div>
+
                 </div>
 
             </div>
 
 
-            <!-- Buttons -->
 
-            <div class="d-flex gap-2">
+            <!-- =================================================
+                 NEW IMAGE
+            ================================================== -->
 
-                <a href="/my-listings"
-                   class="btn btn-outline-secondary w-50">
-                    Cancel
-                </a>
+            <div class="mb-4">
 
-                <button type="submit"
-                        class="btn btn-save w-50">
-                    Save Changes
-                </button>
+                <label class="form-label">
+
+                    Change Image
+
+                </label>
+
+
+                <div
+                    class="upload-area"
+                    id="uploadArea">
+
+
+                    <div class="upload-icon">
+
+                        🖼️
+
+                    </div>
+
+
+                    <div class="upload-title">
+
+                        Upload a New Image
+
+                    </div>
+
+
+                    <div class="upload-description">
+
+                        Leave this empty to keep the current image.
+
+                    </div>
+
+
+                    <label
+                        for="imageFile"
+                        class="choose-btn">
+
+                        Choose Image
+
+                    </label>
+
+
+                    <input
+                        type="file"
+                        id="imageFile"
+                        name="imageFile"
+                        class="file-input"
+                        accept="image/jpeg,image/png,image/webp">
+
+
+
+                    <!-- NEW IMAGE PREVIEW -->
+
+                    <div
+                        id="previewContainer"
+                        class="preview-container">
+
+
+                        <img
+                            id="imagePreview"
+                            class="image-preview"
+                            alt="New image preview">
+
+
+                        <button
+                            type="button"
+                            id="removeImage"
+                            class="remove-image"
+                            aria-label="Remove selected image">
+
+                            ✕
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-text">
+
+                    JPG, JPEG, PNG or WEBP. Maximum size: 5 MB.
+
+                </div>
 
             </div>
+
+
+
+            <!-- =================================================
+                 BUTTONS
+            ================================================== -->
+
+            <div class="d-grid gap-2">
+
+
+                <button
+                    type="submit"
+                    class="btn-save">
+
+                    Save Changes
+
+                </button>
+
+
+                <a
+                    href="/my-listings"
+                    class="btn-cancel">
+
+                    Cancel
+
+                </a>
+
+            </div>
+
 
         </form>
 
     </div>
 
-</div>
+</main>
+
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+    const imageInput =
+        document.getElementById("imageFile");
+
+    const previewContainer =
+        document.getElementById("previewContainer");
+
+    const imagePreview =
+        document.getElementById("imagePreview");
+
+    const removeImage =
+        document.getElementById("removeImage");
+
+    const uploadArea =
+        document.getElementById("uploadArea");
+
+
+    /* =========================================================
+       IMAGE SELECTION
+    ========================================================== */
+
+    imageInput.addEventListener(
+        "change",
+        function () {
+
+            const file =
+                this.files[0];
+
+
+            if (!file) {
+                return;
+            }
+
+
+            /* Check image type */
+
+            if (!file.type.startsWith("image/")) {
+
+                alert(
+                    "Please select a valid image."
+                );
+
+                this.value = "";
+
+                return;
+            }
+
+
+            /* Check image size */
+
+            const maxSize =
+                5 * 1024 * 1024;
+
+
+            if (file.size > maxSize) {
+
+                alert(
+                    "Image size must be less than 5 MB."
+                );
+
+                this.value = "";
+
+                return;
+            }
+
+
+            /* Preview */
+
+            const reader =
+                new FileReader();
+
+
+            reader.onload =
+                function (event) {
+
+                    imagePreview.src =
+                        event.target.result;
+
+                    previewContainer.classList.add(
+                        "show"
+                    );
+
+                    uploadArea.style.borderColor =
+                        "#79a7ff";
+                };
+
+
+            reader.readAsDataURL(file);
+
+        }
+    );
+
+
+    /* =========================================================
+       REMOVE NEW IMAGE
+    ========================================================== */
+
+    removeImage.addEventListener(
+        "click",
+        function () {
+
+            imageInput.value = "";
+
+            imagePreview.src = "";
+
+            previewContainer.classList.remove(
+                "show"
+            );
+
+            uploadArea.style.borderColor =
+                "rgba(121,167,255,0.45)";
+        }
+    );
+
+
+    /* =========================================================
+       CLICK UPLOAD AREA
+    ========================================================== */
+
+    uploadArea.addEventListener(
+        "click",
+        function (event) {
+
+            if (
+                event.target !== removeImage &&
+                !event.target.closest(".choose-btn")
+            ) {
+
+                imageInput.click();
+            }
+
+        }
+    );
+
+</script>
+
 
 </body>
+
 </html>
