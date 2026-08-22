@@ -1,431 +1,186 @@
 package com.campustrade.campus_trade.controller;
 
-import com.campustrade.campus_trade.dto.UserProfileUpdateDto;
-import com.campustrade.campus_trade.dto.UserRegistrationDto;
+import com.campustrade.campus_trade.model.LoginHistory;
 import com.campustrade.campus_trade.model.User;
-import com.campustrade.campus_trade.service.UserService;
+import com.campustrade.campus_trade.repository.LoginHistoryRepository;
+import com.campustrade.campus_trade.repository.UserRepository;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
-import jakarta.validation.Valid;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.*;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import java.time.LocalDateTime;
 
 @Controller
 public class UserController {
 
-    private static final Logger logger =
-            LoggerFactory.getLogger(UserController.class);
+    private final UserRepository userRepository;
+    private final LoginHistoryRepository loginHistoryRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    private final UserService userService;
+    public UserController(
+            UserRepository userRepository,
+            LoginHistoryRepository loginHistoryRepository,
+            PasswordEncoder passwordEncoder) {
 
-    public UserController(UserService userService) {
-        this.userService = userService;
+        this.userRepository = userRepository;
+        this.loginHistoryRepository = loginHistoryRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
-
-    /* =========================================================
-       REGISTRATION
-    ========================================================== */
+    // =========================================================
+    // REGISTER PAGE
+    // =========================================================
 
     @GetMapping("/register")
-    public String registerPage(Model model) {
-
-        /*
-         * Prevent creating a new DTO every time
-         * Thymeleaf needs it.
-         */
-        if (!model.containsAttribute("userDto")) {
-            model.addAttribute(
-                    "userDto",
-                    new UserRegistrationDto()
-            );
-        }
-
+    public String registerPage() {
         return "register";
     }
 
+    // =========================================================
+    // REGISTER USER
+    // =========================================================
 
     @PostMapping("/register")
     public String registerUser(
-            @Valid
-            @ModelAttribute("userDto")
-            UserRegistrationDto dto,
+            @RequestParam String name,
+            @RequestParam String email,
+            @RequestParam String password,
+            Model model) {
 
-            BindingResult result,
+        if (userRepository.findByEmail(email).isPresent()) {
 
-            HttpSession session,
+            model.addAttribute(
+                    "error",
+                    "Email already registered"
+            );
 
-            RedirectAttributes redirectAttrs) {
-
-        /*
-         * Validation errors.
-         */
-        if (result.hasErrors()) {
             return "register";
         }
 
-        try {
+        User user = new User(
+                name,
+                email,
+                passwordEncoder.encode(password)
+        );
 
-            /*
-             * Register user.
-             */
-            User user =
-                    userService.register(dto);
+        userRepository.save(user);
 
-            /*
-             * Store logged-in user in session.
-             */
-            session.setAttribute(
-                    "currentUser",
-                    user
-            );
-
-            /*
-             * Redirect to home.
-             */
-            return "redirect:/";
-
-        } catch (IllegalArgumentException e) {
-
-            logger.warn(
-                    "Registration failed: {}",
-                    e.getMessage()
-            );
-
-            redirectAttrs.addFlashAttribute(
-                    "error",
-                    e.getMessage()
-            );
-
-            return "redirect:/register";
-
-        } catch (Exception e) {
-
-            logger.error(
-                    "Unexpected registration error",
-                    e
-            );
-
-            redirectAttrs.addFlashAttribute(
-                    "error",
-                    "Registration failed. Please try again."
-            );
-
-            return "redirect:/register";
-        }
+        return "redirect:/login?registered=true";
     }
 
-
-    /* =========================================================
-       LOGIN PAGE
-    ========================================================== */
+    // =========================================================
+    // LOGIN PAGE
+    // =========================================================
 
     @GetMapping("/login")
     public String loginPage(
-            @RequestParam(
-                    required = false
-            )
-            String error,
-
-            @RequestParam(
-                    required = false
-            )
-            String logout,
-
+            @RequestParam(required = false) String registered,
             Model model) {
 
-        /*
-         * Login error.
-         */
-        if (error != null) {
-
-            model.addAttribute(
-                    "error",
-                    "Invalid email or password."
-            );
-        }
-
-
-        /*
-         * Logout message.
-         */
-        if (logout != null) {
+        if ("true".equals(registered)) {
 
             model.addAttribute(
                     "success",
-                    "You have been logged out successfully."
+                    "Registration successful. Please login."
             );
         }
 
         return "login";
     }
 
-
-    /* =========================================================
-       LOGIN
-    ========================================================== */
+    // =========================================================
+    // LOGIN USER
+    // =========================================================
 
     @PostMapping("/login")
     public String loginUser(
             @RequestParam String email,
-
             @RequestParam String password,
-
-            HttpSession session,
-
-            RedirectAttributes redirectAttrs) {
-
-        try {
-
-            /*
-             * Authenticate user.
-             */
-            User user =
-                    userService.authenticate(
-                            email,
-                            password
-                    );
-
-            /*
-             * Store user in session.
-             */
-            session.setAttribute(
-                    "currentUser",
-                    user
-            );
-
-            /*
-             * Go to home page.
-             */
-            return "redirect:/";
-
-        } catch (IllegalArgumentException e) {
-
-            logger.warn(
-                    "Login failed for email: {}",
-                    email
-            );
-
-            redirectAttrs.addFlashAttribute(
-                    "error",
-                    "Invalid email or password."
-            );
-
-            return "redirect:/login";
-
-        } catch (Exception e) {
-
-            logger.error(
-                    "Unexpected login error",
-                    e
-            );
-
-            redirectAttrs.addFlashAttribute(
-                    "error",
-                    "Unable to login. Please try again."
-            );
-
-            return "redirect:/login";
-        }
-    }
-
-
-    /* =========================================================
-       LOGOUT
-    ========================================================== */
-
-    @GetMapping("/logout")
-    public String logout(
-            HttpSession session) {
-
-        /*
-         * Completely remove the current session.
-         */
-        session.invalidate();
-
-        return "redirect:/login?logout";
-    }
-
-
-    /* =========================================================
-       PROFILE
-    ========================================================== */
-
-    @GetMapping("/profile")
-    public String profilePage(
-            HttpSession session,
+            HttpServletRequest request,
             Model model) {
 
         User user =
-                getCurrentUser(session);
+                userRepository.findByEmail(email).orElse(null);
 
-        /*
-         * User must be logged in.
-         */
-        if (user == null) {
-            return "redirect:/login";
+        if (user == null ||
+                !passwordEncoder.matches(
+                        password,
+                        user.getPassword())) {
+
+            model.addAttribute(
+                    "error",
+                    "Invalid email or password"
+            );
+
+            return "login";
         }
 
-        model.addAttribute(
-                "user",
-                user
-        );
+        // Create session
+        HttpSession session = request.getSession();
 
-        return "profile";
-    }
-
-
-    /* =========================================================
-       EDIT PROFILE PAGE
-    ========================================================== */
-
-    @GetMapping("/profile/edit")
-    public String editProfilePage(
-            HttpSession session,
-            Model model) {
-
-        User user =
-                getCurrentUser(session);
-
-        if (user == null) {
-            return "redirect:/login";
-        }
-
-        /*
-         * Create DTO from existing user.
-         */
-        UserProfileUpdateDto dto =
-                new UserProfileUpdateDto();
-
-        dto.setName(
-                user.getName()
-        );
-
-        dto.setEmail(
+        session.setAttribute(
+                "loggedInUser",
                 user.getEmail()
         );
 
+        session.setAttribute(
+                "userName",
+                user.getName()
+        );
+
+        // Get IP
+        String ipAddress = request.getRemoteAddr();
+
+        // Save login history
+        LoginHistory loginHistory =
+                new LoginHistory(
+                        user.getEmail(),
+                        LocalDateTime.now(),
+                        ipAddress
+                );
+
+        loginHistoryRepository.save(loginHistory);
+
+        return "redirect:/browse";
+    }
+
+    // =========================================================
+    // LOGIN HISTORY
+    // =========================================================
+
+    @GetMapping("/login-history")
+    public String loginHistory(Model model) {
+
         model.addAttribute(
-                "updateDto",
-                dto
+                "loginHistory",
+                loginHistoryRepository
+                        .findAllByOrderByLoginTimeDesc()
         );
 
-        return "edit-profile";
+        return "login-history";
     }
 
+    // =========================================================
+    // LOGOUT
+    // =========================================================
 
-    /* =========================================================
-       UPDATE PROFILE
-    ========================================================== */
+    @GetMapping("/logout")
+    public String logout(HttpServletRequest request) {
 
-    @PostMapping("/profile/update")
-    public String updateProfile(
-            @Valid
-            @ModelAttribute("updateDto")
-            UserProfileUpdateDto dto,
+        HttpSession session =
+                request.getSession(false);
 
-            BindingResult result,
-
-            HttpSession session,
-
-            RedirectAttributes redirectAttrs) {
-
-        User currentUser =
-                getCurrentUser(session);
-
-        /*
-         * Login required.
-         */
-        if (currentUser == null) {
-            return "redirect:/login";
+        if (session != null) {
+            session.invalidate();
         }
 
-
-        /*
-         * Validation errors.
-         */
-        if (result.hasErrors()) {
-
-            return "edit-profile";
-        }
-
-
-        try {
-
-            /*
-             * Update user information.
-             */
-            User updated =
-                    userService.updateProfile(
-                            currentUser.getId(),
-                            dto
-                    );
-
-
-            /*
-             * Update session with
-             * latest user information.
-             */
-            session.setAttribute(
-                    "currentUser",
-                    updated
-            );
-
-
-            redirectAttrs.addFlashAttribute(
-                    "success",
-                    "Profile updated successfully!"
-            );
-
-
-        } catch (IllegalArgumentException e) {
-
-            logger.warn(
-                    "Profile update failed for user {}: {}",
-                    currentUser.getId(),
-                    e.getMessage()
-            );
-
-            redirectAttrs.addFlashAttribute(
-                    "error",
-                    e.getMessage()
-            );
-
-
-        } catch (Exception e) {
-
-            logger.error(
-                    "Unexpected profile update error for user {}",
-                    currentUser.getId(),
-                    e
-            );
-
-            redirectAttrs.addFlashAttribute(
-                    "error",
-                    "Unable to update profile. Please try again."
-            );
-        }
-
-
-        return "redirect:/profile";
-    }
-
-
-    /* =========================================================
-       HELPER
-    ========================================================== */
-
-    private User getCurrentUser(
-            HttpSession session) {
-
-        return (User) session.getAttribute(
-                "currentUser"
-        );
+        return "redirect:/login";
     }
 }
