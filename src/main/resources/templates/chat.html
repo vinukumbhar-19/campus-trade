@@ -9,41 +9,23 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title th:text="'Chat with ' + ${otherUser.name} + ' | Campus Trade'">
-        Chat | Campus Trade
-    </title>
+    <title>Chat | Campus Trade</title>
 
     <meta name="description"
-          content="Chat with students on Campus Trade.">
+          content="Chat with Campus Trade users.">
 
-
-    <!-- =========================================================
-         BOOTSTRAP
-    ========================================================== -->
-
+    <!-- Bootstrap -->
     <link
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
         rel="stylesheet">
 
-
-    <!-- =========================================================
-         BOOTSTRAP ICONS
-    ========================================================== -->
-
+    <!-- Bootstrap Icons -->
     <link
         rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
 
-    <!-- =========================================================
-         STYLE
-    ========================================================== -->
-
     <style>
-
-        /* =====================================================
-           VARIABLES
-        ====================================================== */
 
         :root {
 
@@ -56,35 +38,21 @@
             --background: #071A2B;
             --background-light: #0A2238;
 
-            --chat-bg: #0B263D;
-
             --card-bg: #102F47;
+            --input-bg: #0B263D;
 
             --text-main: #EAF4F4;
             --text-secondary: #A9C0D0;
             --text-light: #7895A8;
 
-            --border: rgba(255,255,255,0.08);
-
-            --transition:
-                0.25s cubic-bezier(0.4,0,0.2,1);
+            --border: rgba(255,255,255,0.09);
         }
 
-
-        /* =====================================================
-           RESET
-        ====================================================== */
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-        }
-
-
-        html,
-        body {
-            min-height: 100%;
         }
 
 
@@ -101,8 +69,8 @@
                 ),
 
                 radial-gradient(
-                    circle at 90% 50%,
-                    rgba(22,138,173,0.08),
+                    circle at 90% 45%,
+                    rgba(22,138,173,0.07),
                     transparent 30%
                 ),
 
@@ -118,8 +86,6 @@
                 Roboto,
                 Arial,
                 sans-serif;
-
-            -webkit-font-smoothing: antialiased;
         }
 
 
@@ -134,78 +100,53 @@
 
         .navbar {
 
-            background:
-                rgba(7,26,43,0.97);
+            background: rgba(7,26,43,0.97);
 
             border-bottom:
                 1px solid
                 rgba(255,255,255,0.07);
 
-            padding:
-                12px 0;
+            padding: 12px 0;
 
-            position:
-                sticky;
+            position: sticky;
 
-            top:
-                0;
+            top: 0;
 
-            z-index:
-                1000;
+            z-index: 1000;
 
-            backdrop-filter:
-                blur(15px);
-
-            box-shadow:
-                0 4px 20px
-                rgba(0,0,0,0.20);
+            backdrop-filter: blur(15px);
         }
 
 
         .navbar-brand {
 
-            display:
-                flex;
+            display: flex;
 
-            align-items:
-                center;
+            align-items: center;
 
-            gap:
-                10px;
+            gap: 10px;
 
-            color:
-                #FFFFFF !important;
+            color: #FFFFFF !important;
 
-            font-size:
-                1.25rem;
+            font-size: 1.3rem;
 
-            font-weight:
-                800;
-
-            letter-spacing:
-                -0.4px;
+            font-weight: 800;
         }
 
 
         .brand-icon {
 
-            width:
-                34px;
+            width: 39px;
 
-            height:
-                34px;
+            height: 39px;
 
-            border-radius:
-                10px;
+            border-radius: 11px;
 
-            display:
-                flex;
+            display: flex;
 
-            align-items:
-                center;
+            align-items: center;
 
-            justify-content:
-                center;
+            justify-content: center;
 
             background:
                 linear-gradient(
@@ -214,80 +155,59 @@
                     var(--primary-teal)
                 );
 
-            color:
-                #FFFFFF;
+            color: #FFFFFF;
 
-            font-size:
-                17px;
-
-            box-shadow:
-                0 5px 18px
-                rgba(0,194,184,0.25);
+            font-size: 19px;
         }
 
 
-        .btn-browse {
+        .btn-nav {
 
-            border:
-                1px solid
-                rgba(255,255,255,0.35);
+            border-radius: 10px;
 
-            color:
-                #FFFFFF;
+            padding: 7px 15px;
 
-            border-radius:
-                10px;
+            font-size: 13px;
 
-            padding:
-                7px 14px;
-
-            font-size:
-                12px;
-
-            font-weight:
-                650;
-
-            transition:
-                var(--transition);
-        }
-
-
-        .btn-browse:hover {
-
-            background:
-                rgba(255,255,255,0.10);
-
-            color:
-                #FFFFFF;
-
-            transform:
-                translateY(-1px);
+            font-weight: 650;
         }
 
 
         /* =====================================================
-           PAGE
+           CHAT PAGE
         ====================================================== */
 
-        .chat-page {
+        .chat-wrapper {
 
-            width:
-                100%;
+            max-width: 950px;
 
-            min-height:
-                calc(100vh - 59px);
+            margin: 40px auto 70px;
 
-            display:
-                flex;
+            padding: 0 15px;
+        }
 
-            justify-content:
-                center;
 
-            align-items:
-                flex-start;
+        .back-link {
 
-            padding:
-                27px 15px 40px;
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            color: var(--text-secondary);
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            margin-bottom: 18px;
+        }
+
+
+        .back-link:hover {
+
+            color: var(--accent);
         }
 
 
@@ -297,40 +217,25 @@
 
         .chat-card {
 
-            width:
-                100%;
+            height: 680px;
 
-            max-width:
-                730px;
+            display: flex;
 
-            height:
-                min(680px, calc(100vh - 110px));
+            flex-direction: column;
 
-            min-height:
-                500px;
-
-            background:
-                var(--chat-bg);
+            background: var(--card-bg);
 
             border:
                 1px solid
-                rgba(255,255,255,0.09);
+                var(--border);
 
-            border-radius:
-                20px;
+            border-radius: 22px;
 
-            overflow:
-                hidden;
+            overflow: hidden;
 
             box-shadow:
                 0 25px 70px
                 rgba(0,0,0,0.35);
-
-            display:
-                flex;
-
-            flex-direction:
-                column;
         }
 
 
@@ -340,248 +245,69 @@
 
         .chat-header {
 
-            min-height:
-                72px;
+            display: flex;
 
-            flex-shrink:
-                0;
+            align-items: center;
+
+            gap: 13px;
+
+            padding: 17px 22px;
+
+            background:
+                rgba(7,26,43,0.75);
+
+            border-bottom:
+                1px solid
+                var(--border);
+        }
+
+
+        .avatar {
+
+            width: 45px;
+
+            height: 45px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-shrink: 0;
 
             background:
                 linear-gradient(
                     135deg,
-                    #0D3B5C,
-                    #087EA4,
-                    #00A8A8
+                    var(--primary-blue),
+                    var(--primary-teal)
                 );
 
-            display:
-                flex;
+            color: white;
 
-            align-items:
-                center;
+            font-weight: 800;
 
-            padding:
-                12px 17px;
-
-            position:
-                relative;
-
-            overflow:
-                hidden;
-        }
-
-
-        .chat-header::before {
-
-            content:
-                "";
-
-            position:
-                absolute;
-
-            width:
-                180px;
-
-            height:
-                180px;
-
-            border-radius:
-                50%;
-
-            background:
-                rgba(255,255,255,0.06);
-
-            right:
-                -60px;
-
-            top:
-                -105px;
-        }
-
-
-        .chat-back {
-
-            width:
-                36px;
-
-            height:
-                36px;
-
-            flex-shrink:
-                0;
-
-            border:
-                1px solid
-                rgba(255,255,255,0.22);
-
-            background:
-                rgba(255,255,255,0.04);
-
-            color:
-                #FFFFFF;
-
-            border-radius:
-                10px;
-
-            display:
-                flex;
-
-            align-items:
-                center;
-
-            justify-content:
-                center;
-
-            font-size:
-                16px;
-
-            margin-right:
-                11px;
-
-            transition:
-                var(--transition);
-        }
-
-
-        .chat-back:hover {
-
-            background:
-                rgba(255,255,255,0.12);
-
-            color:
-                #FFFFFF;
-
-            transform:
-                translateX(-2px);
-        }
-
-
-        /* =====================================================
-           USER AVATAR
-        ====================================================== */
-
-        .chat-avatar {
-
-            width:
-                42px;
-
-            height:
-                42px;
-
-            flex-shrink:
-                0;
-
-            border-radius:
-                50%;
-
-            background:
-                rgba(7,26,43,0.88);
-
-            border:
-                2px solid
-                rgba(255,255,255,0.25);
-
-            color:
-                var(--accent);
-
-            display:
-                flex;
-
-            align-items:
-                center;
-
-            justify-content:
-                center;
-
-            font-size:
-                17px;
-
-            font-weight:
-                800;
-
-            margin-right:
-                11px;
-        }
-
-
-        /* =====================================================
-           HEADER USER INFO
-        ====================================================== */
-
-        .chat-user-info {
-
-            min-width:
-                0;
-
-            position:
-                relative;
-
-            z-index:
-                2;
+            font-size: 16px;
         }
 
 
         .chat-user-name {
 
-            color:
-                #FFFFFF;
+            font-size: 15px;
 
-            font-size:
-                14px;
+            font-weight: 750;
 
-            font-weight:
-                800;
-
-            white-space:
-                nowrap;
-
-            overflow:
-                hidden;
-
-            text-overflow:
-                ellipsis;
+            color: var(--text-main);
         }
 
 
-        .chat-user-status {
+        .chat-user-email {
 
-            display:
-                flex;
+            font-size: 11px;
 
-            align-items:
-                center;
-
-            gap:
-                5px;
-
-            color:
-                rgba(255,255,255,0.72);
-
-            font-size:
-                10px;
-
-            margin-top:
-                1px;
-        }
-
-
-        .status-dot {
-
-            width:
-                6px;
-
-            height:
-                6px;
-
-            border-radius:
-                50%;
-
-            background:
-                #35D49A;
-
-            box-shadow:
-                0 0 7px
-                rgba(53,212,154,0.6);
+            color: var(--text-light);
         }
 
 
@@ -589,64 +315,63 @@
            MESSAGES AREA
         ====================================================== */
 
-        .messages-container {
+        .messages {
 
-            flex:
-                1;
+            flex: 1;
 
-            min-height:
-                0;
+            overflow-y: auto;
 
-            overflow-y:
-                auto;
+            padding: 25px;
 
-            padding:
-                22px 18px;
+            display: flex;
 
-            display:
-                flex;
+            flex-direction: column;
 
-            flex-direction:
-                column;
-
-            gap:
-                10px;
-
-            scroll-behavior:
-                smooth;
+            gap: 12px;
         }
 
 
-        /* Scrollbar */
+        .empty-chat {
 
-        .messages-container::-webkit-scrollbar {
+            flex: 1;
 
-            width:
-                6px;
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            text-align: center;
+
+            color: var(--text-light);
         }
 
 
-        .messages-container::-webkit-scrollbar-track {
+        .empty-chat i {
 
-            background:
-                transparent;
+            font-size: 42px;
+
+            color: var(--primary-teal);
+
+            margin-bottom: 12px;
         }
 
 
-        .messages-container::-webkit-scrollbar-thumb {
+        .empty-chat h5 {
 
-            background:
-                rgba(255,255,255,0.12);
+            color: var(--text-secondary);
 
-            border-radius:
-                10px;
+            font-size: 15px;
+
+            margin-bottom: 5px;
         }
 
 
-        .messages-container::-webkit-scrollbar-thumb:hover {
+        .empty-chat p {
 
-            background:
-                rgba(255,255,255,0.20);
+            font-size: 12px;
         }
 
 
@@ -656,25 +381,21 @@
 
         .message-row {
 
-            width:
-                100%;
+            display: flex;
 
-            display:
-                flex;
+            width: 100%;
         }
 
 
         .message-row.sent {
 
-            justify-content:
-                flex-end;
+            justify-content: flex-end;
         }
 
 
         .message-row.received {
 
-            justify-content:
-                flex-start;
+            justify-content: flex-start;
         }
 
 
@@ -684,307 +405,21 @@
 
         .message-bubble {
 
-            max-width:
-                72%;
+            max-width: 70%;
 
-            padding:
-                10px 13px 7px;
+            padding: 10px 14px;
 
-            border-radius:
-                15px;
+            border-radius: 16px;
 
-            word-wrap:
-                break-word;
+            font-size: 13px;
 
-            overflow-wrap:
-                anywhere;
+            line-height: 1.5;
 
-            position:
-                relative;
+            word-break: break-word;
         }
 
 
-        .message-row.sent .message-bubble {
-
-            background:
-                linear-gradient(
-                    135deg,
-                    #087EA4,
-                    #00A8A8
-                );
-
-            color:
-                #FFFFFF;
-
-            border-bottom-right-radius:
-                4px;
-
-            box-shadow:
-                0 5px 15px
-                rgba(0,194,184,0.10);
-        }
-
-
-        .message-row.received .message-bubble {
-
-            background:
-                #143B57;
-
-            color:
-                var(--text-main);
-
-            border:
-                1px solid
-                rgba(255,255,255,0.07);
-
-            border-bottom-left-radius:
-                4px;
-        }
-
-
-        /* =====================================================
-           MESSAGE TEXT
-        ====================================================== */
-
-        .message-text {
-
-            font-size:
-                13px;
-
-            line-height:
-                1.45;
-
-            white-space:
-                pre-wrap;
-        }
-
-
-        /* =====================================================
-           MESSAGE TIME
-        ====================================================== */
-
-        .message-time {
-
-            font-size:
-                8px;
-
-            margin-top:
-                4px;
-
-            text-align:
-                right;
-
-            opacity:
-                0.65;
-        }
-
-
-        /* =====================================================
-           EMPTY CHAT
-        ====================================================== */
-
-        .empty-chat {
-
-            flex:
-                1;
-
-            min-height:
-                100%;
-
-            display:
-                flex;
-
-            flex-direction:
-                column;
-
-            align-items:
-                center;
-
-            justify-content:
-                center;
-
-            text-align:
-                center;
-
-            padding:
-                30px;
-        }
-
-
-        .empty-chat-icon {
-
-            width:
-                55px;
-
-            height:
-                55px;
-
-            border-radius:
-                50%;
-
-            display:
-                flex;
-
-            align-items:
-                center;
-
-            justify-content:
-                center;
-
-            color:
-                var(--primary-teal);
-
-            border:
-                2px solid
-                var(--primary-teal);
-
-            font-size:
-                25px;
-
-            margin-bottom:
-                17px;
-
-            box-shadow:
-                0 0 20px
-                rgba(0,194,184,0.10);
-        }
-
-
-        .empty-chat h5 {
-
-            color:
-                var(--text-main);
-
-            font-size:
-                14px;
-
-            font-weight:
-                750;
-
-            margin-bottom:
-                5px;
-        }
-
-
-        .empty-chat p {
-
-            color:
-                var(--text-secondary);
-
-            font-size:
-                10px;
-
-            margin:
-                0;
-        }
-
-
-        /* =====================================================
-           MESSAGE INPUT AREA
-        ====================================================== */
-
-        .message-form-container {
-
-            flex-shrink:
-                0;
-
-            padding:
-                10px 13px 13px;
-
-            border-top:
-                1px solid
-                rgba(255,255,255,0.07);
-
-            background:
-                rgba(7,26,43,0.48);
-        }
-
-
-        .message-form {
-
-            display:
-                flex;
-
-            align-items:
-                center;
-
-            gap:
-                8px;
-        }
-
-
-        .message-input {
-
-            flex:
-                1;
-
-            min-width:
-                0;
-
-            height:
-                40px;
-
-            border:
-                1px solid
-                rgba(0,194,184,0.42);
-
-            outline:
-                none;
-
-            background:
-                #0B263D;
-
-            color:
-                var(--text-main);
-
-            border-radius:
-                11px;
-
-            padding:
-                0 13px;
-
-            font-size:
-                12px;
-
-            transition:
-                var(--transition);
-        }
-
-
-        .message-input::placeholder {
-
-            color:
-                #7895A8;
-        }
-
-
-        .message-input:focus {
-
-            border-color:
-                var(--primary-teal);
-
-            box-shadow:
-                0 0 0 3px
-                rgba(0,194,184,0.08);
-        }
-
-
-        .send-btn {
-
-            width:
-                40px;
-
-            height:
-                40px;
-
-            flex-shrink:
-                0;
-
-            border:
-                none;
-
-            border-radius:
-                11px;
+        .sent .message-bubble {
 
             background:
                 linear-gradient(
@@ -993,48 +428,165 @@
                     var(--primary-blue)
                 );
 
-            color:
-                #FFFFFF;
+            color: white;
 
-            display:
-                flex;
-
-            align-items:
-                center;
-
-            justify-content:
-                center;
-
-            font-size:
-                16px;
-
-            cursor:
-                pointer;
-
-            transition:
-                var(--transition);
-
-            box-shadow:
-                0 5px 16px
-                rgba(0,194,184,0.18);
+            border-bottom-right-radius: 4px;
         }
 
 
-        .send-btn:hover {
+        .received .message-bubble {
 
-            transform:
-                translateY(-2px);
+            background: var(--input-bg);
+
+            color: var(--text-main);
+
+            border:
+                1px solid
+                var(--border);
+
+            border-bottom-left-radius: 4px;
+        }
+
+
+        .message-time {
+
+            display: block;
+
+            margin-top: 4px;
+
+            font-size: 9px;
+
+            opacity: 0.65;
+
+            text-align: right;
+        }
+
+
+        /* =====================================================
+           INPUT
+        ====================================================== */
+
+        .chat-input-area {
+
+            padding: 15px;
+
+            background:
+                rgba(7,26,43,0.8);
+
+            border-top:
+                1px solid
+                var(--border);
+        }
+
+
+        .chat-form {
+
+            display: flex;
+
+            gap: 10px;
+        }
+
+
+        .message-input {
+
+            flex: 1;
+
+            background: var(--input-bg);
+
+            color: var(--text-main);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.10);
+
+            border-radius: 13px;
+
+            padding: 12px 15px;
+
+            outline: none;
+
+            font-size: 13px;
+        }
+
+
+        .message-input::placeholder {
+
+            color: var(--text-light);
+        }
+
+
+        .message-input:focus {
+
+            border-color:
+                rgba(0,194,184,0.5);
+
+            box-shadow:
+                0 0 0 3px
+                rgba(0,194,184,0.08);
+        }
+
+
+        .send-button {
+
+            width: 48px;
+
+            height: 48px;
+
+            border: none;
+
+            border-radius: 13px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--primary-teal),
+                    var(--primary-blue)
+                );
+
+            color: white;
+
+            font-size: 18px;
+
+            transition: 0.2s;
+        }
+
+
+        .send-button:hover {
+
+            transform: translateY(-1px);
 
             box-shadow:
                 0 8px 22px
-                rgba(0,194,184,0.28);
+                rgba(0,194,184,0.25);
         }
 
 
-        .send-btn:active {
+        /* =====================================================
+           FOOTER
+        ====================================================== */
 
-            transform:
-                translateY(0);
+        .site-footer {
+
+            background: #04111E;
+
+            border-top:
+                1px solid
+                rgba(255,255,255,0.06);
+
+            padding: 28px 0;
+
+            color:
+                rgba(255,255,255,0.45);
+
+            font-size: 11px;
+
+            text-align: center;
         }
 
 
@@ -1044,189 +596,47 @@
 
         @media (max-width: 767px) {
 
-            .navbar {
+            .chat-wrapper {
 
-                padding:
-                    9px 0;
-            }
+                margin-top: 25px;
 
-
-            .navbar-brand {
-
-                font-size:
-                    1.05rem;
-            }
-
-
-            .brand-icon {
-
-                width:
-                    32px;
-
-                height:
-                    32px;
-
-                font-size:
-                    15px;
-            }
-
-
-            .btn-browse {
-
-                padding:
-                    6px 10px;
-
-                font-size:
-                    10px;
-            }
-
-
-            .chat-page {
-
-                padding:
-                    10px 7px 15px;
+                padding: 0 10px;
             }
 
 
             .chat-card {
 
-                height:
-                    calc(100vh - 85px);
+                height: calc(100vh - 150px);
 
-                min-height:
-                    450px;
+                min-height: 500px;
 
-                border-radius:
-                    15px;
+                border-radius: 17px;
+            }
+
+
+            .messages {
+
+                padding: 17px;
+            }
+
+
+            .message-bubble {
+
+                max-width: 82%;
             }
 
 
             .chat-header {
 
-                min-height:
-                    64px;
-
-                padding:
-                    10px 11px;
+                padding: 14px 15px;
             }
 
 
-            .chat-back {
+            .btn-nav {
 
-                width:
-                    34px;
+                padding: 6px 9px;
 
-                height:
-                    34px;
-
-                margin-right:
-                    8px;
-            }
-
-
-            .chat-avatar {
-
-                width:
-                    38px;
-
-                height:
-                    38px;
-
-                margin-right:
-                    9px;
-            }
-
-
-            .chat-user-name {
-
-                font-size:
-                    12px;
-            }
-
-
-            .chat-user-status {
-
-                font-size:
-                    9px;
-            }
-
-
-            .messages-container {
-
-                padding:
-                    16px 10px;
-            }
-
-
-            .message-bubble {
-
-                max-width:
-                    82%;
-
-                padding:
-                    9px 11px 6px;
-            }
-
-
-            .message-text {
-
-                font-size:
-                    12px;
-            }
-
-
-            .message-form-container {
-
-                padding:
-                    8px 9px 10px;
-            }
-
-
-            .message-input {
-
-                height:
-                    38px;
-
-                font-size:
-                    11px;
-            }
-
-
-            .send-btn {
-
-                width:
-                    38px;
-
-                height:
-                    38px;
-            }
-        }
-
-
-        /* =====================================================
-           SMALL MOBILE
-        ====================================================== */
-
-        @media (max-width: 400px) {
-
-            .navbar-brand span:last-child {
-
-                display:
-                    none;
-            }
-
-
-            .chat-user-name {
-
-                max-width:
-                    190px;
-            }
-
-
-            .message-bubble {
-
-                max-width:
-                    88%;
+                font-size: 10px;
             }
         }
 
@@ -1246,8 +656,6 @@
 
     <div class="container">
 
-        <!-- BRAND -->
-
         <a
             class="navbar-brand"
             href="/">
@@ -1265,17 +673,41 @@
         </a>
 
 
-        <!-- BROWSE -->
+        <div class="d-flex align-items-center">
 
-        <a
-            href="/browse"
-            class="btn-browse">
+            <a
+                href="/browse"
+                class="btn btn-outline-light btn-sm btn-nav me-2">
 
-            <i class="bi bi-grid me-1"></i>
+                <i class="bi bi-grid me-1"></i>
 
-            Browse
+                Browse
 
-        </a>
+            </a>
+
+
+            <a
+                href="/profile"
+                class="btn btn-outline-light btn-sm btn-nav me-2">
+
+                <i class="bi bi-person me-1"></i>
+
+                Profile
+
+            </a>
+
+
+            <a
+                href="/logout"
+                class="btn btn-light btn-sm btn-nav">
+
+                <i class="bi bi-box-arrow-right me-1"></i>
+
+                Logout
+
+            </a>
+
+        </div>
 
     </div>
 
@@ -1283,313 +715,263 @@
 
 
 <!-- =========================================================
-     CHAT PAGE
+     MAIN
 ========================================================== -->
 
-<main class="chat-page">
+<main>
+
+    <div class="chat-wrapper">
 
 
-    <!-- =====================================================
-         CHAT CARD
-    ====================================================== -->
+        <!-- BACK -->
 
-    <section class="chat-card">
+        <a
+            href="/browse"
+            class="back-link">
 
+            <i class="bi bi-arrow-left"></i>
 
-        <!-- =================================================
-             CHAT HEADER
-        ================================================== -->
+            Back to Browse
 
-        <header class="chat-header">
-
-
-            <!-- BACK -->
-
-            <a
-                href="/browse"
-                class="chat-back"
-                title="Back">
-
-                <i class="bi bi-arrow-left"></i>
-
-            </a>
-
-
-            <!-- AVATAR -->
-
-            <div
-                class="chat-avatar"
-                th:text="${#strings.substring(otherUser.name, 0, 1).toUpperCase()}">
-
-                U
-
-            </div>
-
-
-            <!-- USER INFO -->
-
-            <div class="chat-user-info">
-
-                <div
-                    class="chat-user-name"
-                    th:text="${otherUser.name}">
-
-                    User Name
-
-                </div>
-
-
-                <div class="chat-user-status">
-
-                    <span class="status-dot"></span>
-
-                    <span>
-                        Campus Trade Member
-                    </span>
-
-                </div>
-
-            </div>
-
-        </header>
+        </a>
 
 
         <!-- =================================================
-             MESSAGES
+             CHAT CARD
         ================================================== -->
 
-        <div
-            class="messages-container"
-            id="messagesContainer">
+        <div class="chat-card">
 
 
             <!-- =================================================
-                 EMPTY CHAT
+                 CHAT HEADER
+            ================================================== -->
+
+            <div class="chat-header">
+
+
+                <div
+                    class="avatar"
+                    th:text="${#strings.substring(otherUser.name,0,1).toUpperCase()}">
+
+                    S
+
+                </div>
+
+
+                <div>
+
+                    <div
+                        class="chat-user-name"
+                        th:text="${otherUser.name}">
+
+                        Seller Name
+
+                    </div>
+
+
+                    <div
+                        class="chat-user-email"
+                        th:text="${otherUser.email}">
+
+                        seller@email.com
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 MESSAGES
             ================================================== -->
 
             <div
-                th:if="${#lists.isEmpty(messages)}"
-                class="empty-chat">
+                class="messages"
+                id="messagesContainer">
 
-                <div class="empty-chat-icon">
+
+                <!-- EMPTY CHAT -->
+
+                <div
+                    class="empty-chat"
+                    th:if="${#lists.isEmpty(messages)}">
 
                     <i class="bi bi-chat-dots"></i>
 
+                    <h5>
+                        Start a conversation
+                    </h5>
+
+                    <p>
+                        Send a message to
+                        <strong th:text="${otherUser.name}">
+                            the seller
+                        </strong>.
+                    </p>
+
                 </div>
 
 
-                <h5>
-                    Start a conversation
-                </h5>
+                <!-- MESSAGE LOOP -->
+
+                <div
+                    th:each="msg : ${messages}"
+                    class="message-row"
+                    th:classappend="${msg.sender.id == currentUser.id} ? ' sent' : ' received'">
 
 
-                <p>
+                    <div class="message-bubble">
 
-                    Send a message to
 
-                    <span
-                        th:text="${otherUser.name}">
-                        this student
-                    </span>
+                        <span
+                            th:text="${msg.message}">
+                            Hello
+                        </span>
 
-                </p>
+
+                        <span class="message-time">
+
+                            <span
+                                th:text="${#temporals.format(msg.sentAt, 'dd MMM, hh:mm a')}">
+
+                                28 Aug, 01:30 PM
+
+                            </span>
+
+                        </span>
+
+
+                    </div>
+
+                </div>
 
             </div>
 
 
             <!-- =================================================
-                 MESSAGE
+                 MESSAGE INPUT
             ================================================== -->
 
-            <div
-                th:each="msg : ${messages}"
-                class="message-row"
-                th:classappend="${msg.sender.id == currentUser.id} ? 'sent' : 'received'">
+            <div class="chat-input-area">
 
 
-                <div class="message-bubble">
+                <form
+                    class="chat-form"
+                    method="post"
+                    action="/chat/send">
 
 
-                    <!-- MESSAGE -->
-
-                    <div
-                        class="message-text"
-                        th:text="${msg.message}">
-
-                        Hello
-
-                    </div>
+                    <input
+                        type="hidden"
+                        name="receiverId"
+                        th:value="${otherUser.id}">
 
 
-                    <!-- TIME -->
+                    <input
+                        type="text"
+                        name="message"
+                        class="message-input"
+                        placeholder="Type your message..."
+                        autocomplete="off"
+                        required>
 
-                    <div
-                        class="message-time"
-                        th:text="${#temporals.format(msg.sentAt, 'hh:mm a')}">
 
-                        12:30 PM
+                    <button
+                        type="submit"
+                        class="send-button"
+                        title="Send message">
 
-                    </div>
+                        <i class="bi bi-send-fill"></i>
 
-                </div>
+                    </button>
+
+                </form>
 
             </div>
 
         </div>
 
-
-        <!-- =================================================
-             MESSAGE FORM
-        ================================================== -->
-
-        <div class="message-form-container">
-
-            <form
-                th:action="@{/chat/{id}/send(id=${otherUser.id})}"
-                method="post"
-                class="message-form"
-                id="messageForm">
-
-
-                <!-- INPUT -->
-
-                <input
-                    type="text"
-                    name="message"
-                    id="messageInput"
-                    class="message-input"
-                    placeholder="Type a message..."
-                    autocomplete="off"
-                    maxlength="2000"
-                    required>
-
-
-                <!-- SEND -->
-
-                <button
-                    type="submit"
-                    class="send-btn"
-                    title="Send message">
-
-                    <i class="bi bi-send-fill"></i>
-
-                </button>
-
-            </form>
-
-        </div>
-
-    </section>
+    </div>
 
 </main>
 
 
 <!-- =========================================================
-     BOOTSTRAP JS
+     FOOTER
 ========================================================== -->
 
-<script
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
-</script>
+<footer class="site-footer">
+
+    <div class="container">
+
+        <div>
+
+            <i
+                class="bi bi-shop me-1"
+                style="color:#00C2B8;">
+            </i>
+
+            Campus Trade
+
+        </div>
+
+        <div class="mt-2">
+
+            &copy; 2026 Campus Trade.
+            Built for students, by students.
+
+        </div>
+
+    </div>
+
+</footer>
 
 
 <!-- =========================================================
-     CHAT JAVASCRIPT
+     JAVASCRIPT
 ========================================================== -->
 
 <script>
 
-    document.addEventListener("DOMContentLoaded", function () {
+    // Automatically scroll to latest message
 
-        const messagesContainer =
-            document.getElementById("messagesContainer");
+    const messagesContainer =
+        document.getElementById("messagesContainer");
 
-        const messageInput =
-            document.getElementById("messageInput");
+    if (messagesContainer) {
 
-        const messageForm =
-            document.getElementById("messageForm");
-
-
-        /* ================================================
-           SCROLL TO BOTTOM
-        ================================================= */
-
-        if (messagesContainer) {
-
-            messagesContainer.scrollTop =
-                messagesContainer.scrollHeight;
-        }
+        messagesContainer.scrollTop =
+            messagesContainer.scrollHeight;
+    }
 
 
-        /* ================================================
-           FOCUS INPUT
-        ================================================= */
+    // Enter = send message
+    // Shift + Enter = new line
 
-        if (messageInput) {
+    const input =
+        document.querySelector(".message-input");
 
-            messageInput.focus();
-        }
+    if (input) {
 
+        input.addEventListener(
+            "keydown",
+            function(event) {
 
-        /* ================================================
-           ENTER TO SEND
-        ================================================= */
+                if (
+                    event.key === "Enter" &&
+                    !event.shiftKey
+                ) {
 
-        if (messageInput && messageForm) {
+                    event.preventDefault();
 
-            messageInput.addEventListener(
-                "keydown",
-                function (event) {
-
-                    if (
-                        event.key === "Enter" &&
-                        !event.shiftKey
-                    ) {
-
-                        event.preventDefault();
-
-                        if (
-                            messageInput.value.trim() !== ""
-                        ) {
-
-                            messageForm.submit();
-                        }
-                    }
-
+                    this.form.submit();
                 }
-            );
-        }
 
-
-        /* ================================================
-           PREVENT EMPTY SUBMISSION
-        ================================================= */
-
-        if (messageForm) {
-
-            messageForm.addEventListener(
-                "submit",
-                function (event) {
-
-                    if (
-                        messageInput.value.trim() === ""
-                    ) {
-
-                        event.preventDefault();
-
-                        messageInput.focus();
-
-                        return;
-                    }
-
-                    messageInput.value =
-                        messageInput.value.trim();
-                }
-            );
-        }
-
-    });
+            }
+        );
+    }
 
 </script>
 

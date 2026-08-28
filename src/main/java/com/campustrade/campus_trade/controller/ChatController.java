@@ -28,8 +28,7 @@ public class ChatController {
     }
 
     // =========================================================
-    // OPEN CHAT
-    // URL: /chat/{userId}
+    // OPEN CHAT WITH USER
     // =========================================================
 
     @GetMapping("/chat/{userId}")
@@ -56,12 +55,17 @@ public class ChatController {
             return "redirect:/login";
         }
 
-        // Person we are chatting with
+        // Seller / other user
         User otherUser =
                 userRepository.findById(userId)
                         .orElse(null);
 
         if (otherUser == null) {
+            return "redirect:/browse";
+        }
+
+        // Prevent chatting with yourself
+        if (currentUser.getId().equals(otherUser.getId())) {
             return "redirect:/browse";
         }
 
@@ -78,16 +82,19 @@ public class ChatController {
         // Mark received messages as read
         for (Message message : messages) {
 
-            if (message.getReceiver().getId()
+            if (message.getReceiver()
+                    .getId()
                     .equals(currentUser.getId())) {
 
-                message.setRead(true);
+                if (!message.isRead()) {
+
+                    message.setRead(true);
+
+                    messageRepository.save(message);
+                }
             }
         }
 
-        messageRepository.saveAll(messages);
-
-        // Send data to Thymeleaf
         model.addAttribute("currentUser", currentUser);
         model.addAttribute("otherUser", otherUser);
         model.addAttribute("messages", messages);
@@ -98,12 +105,11 @@ public class ChatController {
 
     // =========================================================
     // SEND MESSAGE
-    // URL: POST /chat/{userId}/send
     // =========================================================
 
-    @PostMapping("/chat/{userId}/send")
+    @PostMapping("/chat/send")
     public String sendMessage(
-            @PathVariable Long userId,
+            @RequestParam Long receiverId,
             @RequestParam String message,
             HttpSession session) {
 
@@ -115,34 +121,35 @@ public class ChatController {
             return "redirect:/login";
         }
 
-        // Ignore empty message
-        if (message == null ||
-                message.trim().isEmpty()) {
-
-            return "redirect:/chat/" + userId;
-        }
-
         // Current user
         User sender =
                 userRepository.findByEmail(loggedInEmail)
                         .orElse(null);
 
         if (sender == null) {
+            session.invalidate();
             return "redirect:/login";
         }
 
         // Receiver
         User receiver =
-                userRepository.findById(userId)
+                userRepository.findById(receiverId)
                         .orElse(null);
 
         if (receiver == null) {
             return "redirect:/browse";
         }
 
-        // Prevent messaging yourself
+        // Don't allow empty messages
+        if (message == null || message.trim().isEmpty()) {
+
+            return "redirect:/chat/" + receiverId;
+        }
+
+        // Don't allow sending message to yourself
         if (sender.getId().equals(receiver.getId())) {
-            return "redirect:/chat/" + userId;
+
+            return "redirect:/browse";
         }
 
         // Create message
@@ -153,21 +160,20 @@ public class ChatController {
                         message.trim()
                 );
 
-        // Save to database
+        // Save message
         messageRepository.save(newMessage);
 
         // Return to conversation
-        return "redirect:/chat/" + userId;
+        return "redirect:/chat/" + receiverId;
     }
 
 
     // =========================================================
     // CHAT LIST
-    // URL: /messages
     // =========================================================
 
-    @GetMapping("/messages")
-    public String messages(
+    @GetMapping("/chats")
+    public String chats(
             HttpSession session,
             Model model) {
 
@@ -183,36 +189,24 @@ public class ChatController {
                         .orElse(null);
 
         if (currentUser == null) {
+            session.invalidate();
             return "redirect:/login";
         }
 
         List<Message> receivedMessages =
                 messageRepository
-                        .findByReceiverOrderBySentAtDesc(
-                                currentUser
-                        );
-
-        long unreadCount =
-                messageRepository
-                        .countByReceiverAndIsReadFalse(
-                                currentUser
-                        );
-
-        model.addAttribute(
-                "messages",
-                receivedMessages
-        );
-
-        model.addAttribute(
-                "unreadCount",
-                unreadCount
-        );
+                        .findByReceiverOrderBySentAtDesc(currentUser);
 
         model.addAttribute(
                 "currentUser",
                 currentUser
         );
 
-        return "messages";
+        model.addAttribute(
+                "messages",
+                receivedMessages
+        );
+
+        return "chats";
     }
 }

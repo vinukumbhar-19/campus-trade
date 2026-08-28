@@ -5,18 +5,14 @@
 
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title
-        th:text="${item.title} + ' | Campus Trade'">
+    <title th:text="${item.title} + ' | Campus Trade'">
         Item Detail | Campus Trade
     </title>
 
-    <meta
-        name="description"
-        content="View item details on Campus Trade.">
+    <meta name="description"
+          content="View item details on Campus Trade.">
 
     <!-- Bootstrap -->
     <link
@@ -28,15 +24,9 @@
         rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-
     <style>
 
-        /* =====================================================
-           CAMPUS TRADE DARK THEME
-        ====================================================== */
-
         :root {
-
             --primary-dark: #071A2B;
             --primary-mid: #0D3B5C;
             --primary-blue: #168AAD;
@@ -44,11 +34,7 @@
             --accent: #5DEDE4;
 
             --background: #071A2B;
-            --background-light: #0A2238;
-
             --card-bg: #102F47;
-            --card-hover: #143B57;
-
             --input-bg: #0B263D;
 
             --text-main: #EAF4F4;
@@ -60,16 +46,9 @@
             --soft-teal: rgba(0,194,184,0.12);
             --soft-blue: rgba(22,138,173,0.12);
 
-            --shadow-sm:
-                0 5px 20px rgba(0,0,0,0.18);
-
-            --shadow-md:
-                0 12px 35px rgba(0,0,0,0.25);
-
             --shadow-lg:
                 0 25px 70px rgba(0,0,0,0.35);
 
-            --radius-md: 14px;
             --radius-lg: 20px;
             --radius-xl: 28px;
 
@@ -77,10 +56,6 @@
                 0.25s cubic-bezier(0.4,0,0.2,1);
         }
 
-
-        /* =====================================================
-           RESET
-        ====================================================== */
 
         * {
             margin: 0;
@@ -114,8 +89,7 @@
 
                 var(--background);
 
-            color:
-                var(--text-main);
+            color: var(--text-main);
 
             font-family:
                 Inter,
@@ -126,11 +100,9 @@
                 Arial,
                 sans-serif;
 
-            line-height:
-                1.6;
+            line-height: 1.6;
 
-            -webkit-font-smoothing:
-                antialiased;
+            -webkit-font-smoothing: antialiased;
         }
 
 
@@ -337,11 +309,28 @@
 
             box-shadow:
                 var(--shadow-lg);
+
+            animation:
+                fadeUp 0.6s ease;
+        }
+
+
+        @keyframes fadeUp {
+
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
 
         /* =====================================================
-           IMAGE SECTION
+           IMAGE
         ====================================================== */
 
         .item-hero {
@@ -466,7 +455,7 @@
 
 
         /* =====================================================
-           DETAIL CONTENT
+           CONTENT
         ====================================================== */
 
         .detail-content {
@@ -477,7 +466,7 @@
 
 
         /* =====================================================
-           CATEGORY / CONDITION
+           BADGES
         ====================================================== */
 
         .badges-row {
@@ -714,7 +703,7 @@
 
 
         /* =====================================================
-           CONTACT BUTTON
+           CHAT BUTTON
         ====================================================== */
 
         .btn-contact {
@@ -768,6 +757,9 @@
 
             margin-bottom:
                 15px;
+
+            cursor:
+                pointer;
         }
 
 
@@ -918,7 +910,7 @@
 
 
         /* =====================================================
-           INFORMATION BOX
+           INFO
         ====================================================== */
 
         .info-box {
@@ -997,23 +989,15 @@
         @media (max-width: 991px) {
 
             .item-hero {
-
-                height:
-                    350px;
+                height: 350px;
             }
-
 
             .side-panel {
-
-                margin-top:
-                    10px;
+                margin-top: 10px;
             }
 
-
             .seller-card {
-
-                margin-top:
-                    0;
+                margin-top: 0;
             }
         }
 
@@ -1021,71 +1005,41 @@
         @media (max-width: 767px) {
 
             .navbar {
-
-                padding:
-                    10px 0;
+                padding: 10px 0;
             }
-
 
             .navbar-brand {
-
-                font-size:
-                    1.1rem;
+                font-size: 1.1rem;
             }
-
 
             .brand-icon {
-
-                width:
-                    34px;
-
-                height:
-                    34px;
+                width: 34px;
+                height: 34px;
             }
-
 
             .btn-nav {
-
-                padding:
-                    6px 9px;
-
-                font-size:
-                    10px;
+                padding: 6px 9px;
+                font-size: 10px;
             }
-
 
             .detail-wrapper {
-
-                padding:
-                    30px 0 55px;
+                padding: 30px 0 55px;
             }
-
 
             .item-hero {
-
-                height:
-                    280px;
+                height: 280px;
             }
-
 
             .detail-content {
-
-                padding:
-                    25px 20px;
+                padding: 25px 20px;
             }
-
 
             .item-title {
-
-                font-size:
-                    1.65rem;
+                font-size: 1.65rem;
             }
 
-
             .price-tag {
-
-                font-size:
-                    1.8rem;
+                font-size: 1.8rem;
             }
         }
 
@@ -1093,33 +1047,16 @@
         @media (max-width: 400px) {
 
             .navbar .btn-nav {
-
-                padding:
-                    5px 7px;
-
-                font-size:
-                    9px;
+                padding: 5px 7px;
+                font-size: 9px;
             }
-
-
-            .navbar .btn-nav.me-2 {
-
-                margin-right:
-                    3px !important;
-            }
-
 
             .item-hero {
-
-                height:
-                    230px;
+                height: 230px;
             }
 
-
             .detail-content {
-
-                padding:
-                    22px 16px;
+                padding: 22px 16px;
             }
         }
 
@@ -1138,7 +1075,6 @@
 <nav class="navbar navbar-dark">
 
     <div class="container">
-
 
         <!-- BRAND -->
 
@@ -1161,9 +1097,7 @@
 
         <!-- NAVIGATION -->
 
-        <div
-            class="d-flex align-items-center">
-
+        <div class="d-flex align-items-center">
 
             <a
                 href="/browse"
@@ -1172,6 +1106,17 @@
                 <i class="bi bi-grid me-1"></i>
 
                 Browse
+
+            </a>
+
+
+            <a
+                href="/chat"
+                class="btn btn-outline-light btn-sm btn-nav me-2">
+
+                <i class="bi bi-chat-dots me-1"></i>
+
+                Chat
 
             </a>
 
@@ -1204,7 +1149,6 @@
 </nav>
 
 
-
 <!-- =========================================================
      MAIN
 ========================================================== -->
@@ -1227,7 +1171,6 @@
         </a>
 
 
-
         <!-- =================================================
              DETAIL CARD
         ================================================== -->
@@ -1235,9 +1178,7 @@
         <div class="detail-card">
 
 
-            <!-- =============================================
-                 ITEM IMAGE
-            ============================================== -->
+            <!-- ITEM IMAGE -->
 
             <div class="item-hero">
 
@@ -1263,20 +1204,14 @@
             </div>
 
 
-
-            <!-- =============================================
-                 CONTENT
-            ============================================== -->
+            <!-- CONTENT -->
 
             <div class="detail-content">
-
 
                 <div class="row g-4 g-lg-5">
 
 
-                    <!-- =====================================
-                         LEFT CONTENT
-                    ====================================== -->
+                    <!-- LEFT CONTENT -->
 
                     <div class="col-lg-8">
 
@@ -1285,38 +1220,44 @@
 
                         <div class="badges-row">
 
-
-                            <span
-                                class="badge-info">
+                            <span class="badge-info">
 
                                 <i class="bi bi-check-circle-fill"></i>
 
                                 <span
                                     th:text="${item.itemCondition}">
-
                                     Condition
+                                </span>
 
+                            </span>
+
+
+                            <span class="badge-category">
+
+                                <i class="bi bi-tag-fill"></i>
+
+                                <span
+                                    th:text="${item.category}">
+                                    Category
                                 </span>
 
                             </span>
 
 
                             <span
-                                class="badge-category">
+                                class="badge-info"
+                                th:if="${item.status != null}">
 
-                                <i class="bi bi-tag-fill"></i>
+                                <i class="bi bi-circle-fill"></i>
 
                                 <span
-                                    th:text="${item.category}">
-
-                                    Category
-
+                                    th:text="${item.status}">
+                                    AVAILABLE
                                 </span>
 
                             </span>
 
                         </div>
-
 
 
                         <!-- TITLE -->
@@ -1330,17 +1271,15 @@
                         </h1>
 
 
-
                         <!-- DESCRIPTION -->
 
                         <div>
 
-                            <h3
-                                class="description-title">
+                            <h3 class="description-title">
 
                                 <i
                                     class="bi bi-card-text me-1"
-                                    style="color: #00C2B8;">
+                                    style="color:#00C2B8;">
                                 </i>
 
                                 Description
@@ -1350,7 +1289,7 @@
 
                             <p
                                 class="description"
-                                th:text="${item.description} ?: 'No description provided.'">
+                                th:text="${item.description != null and !item.description.isBlank() ? item.description : 'No description provided.'}">
 
                                 Description
 
@@ -1361,13 +1300,9 @@
                     </div>
 
 
-
-                    <!-- =====================================
-                         RIGHT SIDEBAR
-                    ====================================== -->
+                    <!-- RIGHT SIDEBAR -->
 
                     <div class="col-lg-4">
-
 
                         <div class="side-panel">
 
@@ -1394,26 +1329,27 @@
                             </div>
 
 
-
-                            <!-- CONTACT -->
+                            <!-- =================================================
+                                 CHAT WITH SELLER
+                            ================================================== -->
 
                             <button
                                 type="button"
                                 class="btn-contact"
-                                onclick="contactSeller()">
+                                th:if="${item.seller != null}"
+                                th:attr="data-seller-id=${item.seller.id}"
+                                onclick="chatWithSeller(this)">
 
                                 <i class="bi bi-chat-dots-fill"></i>
 
-                                Contact Seller
+                                Chat with Seller
 
                             </button>
-
 
 
                             <!-- SELLER -->
 
                             <div class="seller-card">
-
 
                                 <div class="seller-heading">
 
@@ -1432,6 +1368,7 @@
 
                                     <div
                                         class="seller-avatar"
+                                        th:if="${item.seller != null and item.seller.name != null and !item.seller.name.isBlank()}"
                                         th:text="${#strings.substring(item.seller.name,0,1).toUpperCase()}">
 
                                         S
@@ -1443,10 +1380,9 @@
 
                                     <div class="seller-details">
 
-
                                         <div
                                             class="seller-name"
-                                            th:text="${item.seller.name}">
+                                            th:text="${item.seller != null ? item.seller.name : 'Unknown Seller'}">
 
                                             Seller Name
 
@@ -1455,7 +1391,7 @@
 
                                         <div
                                             class="seller-email"
-                                            th:text="${item.seller.email}">
+                                            th:text="${item.seller != null ? item.seller.email : ''}">
 
                                             seller@email.com
 
@@ -1466,7 +1402,6 @@
                                 </div>
 
 
-
                                 <!-- INFO -->
 
                                 <div class="info-box">
@@ -1475,9 +1410,9 @@
 
                                     <span>
 
-                                        Contact the seller to
-                                        discuss availability,
-                                        price and meeting details.
+                                        Chat with the seller to discuss
+                                        availability, price and meeting
+                                        details.
 
                                     </span>
 
@@ -1500,7 +1435,6 @@
 </main>
 
 
-
 <!-- =========================================================
      FOOTER
 ========================================================== -->
@@ -1509,12 +1443,11 @@
 
     <div class="container">
 
-
         <div>
 
             <i
                 class="bi bi-shop me-1"
-                style="color: #00C2B8;">
+                style="color:#00C2B8;">
             </i>
 
             Campus Trade
@@ -1534,33 +1467,39 @@
 </footer>
 
 
-
 <!-- =========================================================
      JAVASCRIPT
 ========================================================== -->
 
 <script>
 
-    function contactSeller() {
+    function chatWithSeller(button) {
 
-        const emailElement =
-            document.querySelector(".seller-email");
+        const sellerId =
+            button.getAttribute("data-seller-id");
 
-        if (!emailElement) {
+
+        if (!sellerId) {
+
+            alert("Seller information not available.");
+
             return;
         }
 
-        const email =
-            emailElement.textContent.trim();
 
-        if (!email) {
-            return;
-        }
+        /*
+         * Open the Campus Trade chat page.
+         *
+         * Example:
+         *
+         * /chat?userId=5
+         *
+         * The ChatController will receive seller ID
+         * and load the conversation.
+         */
 
         window.location.href =
-            "mailto:" + email +
-            "?subject=Campus Trade Item Inquiry";
-
+            "/chat?userId=" + encodeURIComponent(sellerId);
     }
 
 </script>
