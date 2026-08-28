@@ -54,6 +54,9 @@ public class UserController {
             @RequestParam String password,
             Model model) {
 
+        name = name.trim();
+        email = email.trim().toLowerCase();
+
         if (userRepository.findByEmail(email).isPresent()) {
 
             model.addAttribute(
@@ -82,6 +85,7 @@ public class UserController {
     @GetMapping("/login")
     public String loginPage(
             @RequestParam(required = false) String registered,
+            @RequestParam(required = false) String logout,
             Model model) {
 
         if ("true".equals(registered)) {
@@ -89,6 +93,14 @@ public class UserController {
             model.addAttribute(
                     "success",
                     "Registration successful. Please login."
+            );
+        }
+
+        if (logout != null) {
+
+            model.addAttribute(
+                    "success",
+                    "You have been logged out successfully."
             );
         }
 
@@ -106,9 +118,14 @@ public class UserController {
             HttpServletRequest request,
             Model model) {
 
-        User user =
-                userRepository.findByEmail(email).orElse(null);
+        email = email.trim().toLowerCase();
 
+        User user =
+                userRepository
+                        .findByEmail(email)
+                        .orElse(null);
+
+        // Invalid credentials
         if (user == null ||
                 !passwordEncoder.matches(
                         password,
@@ -122,9 +139,27 @@ public class UserController {
             return "login";
         }
 
-        // Create session
-        HttpSession session = request.getSession();
+        // =====================================================
+        // CREATE SESSION
+        // =====================================================
 
+        HttpSession session =
+                request.getSession(true);
+
+        /*
+         * MAIN LOGIN SESSION
+         *
+         * All controllers should use currentUser.
+         */
+        session.setAttribute(
+                "currentUser",
+                user
+        );
+
+        /*
+         * Compatibility attributes.
+         * These can be used by existing HTML pages.
+         */
         session.setAttribute(
                 "loggedInUser",
                 user.getEmail()
@@ -135,10 +170,13 @@ public class UserController {
                 user.getName()
         );
 
-        // Get IP
-        String ipAddress = request.getRemoteAddr();
+        // =====================================================
+        // LOGIN HISTORY
+        // =====================================================
 
-        // Save login history
+        String ipAddress =
+                request.getRemoteAddr();
+
         LoginHistory loginHistory =
                 new LoginHistory(
                         user.getEmail(),
@@ -148,7 +186,158 @@ public class UserController {
 
         loginHistoryRepository.save(loginHistory);
 
-        return "redirect:/browse";
+        // =====================================================
+        // GO TO HOME
+        // =====================================================
+
+        return "redirect:/";
+    }
+
+    // =========================================================
+    // PROFILE
+    // =========================================================
+
+    @GetMapping("/profile")
+    public String profile(
+            HttpServletRequest request,
+            Model model) {
+
+        HttpSession session =
+                request.getSession(false);
+
+        if (session == null) {
+            return "redirect:/login";
+        }
+
+        User user =
+                (User) session.getAttribute("currentUser");
+
+        if (user == null) {
+            return "redirect:/login";
+        }
+
+        model.addAttribute(
+                "user",
+                user
+        );
+
+        return "profile";
+    }
+
+    // =========================================================
+    // EDIT PROFILE
+    // =========================================================
+
+    @GetMapping("/profile/edit")
+    public String editProfile(
+            HttpServletRequest request,
+            Model model) {
+
+        HttpSession session =
+                request.getSession(false);
+
+        if (session == null) {
+            return "redirect:/login";
+        }
+
+        User user =
+                (User) session.getAttribute("currentUser");
+
+        if (user == null) {
+            return "redirect:/login";
+        }
+
+        model.addAttribute(
+                "user",
+                user
+        );
+
+        return "edit-profile";
+    }
+
+    // =========================================================
+    // UPDATE PROFILE
+    // =========================================================
+
+    @PostMapping("/profile/update")
+    public String updateProfile(
+            @RequestParam String name,
+            @RequestParam String email,
+            HttpServletRequest request,
+            Model model) {
+
+        HttpSession session =
+                request.getSession(false);
+
+        if (session == null) {
+            return "redirect:/login";
+        }
+
+        User currentUser =
+                (User) session.getAttribute("currentUser");
+
+        if (currentUser == null) {
+            return "redirect:/login";
+        }
+
+        name = name.trim();
+        email = email.trim().toLowerCase();
+
+        // =====================================================
+        // CHECK EMAIL
+        // =====================================================
+
+        User existingUser =
+                userRepository
+                        .findByEmail(email)
+                        .orElse(null);
+
+        if (existingUser != null &&
+                !existingUser.getId()
+                        .equals(currentUser.getId())) {
+
+            model.addAttribute(
+                    "error",
+                    "Email is already registered by another user."
+            );
+
+            model.addAttribute(
+                    "user",
+                    currentUser
+            );
+
+            return "edit-profile";
+        }
+
+        // =====================================================
+        // UPDATE USER
+        // =====================================================
+
+        currentUser.setName(name);
+        currentUser.setEmail(email);
+
+        userRepository.save(currentUser);
+
+        // =====================================================
+        // UPDATE SESSION
+        // =====================================================
+
+        session.setAttribute(
+                "currentUser",
+                currentUser
+        );
+
+        session.setAttribute(
+                "loggedInUser",
+                currentUser.getEmail()
+        );
+
+        session.setAttribute(
+                "userName",
+                currentUser.getName()
+        );
+
+        return "redirect:/profile?success=Profile updated successfully";
     }
 
     // =========================================================
@@ -156,7 +345,23 @@ public class UserController {
     // =========================================================
 
     @GetMapping("/login-history")
-    public String loginHistory(Model model) {
+    public String loginHistory(
+            HttpServletRequest request,
+            Model model) {
+
+        HttpSession session =
+                request.getSession(false);
+
+        if (session == null) {
+            return "redirect:/login";
+        }
+
+        User user =
+                (User) session.getAttribute("currentUser");
+
+        if (user == null) {
+            return "redirect:/login";
+        }
 
         model.addAttribute(
                 "loginHistory",
@@ -172,7 +377,8 @@ public class UserController {
     // =========================================================
 
     @GetMapping("/logout")
-    public String logout(HttpServletRequest request) {
+    public String logout(
+            HttpServletRequest request) {
 
         HttpSession session =
                 request.getSession(false);
@@ -181,6 +387,6 @@ public class UserController {
             session.invalidate();
         }
 
-        return "redirect:/login";
+        return "redirect:/login?logout=true";
     }
 }

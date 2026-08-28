@@ -5,35 +5,30 @@
 
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>My Profile | Campus Trade</title>
 
     <meta
         name="description"
-        content="View and manage your Campus Trade profile.">
+        content="View and manage your Campus Trade profile."
+    >
 
     <!-- Bootstrap -->
     <link
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-        rel="stylesheet">
+        rel="stylesheet"
+    >
 
     <!-- Bootstrap Icons -->
     <link
         rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
 
     <style>
 
-        /* =====================================================
-           CAMPUS TRADE DARK THEME
-        ====================================================== */
-
         :root {
-
             --primary-dark: #071A2B;
             --primary-mid: #0D3B5C;
             --primary-blue: #168AAD;
@@ -41,11 +36,7 @@
             --accent: #5DEDE4;
 
             --background: #071A2B;
-            --background-light: #0A2238;
-
             --card-bg: #102F47;
-            --card-hover: #143B57;
-
             --input-bg: #0B263D;
 
             --text-main: #EAF4F4;
@@ -55,7 +46,6 @@
             --border: rgba(255,255,255,0.09);
 
             --soft-teal: rgba(0,194,184,0.12);
-            --soft-blue: rgba(22,138,173,0.12);
 
             --success: #35D49A;
             --success-soft: rgba(53,212,154,0.10);
@@ -63,27 +53,14 @@
             --danger: #FF5C70;
             --danger-soft: rgba(255,92,112,0.10);
 
-            --shadow-sm:
-                0 5px 20px rgba(0,0,0,0.18);
-
-            --shadow-md:
-                0 12px 35px rgba(0,0,0,0.25);
-
-            --shadow-lg:
-                0 25px 70px rgba(0,0,0,0.35);
+            --shadow-lg: 0 25px 70px rgba(0,0,0,0.35);
 
             --radius-md: 14px;
-            --radius-lg: 20px;
             --radius-xl: 28px;
 
-            --transition:
-                0.25s cubic-bezier(0.4,0,0.2,1);
+            --transition: 0.25s cubic-bezier(0.4,0,0.2,1);
         }
 
-
-        /* =====================================================
-           RESET
-        ====================================================== */
 
         * {
             margin: 0;
@@ -98,11 +75,9 @@
 
 
         body {
-
             min-height: 100vh;
 
             background:
-
                 radial-gradient(
                     circle at 10% 10%,
                     rgba(0,194,184,0.07),
@@ -117,8 +92,7 @@
 
                 var(--background);
 
-            color:
-                var(--text-main);
+            color: var(--text-main);
 
             font-family:
                 Inter,
@@ -131,8 +105,7 @@
 
             line-height: 1.6;
 
-            -webkit-font-smoothing:
-                antialiased;
+            -webkit-font-smoothing: antialiased;
         }
 
 
@@ -143,82 +116,58 @@
 
         /* =====================================================
            NAVBAR
-        ====================================================== */
+        ===================================================== */
 
         .navbar {
-
-            background:
-                rgba(7,26,43,0.97);
+            background: rgba(7,26,43,0.97);
 
             border-bottom:
-                1px solid
-                rgba(255,255,255,0.07);
+                1px solid rgba(255,255,255,0.07);
 
-            padding:
-                12px 0;
+            padding: 12px 0;
 
-            position:
-                sticky;
+            position: sticky;
 
-            top:
-                0;
+            top: 0;
 
-            z-index:
-                1000;
+            z-index: 1000;
 
-            backdrop-filter:
-                blur(15px);
+            backdrop-filter: blur(15px);
 
             box-shadow:
-                0 4px 20px
-                rgba(0,0,0,0.20);
+                0 4px 20px rgba(0,0,0,0.20);
         }
 
 
         .navbar-brand {
+            display: flex;
 
-            display:
-                flex;
+            align-items: center;
 
-            align-items:
-                center;
+            gap: 10px;
 
-            gap:
-                10px;
+            color: #FFFFFF !important;
 
-            color:
-                #FFFFFF !important;
+            font-size: 1.3rem;
 
-            font-size:
-                1.3rem;
+            font-weight: 800;
 
-            font-weight:
-                800;
-
-            letter-spacing:
-                -0.5px;
+            letter-spacing: -0.5px;
         }
 
 
         .brand-icon {
+            width: 39px;
 
-            width:
-                39px;
+            height: 39px;
 
-            height:
-                39px;
+            border-radius: 11px;
 
-            border-radius:
-                11px;
+            display: flex;
 
-            display:
-                flex;
+            align-items: center;
 
-            align-items:
-                center;
-
-            justify-content:
-                center;
+            justify-content: center;
 
             background:
                 linear-gradient(
@@ -227,151 +176,111 @@
                     var(--primary-teal)
                 );
 
-            color:
-                #FFFFFF;
+            color: #FFFFFF;
 
-            font-size:
-                19px;
+            font-size: 19px;
 
             box-shadow:
-                0 5px 18px
-                rgba(0,194,184,0.25);
+                0 5px 18px rgba(0,194,184,0.25);
         }
 
 
         .btn-nav {
+            border-radius: 10px;
 
-            border-radius:
-                10px;
+            padding: 7px 15px;
 
-            padding:
-                7px 15px;
+            font-size: 13px;
 
-            font-size:
-                13px;
+            font-weight: 650;
 
-            font-weight:
-                650;
-
-            transition:
-                var(--transition);
+            transition: var(--transition);
         }
 
 
         .btn-nav:hover {
-
-            transform:
-                translateY(-1px);
+            transform: translateY(-1px);
         }
 
 
         /* =====================================================
            PROFILE PAGE
-        ====================================================== */
+        ===================================================== */
 
         .profile-container {
+            width: 100%;
 
-            width:
-                100%;
+            max-width: 580px;
 
-            max-width:
-                580px;
+            margin: 0 auto;
 
-            margin:
-                0 auto;
-
-            padding:
-                50px 15px 80px;
+            padding: 50px 15px 80px;
         }
 
 
         /* =====================================================
            ALERTS
-        ====================================================== */
+        ===================================================== */
 
         .custom-alert {
+            border-radius: var(--radius-md);
 
-            border-radius:
-                var(--radius-md);
+            border: 1px solid;
 
-            border:
-                1px solid;
+            padding: 13px 16px;
 
-            padding:
-                13px 16px;
+            font-size: 13px;
 
-            font-size:
-                13px;
-
-            margin-bottom:
-                20px;
+            margin-bottom: 20px;
         }
 
 
         .alert-success-custom {
+            background: var(--success-soft);
 
-            background:
-                var(--success-soft);
+            border-color: rgba(53,212,154,0.20);
 
-            border-color:
-                rgba(53,212,154,0.20);
-
-            color:
-                #6DE7B5;
+            color: #6DE7B5;
         }
 
 
         .alert-danger-custom {
+            background: var(--danger-soft);
 
-            background:
-                var(--danger-soft);
+            border-color: rgba(255,92,112,0.20);
 
-            border-color:
-                rgba(255,92,112,0.20);
-
-            color:
-                #FF8795;
+            color: #FF8795;
         }
 
 
         /* =====================================================
            PROFILE CARD
-        ====================================================== */
+        ===================================================== */
 
         .profile-card {
-
-            background:
-                var(--card-bg);
+            background: var(--card-bg);
 
             border:
-                1px solid
-                var(--border);
+                1px solid var(--border);
 
-            border-radius:
-                var(--radius-xl);
+            border-radius: var(--radius-xl);
 
-            overflow:
-                hidden;
+            overflow: hidden;
 
-            box-shadow:
-                var(--shadow-lg);
+            box-shadow: var(--shadow-lg);
 
-            position:
-                relative;
+            position: relative;
         }
 
 
         /* =====================================================
            PROFILE HEADER
-        ====================================================== */
+        ===================================================== */
 
         .profile-header {
+            position: relative;
 
-            position:
-                relative;
-
-            overflow:
-                hidden;
+            overflow: hidden;
 
             background:
                 linear-gradient(
@@ -381,384 +290,272 @@
                     #00A8A8
                 );
 
-            color:
-                #FFFFFF;
+            color: #FFFFFF;
 
-            padding:
-                45px 25px 40px;
+            padding: 45px 25px 40px;
 
-            text-align:
-                center;
+            text-align: center;
         }
 
 
         .profile-header::before {
+            content: "";
 
-            content:
-                "";
+            position: absolute;
 
-            position:
-                absolute;
+            width: 260px;
 
-            width:
-                260px;
+            height: 260px;
 
-            height:
-                260px;
+            border-radius: 50%;
 
-            border-radius:
-                50%;
+            background: rgba(255,255,255,0.06);
 
-            background:
-                rgba(255,255,255,0.06);
+            top: -150px;
 
-            top:
-                -150px;
-
-            right:
-                -80px;
+            right: -80px;
         }
 
 
         .profile-header::after {
+            content: "";
 
-            content:
-                "";
+            position: absolute;
 
-            position:
-                absolute;
+            width: 200px;
 
-            width:
-                200px;
+            height: 200px;
 
-            height:
-                200px;
+            border-radius: 50%;
 
-            border-radius:
-                50%;
+            background: rgba(255,255,255,0.04);
 
-            background:
-                rgba(255,255,255,0.04);
+            bottom: -130px;
 
-            bottom:
-                -130px;
-
-            left:
-                -90px;
+            left: -90px;
         }
 
 
         .profile-header-content {
+            position: relative;
 
-            position:
-                relative;
-
-            z-index:
-                2;
+            z-index: 2;
         }
 
 
         /* =====================================================
            AVATAR
-        ====================================================== */
+        ===================================================== */
 
         .avatar {
+            width: 95px;
 
-            width:
-                95px;
+            height: 95px;
 
-            height:
-                95px;
+            margin: 0 auto 17px;
 
-            margin:
-                0 auto 17px;
+            background: rgba(7,26,43,0.85);
 
-            background:
-                rgba(7,26,43,0.85);
-
-            color:
-                var(--accent);
+            color: var(--accent);
 
             border:
-                3px solid
-                rgba(255,255,255,0.25);
+                3px solid rgba(255,255,255,0.25);
 
-            border-radius:
-                50%;
+            border-radius: 50%;
 
-            display:
-                flex;
+            display: flex;
 
-            align-items:
-                center;
+            align-items: center;
 
-            justify-content:
-                center;
+            justify-content: center;
 
-            font-size:
-                2.5rem;
+            font-size: 2.5rem;
 
-            font-weight:
-                800;
+            font-weight: 800;
 
             box-shadow:
-                0 10px 30px
-                rgba(0,0,0,0.25);
+                0 10px 30px rgba(0,0,0,0.25);
         }
 
 
         .profile-header h1 {
+            font-size: 1.55rem;
 
-            font-size:
-                1.55rem;
+            font-weight: 800;
 
-            font-weight:
-                800;
+            margin: 0 0 4px;
 
-            margin:
-                0 0 4px;
-
-            color:
-                #FFFFFF;
+            color: #FFFFFF;
         }
 
 
         .profile-header p {
+            color: rgba(255,255,255,0.78);
 
-            color:
-                rgba(255,255,255,0.78);
+            margin: 0;
 
-            margin:
-                0;
-
-            font-size:
-                13px;
+            font-size: 13px;
         }
 
 
         .member-badge {
+            display: inline-flex;
 
-            display:
-                inline-flex;
+            align-items: center;
 
-            align-items:
-                center;
+            gap: 6px;
 
-            gap:
-                6px;
+            margin-top: 14px;
 
-            margin-top:
-                14px;
+            padding: 6px 11px;
 
-            padding:
-                6px 11px;
+            border-radius: 50px;
 
-            border-radius:
-                50px;
-
-            background:
-                rgba(255,255,255,0.09);
+            background: rgba(255,255,255,0.09);
 
             border:
-                1px solid
-                rgba(255,255,255,0.16);
+                1px solid rgba(255,255,255,0.16);
 
-            color:
-                rgba(255,255,255,0.90);
+            color: rgba(255,255,255,0.90);
 
-            font-size:
-                10px;
+            font-size: 10px;
 
-            font-weight:
-                600;
+            font-weight: 600;
         }
 
 
         /* =====================================================
            PROFILE BODY
-        ====================================================== */
+        ===================================================== */
 
         .profile-body {
-
-            padding:
-                25px;
+            padding: 25px;
         }
 
 
         /* =====================================================
            INFO ROW
-        ====================================================== */
+        ===================================================== */
 
         .info-row {
+            display: flex;
 
-            display:
-                flex;
+            align-items: center;
 
-            align-items:
-                center;
-
-            padding:
-                15px 0;
+            padding: 15px 0;
 
             border-bottom:
-                1px solid
-                rgba(255,255,255,0.07);
+                1px solid rgba(255,255,255,0.07);
         }
 
 
         .info-row:first-child {
-
-            padding-top:
-                5px;
+            padding-top: 5px;
         }
 
 
         .info-row:last-child {
+            border-bottom: none;
 
-            border-bottom:
-                none;
-
-            padding-bottom:
-                5px;
+            padding-bottom: 5px;
         }
 
 
         .info-icon {
+            width: 46px;
 
-            width:
-                46px;
+            height: 46px;
 
-            height:
-                46px;
+            flex-shrink: 0;
 
-            flex-shrink:
-                0;
-
-            background:
-                var(--soft-teal);
+            background: var(--soft-teal);
 
             border:
-                1px solid
-                rgba(0,194,184,0.12);
+                1px solid rgba(0,194,184,0.12);
 
-            color:
-                var(--accent);
+            color: var(--accent);
 
-            border-radius:
-                13px;
+            border-radius: 13px;
 
-            display:
-                flex;
+            display: flex;
 
-            align-items:
-                center;
+            align-items: center;
 
-            justify-content:
-                center;
+            justify-content: center;
 
-            font-size:
-                18px;
+            font-size: 18px;
 
-            margin-right:
-                14px;
+            margin-right: 14px;
         }
 
 
         .info-content {
+            min-width: 0;
 
-            min-width:
-                0;
-
-            flex:
-                1;
+            flex: 1;
         }
 
 
         .info-label {
+            font-size: 10px;
 
-            font-size:
-                10px;
+            color: var(--text-light);
 
-            color:
-                var(--text-light);
+            text-transform: uppercase;
 
-            text-transform:
-                uppercase;
+            letter-spacing: 0.08em;
 
-            letter-spacing:
-                0.08em;
+            font-weight: 650;
 
-            font-weight:
-                650;
-
-            margin-bottom:
-                2px;
+            margin-bottom: 2px;
         }
 
 
         .info-value {
+            font-weight: 650;
 
-            font-weight:
-                650;
+            font-size: 14px;
 
-            font-size:
-                14px;
+            color: var(--text-main);
 
-            color:
-                var(--text-main);
-
-            word-break:
-                break-word;
+            word-break: break-word;
         }
 
 
         /* =====================================================
            PASSWORD
-        ====================================================== */
+        ===================================================== */
 
         .password-value {
+            letter-spacing: 3px;
 
-            letter-spacing:
-                3px;
-
-            color:
-                var(--text-secondary);
+            color: var(--text-secondary);
         }
 
 
         /* =====================================================
            ACTION BUTTONS
-        ====================================================== */
+        ===================================================== */
 
         .profile-actions {
+            margin-top: 25px;
 
-            margin-top:
-                25px;
+            display: grid;
 
-            display:
-                grid;
+            grid-template-columns: 1fr 1fr;
 
-            grid-template-columns:
-                1fr 1fr;
-
-            gap:
-                10px;
+            gap: 10px;
         }
 
 
         .btn-edit {
+            display: flex;
 
-            display:
-                flex;
+            align-items: center;
 
-            align-items:
-                center;
+            justify-content: center;
 
-            justify-content:
-                center;
-
-            gap:
-                7px;
+            gap: 7px;
 
             background:
                 linear-gradient(
@@ -767,172 +564,121 @@
                     var(--primary-blue)
                 );
 
-            border:
-                none;
+            border: none;
 
-            border-radius:
-                11px;
+            border-radius: 11px;
 
-            padding:
-                12px;
+            padding: 12px;
 
-            color:
-                #FFFFFF;
+            color: #FFFFFF;
 
-            font-size:
-                13px;
+            font-size: 13px;
 
-            font-weight:
-                700;
+            font-weight: 700;
 
-            transition:
-                var(--transition);
+            transition: var(--transition);
 
             box-shadow:
-                0 6px 20px
-                rgba(0,194,184,0.16);
+                0 6px 20px rgba(0,194,184,0.16);
         }
 
 
         .btn-edit:hover {
+            color: #FFFFFF;
 
-            color:
-                #FFFFFF;
-
-            transform:
-                translateY(-2px);
+            transform: translateY(-2px);
 
             box-shadow:
-                0 10px 26px
-                rgba(0,194,184,0.28);
+                0 10px 26px rgba(0,194,184,0.28);
         }
 
 
         .btn-listings {
+            display: flex;
 
-            display:
-                flex;
+            align-items: center;
 
-            align-items:
-                center;
+            justify-content: center;
 
-            justify-content:
-                center;
+            gap: 7px;
 
-            gap:
-                7px;
-
-            background:
-                rgba(0,194,184,0.06);
+            background: rgba(0,194,184,0.06);
 
             border:
-                1px solid
-                rgba(0,194,184,0.25);
+                1px solid rgba(0,194,184,0.25);
 
-            border-radius:
-                11px;
+            border-radius: 11px;
 
-            padding:
-                12px;
+            padding: 12px;
 
-            color:
-                var(--accent);
+            color: var(--accent);
 
-            font-size:
-                13px;
+            font-size: 13px;
 
-            font-weight:
-                700;
+            font-weight: 700;
 
-            transition:
-                var(--transition);
+            transition: var(--transition);
         }
 
 
         .btn-listings:hover {
+            color: #FFFFFF;
 
-            color:
-                #FFFFFF;
+            background: var(--primary-teal);
 
-            background:
-                var(--primary-teal);
+            border-color: var(--primary-teal);
 
-            border-color:
-                var(--primary-teal);
-
-            transform:
-                translateY(-2px);
+            transform: translateY(-2px);
         }
 
 
         /* =====================================================
            QUICK LINKS
-        ====================================================== */
+        ===================================================== */
 
         .quick-links {
+            display: grid;
 
-            display:
-                grid;
+            grid-template-columns: 1fr 1fr;
 
-            grid-template-columns:
-                1fr 1fr;
+            gap: 10px;
 
-            gap:
-                10px;
-
-            margin-top:
-                10px;
+            margin-top: 10px;
         }
 
 
         .quick-link {
+            display: flex;
 
-            display:
-                flex;
+            align-items: center;
 
-            align-items:
-                center;
+            justify-content: center;
 
-            justify-content:
-                center;
+            gap: 6px;
 
-            gap:
-                6px;
+            padding: 10px;
 
-            padding:
-                10px;
+            border-radius: 10px;
 
-            border-radius:
-                10px;
-
-            background:
-                rgba(255,255,255,0.03);
+            background: rgba(255,255,255,0.03);
 
             border:
-                1px solid
-                rgba(255,255,255,0.08);
+                1px solid rgba(255,255,255,0.08);
 
-            color:
-                var(--text-secondary);
+            color: var(--text-secondary);
 
-            font-size:
-                11px;
+            font-size: 11px;
 
-            font-weight:
-                600;
+            font-weight: 600;
 
-            transition:
-                var(--transition);
+            transition: var(--transition);
         }
 
 
         .quick-link:hover {
+            background: rgba(255,255,255,0.07);
 
-            background:
-                rgba(255,255,255,0.07);
-
-            color:
-                #FFFFFF;
+            color: #FFFFFF;
 
             border-color:
                 rgba(255,255,255,0.15);
@@ -941,147 +687,93 @@
 
         /* =====================================================
            FOOTER
-        ====================================================== */
+        ===================================================== */
 
         .site-footer {
-
-            background:
-                #04111E;
+            background: #04111E;
 
             border-top:
-                1px solid
-                rgba(255,255,255,0.06);
+                1px solid rgba(255,255,255,0.06);
 
-            text-align:
-                center;
+            text-align: center;
 
-            padding:
-                28px 0;
+            padding: 28px 0;
 
-            color:
-                rgba(255,255,255,0.45);
+            color: rgba(255,255,255,0.45);
 
-            font-size:
-                11px;
+            font-size: 11px;
         }
 
 
         /* =====================================================
            MOBILE
-        ====================================================== */
+        ===================================================== */
 
         @media (max-width: 767px) {
 
             .navbar {
-
-                padding:
-                    10px 0;
+                padding: 10px 0;
             }
-
 
             .navbar-brand {
-
-                font-size:
-                    1.1rem;
+                font-size: 1.1rem;
             }
-
 
             .brand-icon {
-
-                width:
-                    34px;
-
-                height:
-                    34px;
+                width: 34px;
+                height: 34px;
             }
-
 
             .btn-nav {
-
-                padding:
-                    6px 9px;
-
-                font-size:
-                    10px;
+                padding: 6px 9px;
+                font-size: 10px;
             }
-
 
             .profile-container {
-
-                padding:
-                    30px 12px 55px;
+                padding: 30px 12px 55px;
             }
-
 
             .profile-header {
-
-                padding:
-                    35px 20px 32px;
+                padding: 35px 20px 32px;
             }
-
 
             .profile-body {
-
-                padding:
-                    20px;
+                padding: 20px;
             }
 
-
             .profile-actions {
-
-                grid-template-columns:
-                    1fr;
+                grid-template-columns: 1fr;
             }
         }
 
 
         /* =====================================================
            SMALL MOBILE
-        ====================================================== */
+        ===================================================== */
 
         @media (max-width: 400px) {
 
             .navbar .btn-nav {
-
-                padding:
-                    5px 7px;
-
-                font-size:
-                    9px;
+                padding: 5px 7px;
+                font-size: 9px;
             }
-
 
             .navbar .btn-nav.me-2 {
-
-                margin-right:
-                    3px !important;
+                margin-right: 3px !important;
             }
-
 
             .avatar {
-
-                width:
-                    82px;
-
-                height:
-                    82px;
-
-                font-size:
-                    2.1rem;
+                width: 82px;
+                height: 82px;
+                font-size: 2.1rem;
             }
-
 
             .profile-header h1 {
-
-                font-size:
-                    1.35rem;
+                font-size: 1.35rem;
             }
 
-
             .profile-body {
-
-                padding:
-                    18px;
+                padding: 18px;
             }
         }
 
@@ -1092,7 +784,6 @@
 
 <body>
 
-
 <!-- =========================================================
      NAVBAR
 ========================================================== -->
@@ -1101,7 +792,6 @@
 
     <div class="container">
 
-
         <!-- BRAND -->
 
         <a
@@ -1109,9 +799,7 @@
             href="/">
 
             <span class="brand-icon">
-
                 <i class="bi bi-shop"></i>
-
             </span>
 
             <span>
@@ -1123,16 +811,13 @@
 
         <!-- NAVIGATION -->
 
-        <div
-            class="d-flex align-items-center">
-
+        <div class="d-flex align-items-center">
 
             <button
                 onclick="history.back()"
                 class="btn btn-outline-light btn-sm btn-nav me-2">
 
                 <i class="bi bi-arrow-left me-1"></i>
-
                 Back
 
             </button>
@@ -1143,7 +828,6 @@
                 class="btn btn-outline-light btn-sm btn-nav me-2">
 
                 <i class="bi bi-grid me-1"></i>
-
                 Browse
 
             </a>
@@ -1154,7 +838,6 @@
                 class="btn btn-light btn-sm btn-nav">
 
                 <i class="bi bi-box-arrow-right me-1"></i>
-
                 Logout
 
             </a>
@@ -1166,7 +849,6 @@
 </nav>
 
 
-
 <!-- =========================================================
      MAIN
 ========================================================== -->
@@ -1174,52 +856,36 @@
 <main class="profile-container">
 
 
-    <!-- =====================================================
-         SUCCESS MESSAGE
-    ====================================================== -->
+    <!-- SUCCESS MESSAGE -->
 
     <div
         th:if="${success}"
         class="custom-alert alert-success-custom"
         role="alert">
 
-        <i
-            class="bi bi-check-circle-fill me-2">
-        </i>
+        <i class="bi bi-check-circle-fill me-2"></i>
 
-        <span
-            th:text="${success}">
-
+        <span th:text="${success}">
             Success
-
         </span>
 
     </div>
 
 
-
-    <!-- =====================================================
-         ERROR MESSAGE
-    ====================================================== -->
+    <!-- ERROR MESSAGE -->
 
     <div
         th:if="${error}"
         class="custom-alert alert-danger-custom"
         role="alert">
 
-        <i
-            class="bi bi-exclamation-circle-fill me-2">
-        </i>
+        <i class="bi bi-exclamation-circle-fill me-2"></i>
 
-        <span
-            th:text="${error}">
-
+        <span th:text="${error}">
             Error
-
         </span>
 
     </div>
-
 
 
     <!-- =====================================================
@@ -1229,9 +895,7 @@
     <div class="profile-card">
 
 
-        <!-- =================================================
-             PROFILE HEADER
-        ================================================== -->
+        <!-- PROFILE HEADER -->
 
         <div class="profile-header">
 
@@ -1242,9 +906,11 @@
 
                 <div
                     class="avatar"
-                    th:text="${#strings.substring(user.name,0,1).toUpperCase()}">
+                    th:text="${user != null and user.name != null and !user.name.isEmpty()
+                              ? #strings.substring(user.name,0,1).toUpperCase()
+                              : 'U'}">
 
-                    V
+                    U
 
                 </div>
 
@@ -1252,9 +918,9 @@
                 <!-- NAME -->
 
                 <h1
-                    th:text="${user.name}">
+                    th:text="${user != null ? user.name : 'User'}">
 
-                    Vinit
+                    User
 
                 </h1>
 
@@ -1277,7 +943,6 @@
         </div>
 
 
-
         <!-- =================================================
              PROFILE BODY
         ================================================== -->
@@ -1285,12 +950,9 @@
         <div class="profile-body">
 
 
-            <!-- =============================================
-                 FULL NAME
-            ============================================== -->
+            <!-- FULL NAME -->
 
             <div class="info-row">
-
 
                 <div class="info-icon">
 
@@ -1298,19 +960,17 @@
 
                 </div>
 
-
                 <div class="info-content">
 
                     <div class="info-label">
                         Full Name
                     </div>
 
-
                     <div
                         class="info-value"
-                        th:text="${user.name}">
+                        th:text="${user != null ? user.name : 'Not available'}">
 
-                        Vinit
+                        Not available
 
                     </div>
 
@@ -1319,13 +979,9 @@
             </div>
 
 
-
-            <!-- =============================================
-                 EMAIL
-            ============================================== -->
+            <!-- EMAIL -->
 
             <div class="info-row">
-
 
                 <div class="info-icon">
 
@@ -1333,19 +989,17 @@
 
                 </div>
 
-
                 <div class="info-content">
 
                     <div class="info-label">
                         Email Address
                     </div>
 
-
                     <div
                         class="info-value"
-                        th:text="${user.email}">
+                        th:text="${user != null ? user.email : 'Not available'}">
 
-                        vinit@gmail.com
+                        Not available
 
                     </div>
 
@@ -1354,13 +1008,9 @@
             </div>
 
 
-
-            <!-- =============================================
-                 PASSWORD
-            ============================================== -->
+            <!-- PASSWORD -->
 
             <div class="info-row">
-
 
                 <div class="info-icon">
 
@@ -1368,18 +1018,14 @@
 
                 </div>
 
-
                 <div class="info-content">
 
                     <div class="info-label">
                         Password
                     </div>
 
-
                     <div class="info-value password-value">
-
-                        ••••••••
-
+                        ••••••••••
                     </div>
 
                 </div>
@@ -1387,10 +1033,7 @@
             </div>
 
 
-
-            <!-- =============================================
-                 ACTION BUTTONS
-            ============================================== -->
+            <!-- ACTION BUTTONS -->
 
             <div class="profile-actions">
 
@@ -1423,13 +1066,9 @@
             </div>
 
 
-
-            <!-- =============================================
-                 QUICK LINKS
-            ============================================== -->
+            <!-- QUICK LINKS -->
 
             <div class="quick-links">
-
 
                 <a
                     href="/browse"
@@ -1459,7 +1098,6 @@
     </div>
 
 </main>
-
 
 
 <!-- =========================================================
@@ -1494,7 +1132,6 @@
 </footer>
 
 
-
 <!-- =========================================================
      BOOTSTRAP JS
 ========================================================== -->
@@ -1502,7 +1139,6 @@
 <script
     src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
 </script>
-
 
 </body>
 

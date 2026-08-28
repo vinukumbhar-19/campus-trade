@@ -2,60 +2,80 @@ package com.campustrade.campus_trade.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
 
+    // =========================================================
+    // PASSWORD ENCODER
+    // =========================================================
+
     @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+    public PasswordEncoder passwordEncoder() {
+
+        return new BCryptPasswordEncoder();
+    }
+
+    // =========================================================
+    // SECURITY CONFIGURATION
+    // =========================================================
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(
+            HttpSecurity http) throws Exception {
 
         http
-            // Allow access to all Campus Trade pages.
-            // Login and user access are currently handled
-            // by our own controllers/session logic.
+            // -------------------------------------------------
+            // CSRF
+            // -------------------------------------------------
+            .csrf(csrf -> csrf.disable())
+
+            // -------------------------------------------------
+            // AUTHORIZATION
+            // -------------------------------------------------
             .authorizeHttpRequests(auth -> auth
+
+                // PUBLIC PAGES
                 .requestMatchers(
-                    "/",
-                    "/login",
-                    "/register",
-                    "/browse",
-                    "/sell",
-                    "/profile",
-                    "/profile/**",
-                    "/item/**",
-                    "/my-listings",
-                    "/css/**",
-                    "/js/**",
-                    "/images/**",
-                    "/uploads/**"
+                        "/",
+                        "/login",
+                        "/register",
+                        "/css/**",
+                        "/js/**",
+                        "/images/**",
+                        "/uploads/**",
+                        "/favicon.ico"
                 ).permitAll()
+
+                // PUBLIC BROWSE
+                .requestMatchers(
+                        "/browse",
+                        "/item/**"
+                ).permitAll()
+
+                // ALL OTHER REQUESTS
                 .anyRequest().permitAll()
             )
 
-            // We are using our own login form/controller.
+            // -------------------------------------------------
+            // SPRING SECURITY FORM LOGIN
+            // -------------------------------------------------
             .formLogin(form -> form.disable())
 
-            // Logout is handled by our own /logout controller.
-            .logout(logout -> logout.disable())
-
-            // Currently disabled because your custom login
-            // controller is not using Spring Security authentication.
-            .csrf(csrf -> csrf.disable());
+            // -------------------------------------------------
+            // SPRING SECURITY LOGOUT
+            // -------------------------------------------------
+            .logout(logout -> logout.disable());
 
         return http.build();
-    }
-
-    /**
-     * BCrypt encoder used when storing user passwords.
-     */
-    @Bean
-    public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
     }
 }
