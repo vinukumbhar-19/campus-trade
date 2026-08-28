@@ -1,19 +1,18 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
 
 <head>
 
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Browse Items | Campus Trade</title>
 
-    <meta
-        name="description"
-        content="Browse books, electronics, project materials and other items available on Campus Trade.">
+    <meta name="description"
+          content="Browse books, electronics, project materials and other items available on Campus Trade.">
 
     <!-- Bootstrap -->
     <link
@@ -29,8 +28,8 @@
     <style>
 
         /* =====================================================
-           CAMPUS TRADE DARK THEME
-        ====================================================== */
+           ROOT
+        ===================================================== */
 
         :root {
 
@@ -45,6 +44,8 @@
 
             --card-bg: #102F47;
             --card-hover: #143B57;
+
+            --input-bg: #0B263D;
 
             --text-main: #EAF4F4;
             --text-secondary: #A9C0D0;
@@ -73,7 +74,7 @@
 
         /* =====================================================
            RESET
-        ====================================================== */
+        ===================================================== */
 
         * {
             margin: 0;
@@ -107,8 +108,7 @@
 
                 var(--background);
 
-            color:
-                var(--text-main);
+            color: var(--text-main);
 
             font-family:
                 Inter,
@@ -121,8 +121,7 @@
 
             line-height: 1.6;
 
-            -webkit-font-smoothing:
-                antialiased;
+            -webkit-font-smoothing: antialiased;
         }
 
 
@@ -133,7 +132,7 @@
 
         /* =====================================================
            NAVBAR
-        ====================================================== */
+        ===================================================== */
 
         .navbar {
 
@@ -141,8 +140,7 @@
                 rgba(7,26,43,0.97);
 
             border-bottom:
-                1px solid
-                rgba(255,255,255,0.07);
+                1px solid rgba(255,255,255,0.07);
 
             padding:
                 12px 0;
@@ -150,16 +148,17 @@
             position:
                 sticky;
 
-            top: 0;
+            top:
+                0;
 
-            z-index: 1000;
+            z-index:
+                1000;
 
             backdrop-filter:
                 blur(15px);
 
             box-shadow:
-                0 4px 20px
-                rgba(0,0,0,0.20);
+                0 4px 20px rgba(0,0,0,0.20);
         }
 
 
@@ -171,17 +170,13 @@
 
             gap: 10px;
 
-            color:
-                #FFFFFF !important;
+            color: #FFFFFF !important;
 
-            font-size:
-                1.3rem;
+            font-size: 1.3rem;
 
-            font-weight:
-                800;
+            font-weight: 800;
 
-            letter-spacing:
-                -0.5px;
+            letter-spacing: -0.5px;
         }
 
 
@@ -206,46 +201,38 @@
                     var(--primary-teal)
                 );
 
-            color:
-                #FFFFFF;
+            color: #FFFFFF;
 
             font-size: 19px;
 
             box-shadow:
-                0 5px 18px
-                rgba(0,194,184,0.25);
+                0 5px 18px rgba(0,194,184,0.25);
         }
 
 
         .btn-nav {
 
-            border-radius:
-                10px;
+            border-radius: 10px;
 
-            padding:
-                7px 15px;
+            padding: 7px 15px;
 
-            font-size:
-                13px;
+            font-size: 13px;
 
-            font-weight:
-                650;
+            font-weight: 650;
 
-            transition:
-                var(--transition);
+            transition: var(--transition);
         }
 
 
         .btn-nav:hover {
 
-            transform:
-                translateY(-1px);
+            transform: translateY(-1px);
         }
 
 
         /* =====================================================
            PAGE HEADER
-        ====================================================== */
+        ===================================================== */
 
         .page-header {
 
@@ -288,7 +275,7 @@
 
         /* =====================================================
            SEARCH PANEL
-        ====================================================== */
+        ===================================================== */
 
         .search-panel {
 
@@ -296,8 +283,7 @@
                 var(--card-bg);
 
             border:
-                1px solid
-                var(--border);
+                1px solid var(--border);
 
             border-radius:
                 var(--radius-lg);
@@ -332,18 +318,21 @@
         }
 
 
+        /* =====================================================
+           INPUTS
+        ===================================================== */
+
         .form-control,
         .form-select {
 
             background:
-                #0B263D;
+                #0B263D !important;
 
             border:
-                1px solid
-                rgba(255,255,255,0.10);
+                1px solid rgba(255,255,255,0.10);
 
             color:
-                var(--text-main);
+                var(--text-main) !important;
 
             border-radius:
                 11px;
@@ -353,6 +342,9 @@
 
             font-size:
                 13px;
+
+            height:
+                45px;
 
             transition:
                 var(--transition);
@@ -370,10 +362,10 @@
         .form-select:focus {
 
             background:
-                #0B263D;
+                #0B263D !important;
 
             color:
-                #FFFFFF;
+                #FFFFFF !important;
 
             border-color:
                 var(--primary-teal);
@@ -394,13 +386,29 @@
         }
 
 
+        /* =====================================================
+           SEARCH BUTTON - FIXED
+        ===================================================== */
+
         .btn-search {
 
-            width: 100%;
+            width:
+                100%;
 
-            height: 100%;
+            height:
+                45px;
 
-            min-height: 45px;
+            min-height:
+                45px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
 
             border:
                 none;
@@ -424,8 +432,15 @@
             font-weight:
                 700;
 
+            cursor:
+                pointer;
+
             transition:
                 var(--transition);
+
+            box-shadow:
+                0 5px 18px
+                rgba(0,194,184,0.16);
         }
 
 
@@ -435,17 +450,24 @@
                 #FFFFFF;
 
             transform:
-                translateY(-1px);
+                translateY(-2px);
 
             box-shadow:
-                0 7px 20px
-                rgba(0,194,184,0.25);
+                0 9px 25px
+                rgba(0,194,184,0.30);
+        }
+
+
+        .btn-search:active {
+
+            transform:
+                translateY(0);
         }
 
 
         /* =====================================================
-           RESULT HEADER
-        ====================================================== */
+           RESULTS HEADER
+        ===================================================== */
 
         .results-header {
 
@@ -495,12 +517,19 @@
         }
 
 
+        /* =====================================================
+           SELL BUTTON
+        ===================================================== */
+
         .btn-sell {
 
             display:
                 inline-flex;
 
             align-items:
+                center;
+
+            justify-content:
                 center;
 
             gap:
@@ -558,8 +587,8 @@
 
 
         /* =====================================================
-           ITEM CARD
-        ====================================================== */
+           ITEM LINK
+        ===================================================== */
 
         .item-link {
 
@@ -581,6 +610,10 @@
         }
 
 
+        /* =====================================================
+           ITEM CARD
+        ===================================================== */
+
         .item-card {
 
             height:
@@ -590,8 +623,7 @@
                 var(--card-bg);
 
             border:
-                1px solid
-                var(--border);
+                1px solid var(--border);
 
             border-radius:
                 var(--radius-lg);
@@ -628,7 +660,7 @@
 
         /* =====================================================
            ITEM IMAGE
-        ====================================================== */
+        ===================================================== */
 
         .item-img {
 
@@ -713,8 +745,8 @@
 
 
         /* =====================================================
-           CATEGORY BADGE
-        ====================================================== */
+           CATEGORY
+        ===================================================== */
 
         .badge-category {
 
@@ -731,8 +763,7 @@
                 var(--accent);
 
             border:
-                1px solid
-                rgba(0,194,184,0.15);
+                1px solid rgba(0,194,184,0.15);
 
             font-weight:
                 600;
@@ -745,15 +776,12 @@
 
             font-size:
                 10px;
-
-            text-transform:
-                capitalize;
         }
 
 
         /* =====================================================
            PRICE
-        ====================================================== */
+        ===================================================== */
 
         .item-price {
 
@@ -772,8 +800,8 @@
 
 
         /* =====================================================
-           ITEM DETAILS
-        ====================================================== */
+           ITEM CONTENT
+        ===================================================== */
 
         .item-content {
 
@@ -857,8 +885,7 @@
                 10px;
 
             border-top:
-                1px solid
-                rgba(255,255,255,0.07);
+                1px solid rgba(255,255,255,0.07);
 
             color:
                 var(--text-light);
@@ -886,7 +913,7 @@
 
         /* =====================================================
            EMPTY STATE
-        ====================================================== */
+        ===================================================== */
 
         .empty-state {
 
@@ -894,8 +921,7 @@
                 var(--card-bg);
 
             border:
-                1px solid
-                var(--border);
+                1px solid var(--border);
 
             border-radius:
                 var(--radius-lg);
@@ -983,7 +1009,7 @@
 
         /* =====================================================
            FOOTER
-        ====================================================== */
+        ===================================================== */
 
         .site-footer {
 
@@ -994,8 +1020,7 @@
                 #04111E;
 
             border-top:
-                1px solid
-                rgba(255,255,255,0.06);
+                1px solid rgba(255,255,255,0.06);
 
             padding:
                 28px 0;
@@ -1010,7 +1035,7 @@
 
         /* =====================================================
            MOBILE
-        ====================================================== */
+        ===================================================== */
 
         @media (max-width: 767px) {
 
@@ -1063,6 +1088,13 @@
             }
 
 
+            .btn-search {
+
+                height:
+                    45px;
+            }
+
+
             .results-header {
 
                 align-items:
@@ -1093,7 +1125,7 @@
 
         /* =====================================================
            SMALL MOBILE
-        ====================================================== */
+        ===================================================== */
 
         @media (max-width: 400px) {
 
@@ -1157,9 +1189,12 @@
         </a>
 
 
-        <!-- NAVIGATION -->
+        <!-- =================================================
+             LOGGED-IN NAVIGATION
+        ================================================== -->
 
         <div
+            th:if="${session.loggedInUser != null}"
             class="d-flex align-items-center">
 
 
@@ -1186,6 +1221,17 @@
 
 
             <a
+                href="/chats"
+                class="btn btn-outline-light btn-sm btn-nav me-2">
+
+                <i class="bi bi-chat-dots me-1"></i>
+
+                Chats
+
+            </a>
+
+
+            <a
                 href="/logout"
                 class="btn btn-light btn-sm btn-nav">
 
@@ -1197,10 +1243,31 @@
 
         </div>
 
+
+        <!-- =================================================
+             LOGGED-OUT NAVIGATION
+        ================================================== -->
+
+        <div
+            th:if="${session.loggedInUser == null}"
+            class="d-flex align-items-center">
+
+
+            <a
+                href="/login"
+                class="btn btn-light btn-sm btn-nav">
+
+                <i class="bi bi-box-arrow-in-right me-1"></i>
+
+                Login
+
+            </a>
+
+        </div>
+
     </div>
 
 </nav>
-
 
 
 <!-- =========================================================
@@ -1235,7 +1302,6 @@
         </section>
 
 
-
         <!-- =================================================
              SEARCH & FILTER
         ================================================== -->
@@ -1245,7 +1311,7 @@
             <form
                 action="/browse"
                 method="get"
-                class="row g-3">
+                class="row g-3 align-items-end">
 
 
                 <!-- SEARCH -->
@@ -1271,9 +1337,7 @@
                         placeholder="Search books, electronics, tools..."
                         autocomplete="off"
                         th:value="${searchQuery}">
-
                 </div>
-
 
 
                 <!-- CATEGORY -->
@@ -1317,24 +1381,15 @@
                 </div>
 
 
-
                 <!-- SEARCH BUTTON -->
 
                 <div class="col-md-3">
-
-                    <label
-                        class="search-label">
-
-                        &nbsp;
-
-                    </label>
-
 
                     <button
                         type="submit"
                         class="btn-search">
 
-                        <i class="bi bi-search me-1"></i>
+                        <i class="bi bi-search me-2"></i>
 
                         Search Items
 
@@ -1345,7 +1400,6 @@
             </form>
 
         </section>
-
 
 
         <!-- =================================================
@@ -1359,16 +1413,18 @@
 
                 <h2
                     class="results-title"
-                    th:text="${searchQuery} ? 'Search Results' : (${selectedCategory} ? ${selectedCategory} : 'All Items')">
+                    th:text="${searchQuery != null and !searchQuery.isBlank()}
+                        ? 'Search Results'
+                        : (${selectedCategory != null and !selectedCategory.isBlank()}
+                            ? ${selectedCategory}
+                            : 'All Items')">
 
                     All Items
 
                 </h2>
 
 
-                <div
-                    class="results-count"
-                    th:if="${items != null}">
+                <div class="results-count">
 
                     <i class="bi bi-box-seam me-1"></i>
 
@@ -1379,7 +1435,10 @@
             </div>
 
 
+            <!-- ONLY LOGGED-IN USER -->
+
             <a
+                th:if="${session.loggedInUser != null}"
                 href="/sell"
                 class="btn-sell">
 
@@ -1392,13 +1451,12 @@
         </div>
 
 
-
         <!-- =================================================
              EMPTY STATE
         ================================================== -->
 
         <div
-            th:if="${#lists.isEmpty(items)}"
+            th:if="${items == null or #lists.isEmpty(items)}"
             class="empty-state">
 
 
@@ -1422,15 +1480,32 @@
             </p>
 
 
-            <a href="/sell">
+            <!-- ONLY LOGGED-IN USER -->
+
+            <a
+                th:if="${session.loggedInUser != null}"
+                href="/sell">
 
                 Be the first to list something
+
+                <i class="bi bi-arrow-right ms-1"></i>
+
+            </a>
+
+
+            <!-- LOGGED-OUT USER -->
+
+            <a
+                th:if="${session.loggedInUser == null}"
+                href="/login">
+
+                Login to sell an item
+
                 <i class="bi bi-arrow-right ms-1"></i>
 
             </a>
 
         </div>
-
 
 
         <!-- =================================================
@@ -1439,13 +1514,15 @@
 
         <div
             class="row g-4"
-            th:if="${not #lists.isEmpty(items)}">
+            th:if="${items != null and not #lists.isEmpty(items)}">
 
 
             <div
                 class="col-12 col-sm-6 col-lg-4 col-xl-3"
                 th:each="item : ${items}">
 
+
+                <!-- ITEM DETAIL -->
 
                 <a
                     th:href="@{/item/{id}(id=${item.id})}"
@@ -1460,10 +1537,10 @@
                         <div class="item-img">
 
 
-                            <!-- IMAGE -->
+                            <!-- REAL IMAGE -->
 
                             <img
-                                th:if="${item.imageUrl}"
+                                th:if="${item.imageUrl != null and !item.imageUrl.isBlank()}"
                                 th:src="${item.imageUrl}"
                                 th:alt="${item.title}">
 
@@ -1471,12 +1548,12 @@
                             <!-- DEFAULT ICON -->
 
                             <i
-                                th:unless="${item.imageUrl}"
+                                th:if="${item.imageUrl == null or item.imageUrl.isBlank()}"
                                 class="bi bi-box-seam">
+
                             </i>
 
                         </div>
-
 
 
                         <!-- ITEM CONTENT -->
@@ -1510,7 +1587,6 @@
                             </div>
 
 
-
                             <!-- TITLE -->
 
                             <h3
@@ -1520,7 +1596,6 @@
                                 Item Title
 
                             </h3>
-
 
 
                             <!-- CONDITION -->
@@ -1539,7 +1614,6 @@
                                 </span>
 
                             </div>
-
 
 
                             <!-- SELLER -->
@@ -1578,7 +1652,6 @@
 </main>
 
 
-
 <!-- =========================================================
      FOOTER
 ========================================================== -->
@@ -1587,10 +1660,12 @@
 
     <div class="container text-center">
 
+
         <div>
 
             <i
-                class="bi bi-shop me-1">
+                class="bi bi-shop me-1"
+                style="color:#00C2B8;">
             </i>
 
             Campus Trade
@@ -1608,7 +1683,6 @@
     </div>
 
 </footer>
-
 
 
 <!-- =========================================================
