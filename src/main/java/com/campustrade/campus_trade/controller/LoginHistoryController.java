@@ -7,21 +7,14 @@ import com.campustrade.campus_trade.repository.UserRepository;
 
 import jakarta.servlet.http.HttpSession;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-
 import org.springframework.web.bind.annotation.GetMapping;
 
 import java.util.List;
 
 @Controller
 public class LoginHistoryController {
-
-    private static final Logger logger =
-            LoggerFactory.getLogger(LoginHistoryController.class);
 
     private final LoginHistoryRepository loginHistoryRepository;
     private final UserRepository userRepository;
@@ -34,132 +27,81 @@ public class LoginHistoryController {
         this.userRepository = userRepository;
     }
 
-    // =========================================================
-    // LOGIN HISTORY
-    // =========================================================
-
     @GetMapping("/login-history")
-    public String loginHistory(
-            HttpSession session,
-            Model model) {
+    public String loginHistory(HttpSession session, Model model) {
 
-        // -----------------------------------------------------
-        // GET EMAIL FROM SESSION
-        // -----------------------------------------------------
+        // -------------------------------------------------
+        // CHECK LOGIN SESSION
+        // -------------------------------------------------
 
-        Object loggedInUserObject =
-                session.getAttribute("loggedInUser");
+        Object loggedInUserObject = session.getAttribute("loggedInUser");
 
         if (loggedInUserObject == null) {
-
-            logger.warn(
-                    "Login History blocked: No loggedInUser in session."
-            );
-
             return "redirect:/login";
         }
 
-        String email =
-                loggedInUserObject
-                        .toString()
-                        .trim()
-                        .toLowerCase();
+        // -------------------------------------------------
+        // GET CURRENT USER FROM DATABASE
+        // -------------------------------------------------
 
-        logger.info(
-                "Login History requested by: {}",
-                email
-        );
+        String email = loggedInUserObject
+                .toString()
+                .trim()
+                .toLowerCase();
 
-        // -----------------------------------------------------
-        // GET FRESH USER FROM DATABASE
-        // -----------------------------------------------------
+        User currentUser = userRepository
+                .findByEmail(email)
+                .orElse(null);
 
-        User currentUser =
-                userRepository
-                        .findByEmail(email)
-                        .orElse(null);
-
+        // User does not exist
         if (currentUser == null) {
-
-            logger.warn(
-                    "Login History blocked: User not found: {}",
-                    email
-            );
-
             session.invalidate();
-
             return "redirect:/login";
         }
 
-        // -----------------------------------------------------
-        // DEBUG
-        // -----------------------------------------------------
-
-        logger.info(
-                "Login History user: {} | Role: {}",
-                currentUser.getEmail(),
-                currentUser.getRole()
-        );
-
-        // -----------------------------------------------------
+        // -------------------------------------------------
         // ADMIN CHECK
-        // -----------------------------------------------------
+        // -------------------------------------------------
 
-        if (currentUser.getRole() == null) {
-
-            logger.warn(
-                    "Login History blocked: Role is NULL for {}",
-                    currentUser.getEmail()
-            );
+        if (currentUser.getRole() == null ||
+                !currentUser.getRole().trim().equalsIgnoreCase("ADMIN")) {
 
             return "redirect:/";
         }
 
-        if (!currentUser.getRole().trim().equalsIgnoreCase("ADMIN")) {
-
-            logger.warn(
-                    "Login History blocked: {} is not ADMIN. Role = {}",
-                    currentUser.getEmail(),
-                    currentUser.getRole()
-            );
-
-            return "redirect:/";
-        }
-
-        // -----------------------------------------------------
-        // ADMIN VERIFIED
-        // -----------------------------------------------------
-
-        logger.info(
-                "ADMIN ACCESS GRANTED: {}",
-                currentUser.getEmail()
-        );
-
-        // -----------------------------------------------------
+        // -------------------------------------------------
         // GET LOGIN HISTORY
-        // -----------------------------------------------------
+        // -------------------------------------------------
 
         List<LoginHistory> loginHistory =
-                loginHistoryRepository
-                        .findAllByOrderByLoginTimeDesc();
+                loginHistoryRepository.findAllByOrderByLoginTimeDesc();
 
-        // -----------------------------------------------------
+        // -------------------------------------------------
+        // SEPARATE COUNTS
+        // -------------------------------------------------
+
+        // Number of registered students/users
+        long totalRegisteredStudents = userRepository.count();
+
+        // Number of actual login records
+        long totalLoginRecords = loginHistory.size();
+
+        // -------------------------------------------------
         // SEND DATA TO HTML
-        // -----------------------------------------------------
+        // -------------------------------------------------
+
+        model.addAttribute("currentUser", currentUser);
+
+        model.addAttribute("loginHistory", loginHistory);
 
         model.addAttribute(
-                "currentUser",
-                currentUser
+                "totalRegisteredStudents",
+                totalRegisteredStudents
         );
 
         model.addAttribute(
-                "loginHistory",
-                loginHistory
-        );
-
-        model.addAttribute(
-                "totalLogins",
-                loginHistory.size()
+                "totalLoginRecords",
+                totalLoginRecords
         );
 
         return "login-history";

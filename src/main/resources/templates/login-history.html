@@ -9,15 +9,17 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Login History | Campus Trade</title>
+    <title>Login History - Campus Trade</title>
 
+    <!-- Bootstrap -->
     <link
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
         rel="stylesheet">
 
+    <!-- Bootstrap Icons -->
     <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
-        rel="stylesheet">
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <style>
 
@@ -27,186 +29,344 @@
 
         body {
             margin: 0;
+            padding: 0;
             min-height: 100vh;
-            font-family: Arial, Helvetica, sans-serif;
             background:
                 radial-gradient(
                     circle at top left,
-                    #123c52 0%,
-                    #071923 38%,
-                    #041018 100%
+                    #123c55 0%,
+                    #071b28 42%,
+                    #04131c 100%
                 );
             color: #ffffff;
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
         }
 
-        .navbar {
-            background: rgba(4, 16, 24, 0.94);
-            border-bottom: 1px solid rgba(45, 212, 191, 0.18);
-            backdrop-filter: blur(10px);
+        /* ---------------------------------------
+           MAIN CONTAINER
+        --------------------------------------- */
+
+        .main-container {
+            width: 100%;
+            max-width: 1310px;
+            margin: 0 auto;
+            padding: 8px 25px 50px;
         }
 
-        .brand {
-            color: #ffffff;
-            font-size: 1.25rem;
-            font-weight: 700;
+        /* ---------------------------------------
+           BACK BUTTON
+        --------------------------------------- */
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #a8c6db;
             text-decoration: none;
+            font-size: 15px;
+            margin-bottom: 22px;
+            transition: 0.2s ease;
         }
 
-        .brand i {
-            color: #2dd4bf;
+        .back-link:hover {
+            color: #ffffff;
+            transform: translateX(-2px);
         }
 
-        .nav-link {
-            color: #cbd5e1 !important;
+        /* ---------------------------------------
+           PAGE HEADER
+        --------------------------------------- */
+
+        .page-header {
+            margin-bottom: 28px;
         }
 
-        .nav-link:hover {
-            color: #2dd4bf !important;
+        .page-header h1 {
+            margin: 0;
+            font-size: 40px;
+            font-weight: 700;
+            letter-spacing: -1px;
         }
 
-        .page-wrapper {
-            padding: 35px 15px 50px;
+        .page-header p {
+            margin: 8px 0 0;
+            color: #9bbbd1;
+            font-size: 16px;
         }
 
-        .page-title {
+        /* ---------------------------------------
+           STAT CARDS
+        --------------------------------------- */
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            min-height: 115px;
+            padding: 22px;
+            border: 1px solid rgba(0, 210, 200, 0.22);
+            border-radius: 16px;
+            background: rgba(5, 27, 38, 0.78);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .stat-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 220, 210, 0.10);
+            border: 1px solid rgba(0, 220, 210, 0.18);
+            color: #1de0d2;
+            font-size: 27px;
+            flex-shrink: 0;
+        }
+
+        .stat-content {
+            min-width: 0;
+        }
+
+        .stat-number {
+            color: #20d8cf;
+            font-size: 32px;
+            line-height: 1;
             font-weight: 700;
             margin-bottom: 8px;
         }
 
-        .page-subtitle {
-            color: #94a3b8;
-            margin-bottom: 25px;
-        }
-
-        .stats-card {
-            background: rgba(8, 28, 39, 0.88);
-            border: 1px solid rgba(45, 212, 191, 0.16);
-            border-radius: 18px;
-            padding: 22px;
-            margin-bottom: 22px;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
-        }
-
-        .stat-number {
-            color: #2dd4bf;
-            font-size: 2rem;
-            font-weight: 800;
-        }
-
         .stat-label {
-            color: #94a3b8;
-            font-size: 0.9rem;
+            color: #9dbbd0;
+            font-size: 15px;
         }
 
-        .history-card {
-            background: rgba(8, 28, 39, 0.9);
-            border: 1px solid rgba(45, 212, 191, 0.16);
-            border-radius: 18px;
+        /* ---------------------------------------
+           TABLE CARD
+        --------------------------------------- */
+
+        .table-card {
             overflow: hidden;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(0, 210, 200, 0.20);
+            border-radius: 16px;
+            background: rgba(4, 24, 34, 0.88);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.20);
         }
 
-        .card-header-custom {
-            padding: 20px 22px;
+        /* ---------------------------------------
+           TABLE HEADER
+        --------------------------------------- */
+
+        .table-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 22px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(9, 39, 52, 0.75);
         }
 
-        .card-header-custom h5 {
+        .table-title i {
+            color: #11d9d0;
+            font-size: 21px;
+        }
+
+        .table-title h2 {
             margin: 0;
+            font-size: 21px;
             font-weight: 700;
         }
 
-        .table {
+        /* ---------------------------------------
+           TABLE
+        --------------------------------------- */
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .login-table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
             margin: 0;
-            color: #ffffff;
         }
 
-        .table thead th {
-            background: #0c2735;
-            color: #94a3b8;
-            border: none;
-            padding: 15px;
-            font-size: 0.85rem;
-            white-space: nowrap;
+        .login-table thead th {
+            padding: 15px 15px;
+            background: rgba(13, 48, 64, 0.90);
+            color: #a8c8de;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
 
-        .table tbody td {
-            background: transparent;
-            color: #e2e8f0;
-            border-color: rgba(255, 255, 255, 0.06);
-            padding: 15px;
+        .login-table tbody td {
+            padding: 16px 15px;
+            color: #e7f2f8;
+            font-size: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
             vertical-align: middle;
         }
 
-        .table tbody tr:hover td {
-            background: rgba(45, 212, 191, 0.05);
+        .login-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .login-table tbody tr:hover {
+            background: rgba(20, 80, 100, 0.15);
+        }
+
+        /* ---------------------------------------
+           USER EMAIL
+        --------------------------------------- */
+
+        .user-email {
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         .user-icon {
-            width: 38px;
-            height: 38px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
-            display: inline-flex;
+            background: rgba(0, 220, 210, 0.12);
+            color: #13dcd3;
+            display: flex;
             align-items: center;
             justify-content: center;
-            background: rgba(45, 212, 191, 0.12);
-            color: #2dd4bf;
-            margin-right: 10px;
+            flex-shrink: 0;
         }
 
-        .login-badge {
+        .email-text {
+            word-break: break-word;
+        }
+
+        /* ---------------------------------------
+           IP ADDRESS
+        --------------------------------------- */
+
+        .ip-address {
+            display: inline-block;
+            padding: 7px 10px;
+            border-radius: 7px;
+            background: rgba(45, 70, 83, 0.55);
+            color: #b8d2e1;
+            font-family: monospace;
+            font-size: 13px;
+        }
+
+        /* ---------------------------------------
+           SUCCESS STATUS
+        --------------------------------------- */
+
+        .status-success {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 6px 10px;
+            gap: 5px;
+            padding: 7px 12px;
             border-radius: 20px;
-            background: rgba(34, 197, 94, 0.12);
-            color: #4ade80;
-            font-size: 0.8rem;
+            background: rgba(0, 200, 120, 0.12);
+            color: #18d88d;
+            font-size: 13px;
             font-weight: 600;
+            white-space: nowrap;
         }
 
-        .ip-badge {
-            font-family: monospace;
-            background: rgba(148, 163, 184, 0.1);
-            color: #cbd5e1;
-            padding: 5px 8px;
-            border-radius: 6px;
-        }
+        /* ---------------------------------------
+           EMPTY STATE
+        --------------------------------------- */
 
         .empty-state {
             padding: 55px 20px;
             text-align: center;
-            color: #94a3b8;
+            color: #8faec1;
         }
 
         .empty-state i {
-            font-size: 3rem;
-            color: #2dd4bf;
-            margin-bottom: 15px;
+            display: block;
+            font-size: 45px;
+            color: #1bd7ce;
+            margin-bottom: 14px;
         }
 
-        .back-btn {
-            color: #cbd5e1;
-            text-decoration: none;
+        .empty-state h3 {
+            color: #ffffff;
+            font-size: 20px;
+            margin-bottom: 7px;
         }
 
-        .back-btn:hover {
-            color: #2dd4bf;
+        .empty-state p {
+            margin: 0;
+            font-size: 14px;
         }
+
+        /* ---------------------------------------
+           RESPONSIVE
+        --------------------------------------- */
 
         @media (max-width: 768px) {
 
-            .page-wrapper {
-                padding-top: 25px;
+            .main-container {
+                padding: 15px 15px 35px;
             }
 
-            .table-responsive {
-                border-radius: 12px;
+            .page-header h1 {
+                font-size: 32px;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-card {
+                min-height: 100px;
+            }
+
+            .table-title {
+                padding: 16px;
+            }
+
+            .table-title h2 {
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .page-header h1 {
+                font-size: 28px;
+            }
+
+            .page-header p {
+                font-size: 14px;
+            }
+
+            .stat-card {
+                padding: 17px;
             }
 
             .stat-number {
-                font-size: 1.6rem;
+                font-size: 28px;
+            }
+
+            .stat-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 22px;
             }
         }
 
@@ -216,296 +376,240 @@
 
 <body>
 
+<div class="main-container">
 
-<!-- =========================================================
-     NAVBAR
-========================================================== -->
+    <!-- ---------------------------------------
+         BACK TO PROFILE
+    ---------------------------------------- -->
 
-<nav class="navbar navbar-expand-lg">
-
-    <div class="container">
-
-        <a class="brand"
-           th:href="@{/}">
-
-            <i class="bi bi-shop"></i>
-
-            Campus Trade
-
-        </a>
+    <a href="/profile" class="back-link">
+        <i class="bi bi-arrow-left"></i>
+        Back to Profile
+    </a>
 
 
-        <div class="ms-auto d-flex align-items-center gap-3">
+    <!-- ---------------------------------------
+         PAGE HEADER
+    ---------------------------------------- -->
 
-            <a class="nav-link"
-               th:href="@{/}">
+    <div class="page-header">
 
-                <i class="bi bi-house"></i>
-                Home
+        <h1>
+            Login History
+        </h1>
 
-            </a>
+        <p>
+            View login activity recorded by Campus Trade.
+        </p>
 
-            <a class="nav-link"
-               th:href="@{/browse}">
+    </div>
 
-                <i class="bi bi-grid"></i>
-                Browse
 
-            </a>
+    <!-- ---------------------------------------
+         SEPARATE STATISTICS
+    ---------------------------------------- -->
 
-            <a class="nav-link"
-               th:href="@{/profile}">
+    <div class="stats-container">
 
-                <i class="bi bi-person-circle"></i>
-                Profile
+        <!-- REGISTERED STUDENTS -->
 
-            </a>
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                <i class="bi bi-people"></i>
+            </div>
+
+            <div class="stat-content">
+
+                <div class="stat-number"
+                     th:text="${totalRegisteredStudents}">
+                    0
+                </div>
+
+                <div class="stat-label">
+                    Registered Students
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- TOTAL LOGIN RECORDS -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                <i class="bi bi-clock-history"></i>
+            </div>
+
+            <div class="stat-content">
+
+                <div class="stat-number"
+                     th:text="${totalLoginRecords}">
+                    0
+                </div>
+
+                <div class="stat-label">
+                    Total Login Records
+                </div>
+
+            </div>
 
         </div>
 
     </div>
 
-</nav>
 
+    <!-- ---------------------------------------
+         LOGIN HISTORY TABLE
+    ---------------------------------------- -->
 
-<!-- =========================================================
-     MAIN
-========================================================== -->
+    <div class="table-card">
 
-<div class="page-wrapper">
+        <div class="table-title">
 
-    <div class="container">
+            <i class="bi bi-shield-check"></i>
 
-        <!-- Back -->
-
-        <div class="mb-3">
-
-            <a th:href="@{/profile}"
-               class="back-btn">
-
-                <i class="bi bi-arrow-left"></i>
-
-                Back to Profile
-
-            </a>
+            <h2>
+                Recent Login Activity
+            </h2>
 
         </div>
 
 
-        <!-- Title -->
+        <!-- TABLE WITH RECORDS -->
 
-        <h1 class="page-title">
+        <div th:if="${loginHistory != null and !loginHistory.isEmpty()}"
+             class="table-responsive">
 
-            Login History
+            <table class="login-table">
 
-        </h1>
+                <thead>
 
-        <p class="page-subtitle">
+                <tr>
 
-            View login activity recorded by Campus Trade.
+                    <th style="width: 60px;">
+                        #
+                    </th>
 
-        </p>
+                    <th>
+                        User Email
+                    </th>
 
+                    <th>
+                        Login Time
+                    </th>
 
-        <!-- =================================================
-             STAT
-        ================================================== -->
+                    <th>
+                        IP Address
+                    </th>
 
-        <div class="stats-card">
+                    <th>
+                        Status
+                    </th>
 
-            <div class="row">
+                </tr>
 
-                <div class="col-6 col-md-3">
-
-                    <div
-                        class="stat-number"
-                        th:text="${totalLogins}">
-
-                        0
-
-                    </div>
-
-                    <div class="stat-label">
-
-                        Total Logins
-
-                    </div>
-
-                </div>
+                </thead>
 
 
-                <div class="col-6 col-md-3">
+                <tbody>
 
-                    <div class="stat-number">
+                <tr th:each="login, stat : ${loginHistory}">
 
-                        <i class="bi bi-clock-history"></i>
+                    <!-- NUMBER -->
 
-                    </div>
+                    <td th:text="${stat.count}">
+                        1
+                    </td>
 
-                    <div class="stat-label">
 
-                        Login Tracking
+                    <!-- EMAIL -->
 
-                    </div>
+                    <td>
 
-                </div>
+                        <div class="user-email">
 
-            </div>
+                            <div class="user-icon">
+
+                                <i class="bi bi-person"></i>
+
+                            </div>
+
+                            <span class="email-text"
+                                  th:text="${login.email}">
+                                user@example.com
+                            </span>
+
+                        </div>
+
+                    </td>
+
+
+                    <!-- LOGIN TIME -->
+
+                    <td>
+
+                        <span
+                            th:text="${#temporals.format(login.loginTime, 'dd MMM yyyy, hh:mm a')}">
+                            02 Sept 2026, 10:53 PM
+                        </span>
+
+                    </td>
+
+
+                    <!-- IP ADDRESS -->
+
+                    <td>
+
+                        <span class="ip-address"
+                              th:text="${login.ipAddress != null and !login.ipAddress.isEmpty() ? login.ipAddress : 'Unknown'}">
+                            127.0.0.1
+                        </span>
+
+                    </td>
+
+
+                    <!-- STATUS -->
+
+                    <td>
+
+                        <span class="status-success">
+
+                            <i class="bi bi-check-circle"></i>
+
+                            Successful
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
 
         </div>
 
 
-        <!-- =================================================
-             HISTORY TABLE
-        ================================================== -->
+        <!-- ---------------------------------------
+             EMPTY LOGIN HISTORY
+        ---------------------------------------- -->
 
-        <div class="history-card">
+        <div th:if="${loginHistory == null or loginHistory.isEmpty()}"
+             class="empty-state">
 
-            <div class="card-header-custom">
+            <i class="bi bi-clock-history"></i>
 
-                <h5>
+            <h3>
+                No Login Records
+            </h3>
 
-                    <i class="bi bi-shield-check text-info me-2"></i>
-
-                    Recent Login Activity
-
-                </h5>
-
-            </div>
-
-
-            <div class="table-responsive">
-
-                <table class="table">
-
-                    <thead>
-
-                        <tr>
-
-                            <th>#</th>
-
-                            <th>User Email</th>
-
-                            <th>Login Time</th>
-
-                            <th>IP Address</th>
-
-                            <th>Status</th>
-
-                        </tr>
-
-                    </thead>
-
-
-                    <tbody>
-
-                        <!-- LOGIN RECORDS -->
-
-                        <tr th:each="login, stat : ${loginHistory}">
-
-                            <td
-                                th:text="${stat.count}">
-
-                                1
-
-                            </td>
-
-
-                            <td>
-
-                                <span class="user-icon">
-
-                                    <i class="bi bi-person"></i>
-
-                                </span>
-
-                                <span
-                                    th:text="${login.email}">
-
-                                    user@example.com
-
-                                </span>
-
-                            </td>
-
-
-                            <td>
-
-                                <i class="bi bi-calendar3 me-1"></i>
-
-                                <span
-                                    th:text="${#temporals.format(login.loginTime, 'dd MMM yyyy, hh:mm a')}">
-
-                                    02 Sep 2026, 07:15 PM
-
-                                </span>
-
-                            </td>
-
-
-                            <td>
-
-                                <span
-                                    class="ip-badge"
-                                    th:text="${login.ipAddress != null ? login.ipAddress : 'Unknown'}">
-
-                                    127.0.0.1
-
-                                </span>
-
-                            </td>
-
-
-                            <td>
-
-                                <span class="login-badge">
-
-                                    <i class="bi bi-check-circle"></i>
-
-                                    Successful
-
-                                </span>
-
-                            </td>
-
-                        </tr>
-
-
-                        <!-- EMPTY -->
-
-                        <tr
-                            th:if="${#lists.isEmpty(loginHistory)}">
-
-                            <td colspan="5">
-
-                                <div class="empty-state">
-
-                                    <i class="bi bi-clock-history"></i>
-
-                                    <h5>
-
-                                        No login history yet
-
-                                    </h5>
-
-                                    <p>
-
-                                        Login activity will appear here
-                                        after users successfully log in.
-
-                                    </p>
-
-                                </div>
-
-                            </td>
-
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
+            <p>
+                Login activity will appear here when users sign in.
+            </p>
 
         </div>
 
@@ -513,6 +617,8 @@
 
 </div>
 
+
+<!-- Bootstrap JS -->
 
 <script
     src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
