@@ -3,82 +3,54 @@ package com.campustrade.campus_trade.model;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "users")
+@Table(
+    name = "users",
+    uniqueConstraints = {
+        @UniqueConstraint(columnNames = "email")
+    }
+)
 public class User {
-
-    /* =========================================================
-       PRIMARY KEY
-    ========================================================== */
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-
-    /* =========================================================
-       NAME
-    ========================================================== */
-
-    @Column(
-        nullable = false,
-        length = 100
-    )
+    @Column(nullable = false, length = 100)
     private String name;
 
-
-    /* =========================================================
-       EMAIL
-    ========================================================== */
-
-    @Column(
-        nullable = false,
-        unique = true,
-        length = 150
-    )
+    @Column(nullable = false, unique = true, length = 150)
     private String email;
 
-
-    /* =========================================================
-       PASSWORD
-       
-       The password stored here should be BCrypt encoded
-       by UserService before saving the user.
-    ========================================================== */
-
-    @Column(
-        nullable = false,
-        length = 255
-    )
+    @Column(nullable = false, length = 255)
     private String password;
 
+    @Column(length = 150)
+    private String college;
 
-    /* =========================================================
-       DEFAULT CONSTRUCTOR
-    ========================================================== */
+    @Column(length = 20)
+    private String role = "USER";
 
+    /*
+     * Constructor
+     */
     public User() {
+        this.role = "USER";
     }
 
-
-    /* =========================================================
-       CONSTRUCTOR
-    ========================================================== */
-
-    public User(
-            String name,
-            String email,
-            String password) {
-
+    /*
+     * Constructor used during registration
+     */
+    public User(String name, String email, String password, String college) {
         this.name = name;
         this.email = email;
         this.password = password;
+        this.college = college;
+        this.role = "USER";
     }
 
-
-    /* =========================================================
-       GETTERS AND SETTERS
-    ========================================================== */
-
+    /*
+     * ID
+     */
     public Long getId() {
         return id;
     }
@@ -87,7 +59,9 @@ public class User {
         this.id = id;
     }
 
-
+    /*
+     * Name
+     */
     public String getName() {
         return name;
     }
@@ -96,7 +70,9 @@ public class User {
         this.name = name;
     }
 
-
+    /*
+     * Email
+     */
     public String getEmail() {
         return email;
     }
@@ -105,12 +81,69 @@ public class User {
         this.email = email;
     }
 
-
+    /*
+     * Password
+     */
     public String getPassword() {
         return password;
     }
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    /*
+     * College
+     */
+    public String getCollege() {
+        return college;
+    }
+
+    public void setCollege(String college) {
+        this.college = college;
+    }
+
+    /*
+     * Role
+     */
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+
+        if (role == null || role.trim().isEmpty()) {
+            this.role = "USER";
+        } else {
+            this.role = role.toUpperCase();
+        }
+    }
+
+    /*
+     * Check whether user is Admin
+     */
+    public boolean isAdmin() {
+        return "ADMIN".equalsIgnoreCase(this.role);
+    }
+
+    /*
+     * Check whether user is normal User
+     */
+    public boolean isUser() {
+        return !"ADMIN".equalsIgnoreCase(this.role);
+    }
+
+    /*
+     * To String
+     */
+    @Override
+    public String toString() {
+        return "User{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", email='" + email + '\'' +
+                ", college='" + college + '\'' +
+                ", role='" + role + '\'' +
+                '}';
     }
 }

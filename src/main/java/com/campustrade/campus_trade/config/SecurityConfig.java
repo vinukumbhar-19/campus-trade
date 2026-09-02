@@ -21,12 +21,12 @@ public class SecurityConfig {
 
     @Bean
     public PasswordEncoder passwordEncoder() {
-
         return new BCryptPasswordEncoder();
     }
 
+
     // =========================================================
-    // SECURITY CONFIGURATION
+    // SECURITY FILTER CHAIN
     // =========================================================
 
     @Bean
@@ -34,47 +34,95 @@ public class SecurityConfig {
             HttpSecurity http) throws Exception {
 
         http
-            // -------------------------------------------------
+
+            // =================================================
             // CSRF
-            // -------------------------------------------------
+            // =================================================
+            // Disabled because the current project uses
+            // custom session-based authentication.
+            // =================================================
+
             .csrf(csrf -> csrf.disable())
 
-            // -------------------------------------------------
+
+            // =================================================
             // AUTHORIZATION
-            // -------------------------------------------------
+            // =================================================
+
             .authorizeHttpRequests(auth -> auth
 
+                // -------------------------------------------------
                 // PUBLIC PAGES
+                // -------------------------------------------------
+
                 .requestMatchers(
                         "/",
                         "/login",
                         "/register",
+                        "/forgot-password",
+                        "/reset-password",
+                        "/browse",
+                        "/item/**",
+
+                        // CSS
                         "/css/**",
+
+                        // JavaScript
                         "/js/**",
+
+                        // Images
                         "/images/**",
+
+                        // Uploaded item images
                         "/uploads/**",
+
+                        // Favicon
                         "/favicon.ico"
                 ).permitAll()
 
-                // PUBLIC BROWSE
-                .requestMatchers(
-                        "/browse",
-                        "/item/**"
-                ).permitAll()
 
-                // ALL OTHER REQUESTS
+                // -------------------------------------------------
+                // OTHER REQUESTS
+                // -------------------------------------------------
+
+                /*
+                 * UserController, ItemController and other
+                 * controllers perform their own session checks.
+                 */
                 .anyRequest().permitAll()
             )
 
-            // -------------------------------------------------
-            // SPRING SECURITY FORM LOGIN
-            // -------------------------------------------------
+
+            // =================================================
+            // SPRING SECURITY LOGIN
+            // =================================================
+
+            /*
+             * We are NOT using Spring Security's default
+             * login system.
+             *
+             * Login is handled by:
+             *
+             * UserController -> /login
+             */
+
             .formLogin(form -> form.disable())
 
-            // -------------------------------------------------
+
+            // =================================================
             // SPRING SECURITY LOGOUT
-            // -------------------------------------------------
+            // =================================================
+
+            /*
+             * Logout is handled by:
+             *
+             * UserController -> /logout
+             *
+             * Therefore Spring Security logout is disabled.
+             */
+
             .logout(logout -> logout.disable());
+
 
         return http.build();
     }

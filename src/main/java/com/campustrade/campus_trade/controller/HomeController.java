@@ -1,8 +1,7 @@
 package com.campustrade.campus_trade.controller;
-import com.campustrade.campus_trade.model.User;
 
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpSession;
+import com.campustrade.campus_trade.repository.ItemRepository;
+import com.campustrade.campus_trade.repository.UserRepository;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -11,67 +10,62 @@ import org.springframework.web.bind.annotation.GetMapping;
 @Controller
 public class HomeController {
 
+    private final ItemRepository itemRepository;
+    private final UserRepository userRepository;
+
+    public HomeController(
+            ItemRepository itemRepository,
+            UserRepository userRepository) {
+
+        this.itemRepository = itemRepository;
+        this.userRepository = userRepository;
+    }
+
     // =========================================================
     // HOME PAGE
     // =========================================================
 
     @GetMapping("/")
-    public String home(
-            HttpServletRequest request,
-            Model model) {
+    public String home(Model model) {
 
-        /*
-         * Do NOT create a new session here.
-         *
-         * false means:
-         * "Give me the existing session if one exists."
-         */
-        HttpSession session =
-                request.getSession(false);
+        // -----------------------------------------------------
+        // REAL-TIME DATABASE COUNTS
+        // -----------------------------------------------------
 
-        User user = null;
+        long totalItems = itemRepository.count();
 
-        if (session != null) {
+        long totalStudents = userRepository.count();
 
-            user =
-                    (User) session.getAttribute(
-                            "currentUser"
-                    );
-        }
 
-        /*
-         * Home page is PUBLIC.
-         *
-         * If user is logged in:
-         * show user information.
-         *
-         * If user is NOT logged in:
-         * still show the home page.
-         */
-        if (user != null) {
+        // -----------------------------------------------------
+        // SEND DATA TO INDEX.HTML
+        // -----------------------------------------------------
 
-            model.addAttribute(
-                    "user",
-                    user
-            );
+        model.addAttribute(
+                "totalItems",
+                totalItems
+        );
 
-            model.addAttribute(
-                    "userName",
-                    user.getName()
-            );
+        model.addAttribute(
+                "totalStudents",
+                totalStudents
+        );
 
-            model.addAttribute(
-                    "loggedIn",
-                    true
-            );
 
-        } else {
+        // -----------------------------------------------------
+        // STATIC PROJECT INFORMATION
+        // -----------------------------------------------------
 
-            model.addAttribute(
-                    "loggedIn",
-                    false
-            );
-        }
+        model.addAttribute(
+                "waysToTrade",
+                3
+        );
+
+        model.addAttribute(
+                "studentFocused",
+                "100%"
+        );
+
 
         return "index";
     }

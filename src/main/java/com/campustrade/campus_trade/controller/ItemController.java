@@ -9,223 +9,117 @@ import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.List;
-import java.util.UUID;
 
 @Controller
 public class ItemController {
 
     private final ItemService itemService;
 
-    private final Path uploadPath =
-            Paths.get("uploads/items")
-                    .toAbsolutePath()
-                    .normalize();
-
     public ItemController(ItemService itemService) {
         this.itemService = itemService;
-
-        try {
-            Files.createDirectories(uploadPath);
-        } catch (IOException e) {
-            throw new RuntimeException(
-                    "Could not create image upload directory.",
-                    e
-            );
-        }
     }
 
-    /* =========================================================
-       BROWSE
-    ========================================================= */
+
+    // =========================================================
+    // BROWSE ITEMS
+    // GET /browse
+    // =========================================================
 
     @GetMapping("/browse")
     public String browseItems(
-            @RequestParam(required = false) String category,
-            @RequestParam(required = false) String search,
+            @RequestParam(
+                    required = false,
+                    defaultValue = ""
+            )
+            String search,
+
+            @RequestParam(
+                    required = false,
+                    defaultValue = ""
+            )
+            String category,
+
+            HttpSession session,
             Model model) {
 
-        List<Item> items;
+        User currentUser =
+                (User) session.getAttribute("currentUser");
 
-        if (search != null && !search.isBlank()) {
+        model.addAttribute(
+                "currentUser",
+                currentUser
+        );
 
-            items = itemService.searchByKeyword(search);
+        String searchQuery =
+                search == null
+                        ? ""
+                        : search.trim();
 
-            model.addAttribute(
-                    "searchQuery",
-                    search
-            );
+        String selectedCategory =
+                category == null
+                        ? ""
+                        : category.trim();
 
-        } else if (category != null && !category.isBlank()) {
+        List<Item> items =
+                itemService.searchItems(
+                        searchQuery,
+                        selectedCategory
+                );
 
-            items = itemService.searchByCategory(category);
-
-            model.addAttribute(
-                    "selectedCategory",
-                    category
-            );
-
-        } else {
-
-            items = itemService.getAllItems();
-        }
-
-        model.addAttribute("items", items);
+        model.addAttribute(
+                "items",
+                items
+        );
 
         model.addAttribute(
                 "categories",
-                getCategories()
+                itemService.getCategories()
+        );
+
+        model.addAttribute(
+                "searchQuery",
+                searchQuery
+        );
+
+        model.addAttribute(
+                "selectedCategory",
+                selectedCategory
         );
 
         return "browse";
     }
 
-    /* =========================================================
-       ITEM DETAIL
-    ========================================================= */
 
-    @GetMapping("/item/{id}")
-    public String itemDetail(
-            @PathVariable Long id,
-            Model model) {
-
-        try {
-
-            Item item =
-                    itemService.getItemById(id);
-
-            model.addAttribute(
-                    "item",
-                    item
-            );
-
-            return "item-detail";
-
-        } catch (Exception e) {
-
-            return "redirect:/browse";
-        }
-    }
-
-    /* =========================================================
-       SELL PAGE
-    ========================================================= */
-
-    @GetMapping("/sell")
-    public String sellPage(
-            HttpSession session,
-            Model model) {
-
-        User user =
-                getCurrentUser(session);
-
-        if (user == null) {
-            return "redirect:/login";
-        }
-
-        model.addAttribute(
-                "item",
-                new Item()
-        );
-
-        model.addAttribute(
-                "categories",
-                getCategories()
-        );
-
-        model.addAttribute(
-                "conditions",
-                getConditions()
-        );
-
-        return "sell";
-    }
-
-    /* =========================================================
-       CREATE ITEM
-    ========================================================= */
-
-    @PostMapping("/sell")
-    public String createItem(
-            @ModelAttribute Item item,
-
-            @RequestParam(
-                    value = "imageFile",
-                    required = false
-            )
-            MultipartFile imageFile,
-
-            HttpSession session,
-
-            RedirectAttributes redirectAttrs) {
-
-        User user =
-                getCurrentUser(session);
-
-        if (user == null) {
-            return "redirect:/login";
-        }
-
-        try {
-
-            item.setSeller(user);
-
-            if (imageFile != null &&
-                    !imageFile.isEmpty()) {
-
-                String imageUrl =
-                        saveImage(imageFile);
-
-                item.setImageUrl(imageUrl);
-            }
-
-            item.setStatus("AVAILABLE");
-
-            itemService.createItem(item);
-
-            redirectAttrs.addFlashAttribute(
-                    "success",
-                    "Item listed successfully!"
-            );
-
-            return "redirect:/browse";
-
-        } catch (Exception e) {
-
-            redirectAttrs.addFlashAttribute(
-                    "error",
-                    e.getMessage()
-            );
-
-            return "redirect:/sell";
-        }
-    }
-
-    /* =========================================================
-       MY LISTINGS
-    ========================================================= */
+    // =========================================================
+    // MY LISTINGS
+    // GET /my-listings
+    // =========================================================
 
     @GetMapping("/my-listings")
     public String myListings(
             HttpSession session,
             Model model) {
 
-        User user =
-                getCurrentUser(session);
+        User currentUser =
+                (User) session.getAttribute(
+                        "currentUser"
+                );
 
-        if (user == null) {
+        if (currentUser == null) {
             return "redirect:/login";
         }
 
         List<Item> items =
-                itemService.getItemsBySeller(user);
+                itemService.getItemsBySeller(
+                        currentUser
+                );
+
+        model.addAttribute(
+                "currentUser",
+                currentUser
+        );
 
         model.addAttribute(
                 "items",
@@ -235,514 +129,319 @@ public class ItemController {
         return "my-listings";
     }
 
-    /* =========================================================
-       EDIT PAGE
-    ========================================================= */
 
-    @GetMapping("/item/{id}/edit")
+    // =========================================================
+    // ITEM DETAIL
+    // GET /item/{id}
+    // =========================================================
+
+    @GetMapping("/item/{id}")
+    public String itemDetail(
+            @PathVariable Long id,
+            HttpSession session,
+            Model model) {
+
+        User currentUser =
+                (User) session.getAttribute(
+                        "currentUser"
+                );
+
+        Item item =
+                itemService.getItemById(id);
+
+        if (item == null) {
+            return "redirect:/browse";
+        }
+
+        model.addAttribute(
+                "currentUser",
+                currentUser
+        );
+
+        model.addAttribute(
+                "item",
+                item
+        );
+
+        return "item-detail";
+    }
+
+
+    // =========================================================
+    // EDIT ITEM PAGE
+    // GET /item/edit/{id}
+    // =========================================================
+
+    @GetMapping("/item/edit/{id}")
     public String editItemPage(
             @PathVariable Long id,
             HttpSession session,
-            Model model,
-            RedirectAttributes redirectAttrs) {
+            Model model) {
 
-        User user =
-                getCurrentUser(session);
+        User currentUser =
+                (User) session.getAttribute(
+                        "currentUser"
+                );
 
-        if (user == null) {
+        if (currentUser == null) {
             return "redirect:/login";
         }
 
-        try {
+        Item item =
+                itemService.getItemById(id);
 
-            Item item =
-                    itemService.getItemById(id);
-
-            if (item.getSeller() == null ||
-                    !item.getSeller()
-                            .getId()
-                            .equals(user.getId())) {
-
-                redirectAttrs.addFlashAttribute(
-                        "error",
-                        "You can only edit your own items."
-                );
-
-                return "redirect:/my-listings";
-            }
-
-            model.addAttribute(
-                    "item",
-                    item
-            );
-
-            model.addAttribute(
-                    "categories",
-                    getCategories()
-            );
-
-            model.addAttribute(
-                    "conditions",
-                    getConditions()
-            );
-
-            return "edit-item";
-
-        } catch (Exception e) {
-
-            redirectAttrs.addFlashAttribute(
-                    "error",
-                    e.getMessage()
-            );
-
+        if (item == null) {
             return "redirect:/my-listings";
         }
+
+        // -----------------------------------------------------
+        // ONLY OWNER CAN EDIT
+        // -----------------------------------------------------
+
+        if (!isOwner(item, currentUser)) {
+            return "redirect:/my-listings";
+        }
+
+        model.addAttribute(
+                "item",
+                item
+        );
+
+        model.addAttribute(
+                "currentUser",
+                currentUser
+        );
+
+        return "edit-item";
     }
 
-    /* =========================================================
-       UPDATE ITEM
-    ========================================================= */
 
-    @PostMapping("/item/{id}/edit")
+    // =========================================================
+    // UPDATE ITEM
+    // POST /item/edit/{id}
+    // =========================================================
+
+    @PostMapping("/item/edit/{id}")
     public String updateItem(
             @PathVariable Long id,
 
-            @ModelAttribute Item updatedItem,
+            @RequestParam String title,
 
-            @RequestParam(
-                    value = "imageFile",
-                    required = false
-            )
-            MultipartFile imageFile,
+            @RequestParam(required = false)
+            String description,
 
-            HttpSession session,
+            @RequestParam Double price,
 
-            RedirectAttributes redirectAttrs) {
+            @RequestParam String category,
 
-        User user =
-                getCurrentUser(session);
+            @RequestParam String itemCondition,
 
-        if (user == null) {
-            return "redirect:/login";
-        }
+            @RequestParam(required = false)
+            String imageUrl,
 
-        try {
-
-            Item existingItem =
-                    itemService.getItemById(id);
-
-            if (existingItem.getSeller() == null ||
-                    !existingItem.getSeller()
-                            .getId()
-                            .equals(user.getId())) {
-
-                throw new IllegalArgumentException(
-                        "You can only edit your own items."
-                );
-            }
-
-            if (imageFile != null &&
-                    !imageFile.isEmpty()) {
-
-                String imageUrl =
-                        saveImage(imageFile);
-
-                updatedItem.setImageUrl(
-                        imageUrl
-                );
-
-                deleteImage(
-                        existingItem.getImageUrl()
-                );
-
-            } else {
-
-                updatedItem.setImageUrl(
-                        existingItem.getImageUrl()
-                );
-            }
-
-            itemService.updateItem(
-                    id,
-                    updatedItem,
-                    user
-            );
-
-            redirectAttrs.addFlashAttribute(
-                    "success",
-                    "Item updated successfully!"
-            );
-
-        } catch (Exception e) {
-
-            redirectAttrs.addFlashAttribute(
-                    "error",
-                    e.getMessage()
-            );
-        }
-
-        return "redirect:/my-listings";
-    }
-
-    /* =========================================================
-       MARK AS SOLD
-    ========================================================= */
-
-    @PostMapping("/item/{id}/sold")
-    public String markAsSold(
-            @PathVariable Long id,
-            HttpSession session,
-            RedirectAttributes redirectAttrs) {
-
-        User user =
-                getCurrentUser(session);
-
-        if (user == null) {
-            return "redirect:/login";
-        }
-
-        try {
-
-            itemService.markAsSold(
-                    id,
-                    user
-            );
-
-            redirectAttrs.addFlashAttribute(
-                    "success",
-                    "Item marked as sold."
-            );
-
-        } catch (Exception e) {
-
-            redirectAttrs.addFlashAttribute(
-                    "error",
-                    e.getMessage()
-            );
-        }
-
-        return "redirect:/my-listings";
-    }
-
-    /* =========================================================
-       MARK AS AVAILABLE
-    ========================================================= */
-
-    @PostMapping("/item/{id}/available")
-    public String markAsAvailable(
-            @PathVariable Long id,
-            HttpSession session,
-            RedirectAttributes redirectAttrs) {
-
-        User user =
-                getCurrentUser(session);
-
-        if (user == null) {
-            return "redirect:/login";
-        }
-
-        try {
-
-            itemService.markAsAvailable(
-                    id,
-                    user
-            );
-
-            redirectAttrs.addFlashAttribute(
-                    "success",
-                    "Item is available again."
-            );
-
-        } catch (Exception e) {
-
-            redirectAttrs.addFlashAttribute(
-                    "error",
-                    e.getMessage()
-            );
-        }
-
-        return "redirect:/my-listings";
-    }
-
-    /* =========================================================
-       DELETE
-    ========================================================= */
-
-    @PostMapping("/item/{id}/delete")
-    public String deleteItem(
-            @PathVariable Long id,
-            HttpSession session,
-            RedirectAttributes redirectAttrs) {
-
-        User user =
-                getCurrentUser(session);
-
-        if (user == null) {
-            return "redirect:/login";
-        }
-
-        try {
-
-            Item item =
-                    itemService.getItemById(id);
-
-            if (item.getSeller() == null ||
-                    !item.getSeller()
-                            .getId()
-                            .equals(user.getId())) {
-
-                throw new IllegalArgumentException(
-                        "You can only delete your own items."
-                );
-            }
-
-            itemService.deleteItem(
-                    id,
-                    user
-            );
-
-            deleteImage(
-                    item.getImageUrl()
-            );
-
-            redirectAttrs.addFlashAttribute(
-                    "success",
-                    "Item deleted successfully."
-            );
-
-        } catch (Exception e) {
-
-            redirectAttrs.addFlashAttribute(
-                    "error",
-                    e.getMessage()
-            );
-        }
-
-        return "redirect:/my-listings";
-    }
-
-    /* =========================================================
-       SAVE IMAGE
-    ========================================================= */
-
-    private String saveImage(
-            MultipartFile imageFile)
-            throws IOException {
-
-        if (imageFile == null ||
-                imageFile.isEmpty()) {
-
-            throw new IllegalArgumentException(
-                    "Please select an image."
-            );
-        }
-
-        long maxSize =
-                5L * 1024 * 1024;
-
-        if (imageFile.getSize() > maxSize) {
-
-            throw new IllegalArgumentException(
-                    "Image size must be less than 5 MB."
-            );
-        }
-
-        String contentType =
-                imageFile.getContentType();
-
-        if (contentType == null ||
-                !isAllowedImageType(contentType)) {
-
-            throw new IllegalArgumentException(
-                    "Only JPG, JPEG, PNG and WEBP images are allowed."
-            );
-        }
-
-        String originalFilename =
-                imageFile.getOriginalFilename();
-
-        if (originalFilename == null ||
-                originalFilename.isBlank()) {
-
-            throw new IllegalArgumentException(
-                    "Invalid image filename."
-            );
-        }
-
-        String extension =
-                getFileExtension(
-                        originalFilename
-                );
-
-        if (extension.isBlank()) {
-
-            throw new IllegalArgumentException(
-                    "Invalid image extension."
-            );
-        }
-
-        String filename =
-                UUID.randomUUID()
-                        .toString()
-                        + extension;
-
-        Path destination =
-                uploadPath
-                        .resolve(filename)
-                        .normalize();
-
-        if (!destination.startsWith(
-                uploadPath
-        )) {
-
-            throw new IllegalArgumentException(
-                    "Invalid image path."
-            );
-        }
-
-        Files.copy(
-                imageFile.getInputStream(),
-                destination
-        );
-
-        return "/uploads/items/" + filename;
-    }
-
-    /* =========================================================
-       IMAGE TYPE
-    ========================================================= */
-
-    private boolean isAllowedImageType(
-            String contentType) {
-
-        return contentType.equalsIgnoreCase(
-                "image/jpeg"
-        )
-                ||
-                contentType.equalsIgnoreCase(
-                        "image/png"
-                )
-                ||
-                contentType.equalsIgnoreCase(
-                        "image/webp"
-                );
-    }
-
-    /* =========================================================
-       FILE EXTENSION
-    ========================================================= */
-
-    private String getFileExtension(
-            String filename) {
-
-        int lastDot =
-                filename.lastIndexOf('.');
-
-        if (lastDot == -1) {
-            return "";
-        }
-
-        String extension =
-                filename.substring(lastDot)
-                        .toLowerCase();
-
-        if (extension.equals(".jpg")
-                || extension.equals(".jpeg")
-                || extension.equals(".png")
-                || extension.equals(".webp")) {
-
-            return extension;
-        }
-
-        return "";
-    }
-
-    /* =========================================================
-       DELETE IMAGE
-    ========================================================= */
-
-    private void deleteImage(
-            String imageUrl) {
-
-        if (imageUrl == null ||
-                imageUrl.isBlank()) {
-
-            return;
-        }
-
-        String prefix =
-                "/uploads/items/";
-
-        if (!imageUrl.startsWith(prefix)) {
-            return;
-        }
-
-        try {
-
-            String filename =
-                    imageUrl.substring(
-                            prefix.length()
-                    );
-
-            Path imagePath =
-                    uploadPath
-                            .resolve(filename)
-                            .normalize();
-
-            if (!imagePath.startsWith(
-                    uploadPath
-            )) {
-                return;
-            }
-
-            Files.deleteIfExists(
-                    imagePath
-            );
-
-        } catch (Exception ignored) {
-        }
-    }
-
-    /* =========================================================
-       CATEGORIES
-    ========================================================= */
-
-    private String[] getCategories() {
-
-        return new String[]{
-                "Textbooks",
-                "Electronics",
-                "Furniture",
-                "Clothing",
-                "Sports",
-                "Others"
-        };
-    }
-
-    /* =========================================================
-       CONDITIONS
-    ========================================================= */
-
-    private String[] getConditions() {
-
-        return new String[]{
-                "New",
-                "Like New",
-                "Good",
-                "Fair"
-        };
-    }
-
-    /* =========================================================
-       CURRENT USER
-    ========================================================= */
-
-    private User getCurrentUser(
             HttpSession session) {
 
-        return (User)
-                session.getAttribute(
+        User currentUser =
+                (User) session.getAttribute(
                         "currentUser"
                 );
+
+        if (currentUser == null) {
+            return "redirect:/login";
+        }
+
+        Item item =
+                itemService.getItemById(id);
+
+        if (item == null) {
+            return "redirect:/my-listings";
+        }
+
+        // -----------------------------------------------------
+        // ONLY OWNER CAN UPDATE
+        // -----------------------------------------------------
+
+        if (!isOwner(item, currentUser)) {
+            return "redirect:/my-listings";
+        }
+
+        // -----------------------------------------------------
+        // UPDATE FIELDS
+        // -----------------------------------------------------
+
+        item.setTitle(title.trim());
+
+        item.setDescription(
+                description == null
+                        ? ""
+                        : description.trim()
+        );
+
+        item.setPrice(price);
+
+        item.setCategory(
+                category.trim()
+        );
+
+        item.setItemCondition(
+                itemCondition.trim()
+        );
+
+        if (imageUrl != null) {
+            item.setImageUrl(
+                    imageUrl.trim()
+            );
+        }
+
+        // -----------------------------------------------------
+        // SAVE
+        // -----------------------------------------------------
+
+        itemService.saveItem(item);
+
+        return "redirect:/my-listings";
+    }
+
+
+    // =========================================================
+    // MARK ITEM AS SOLD
+    // POST /item/mark-sold/{id}
+    // =========================================================
+
+    @PostMapping("/item/mark-sold/{id}")
+    public String markItemSold(
+            @PathVariable Long id,
+            HttpSession session) {
+
+        User currentUser =
+                (User) session.getAttribute(
+                        "currentUser"
+                );
+
+        if (currentUser == null) {
+            return "redirect:/login";
+        }
+
+        Item item =
+                itemService.getItemById(id);
+
+        if (item == null) {
+            return "redirect:/my-listings";
+        }
+
+        // -----------------------------------------------------
+        // ONLY OWNER CAN MARK SOLD
+        // -----------------------------------------------------
+
+        if (!isOwner(item, currentUser)) {
+            return "redirect:/my-listings";
+        }
+
+        item.setStatus("SOLD");
+
+        itemService.saveItem(item);
+
+        return "redirect:/my-listings";
+    }
+
+
+    // =========================================================
+    // MARK ITEM AS AVAILABLE AGAIN
+    // POST /item/mark-available/{id}
+    // =========================================================
+
+    @PostMapping("/item/mark-available/{id}")
+    public String markItemAvailable(
+            @PathVariable Long id,
+            HttpSession session) {
+
+        User currentUser =
+                (User) session.getAttribute(
+                        "currentUser"
+                );
+
+        if (currentUser == null) {
+            return "redirect:/login";
+        }
+
+        Item item =
+                itemService.getItemById(id);
+
+        if (item == null) {
+            return "redirect:/my-listings";
+        }
+
+        if (!isOwner(item, currentUser)) {
+            return "redirect:/my-listings";
+        }
+
+        item.setStatus("AVAILABLE");
+
+        itemService.saveItem(item);
+
+        return "redirect:/my-listings";
+    }
+
+
+    // =========================================================
+    // DELETE ITEM
+    // POST /item/delete/{id}
+    // =========================================================
+
+    @PostMapping("/item/delete/{id}")
+    public String deleteItem(
+            @PathVariable Long id,
+            HttpSession session) {
+
+        User currentUser =
+                (User) session.getAttribute(
+                        "currentUser"
+                );
+
+        if (currentUser == null) {
+            return "redirect:/login";
+        }
+
+        Item item =
+                itemService.getItemById(id);
+
+        if (item == null) {
+            return "redirect:/my-listings";
+        }
+
+        // -----------------------------------------------------
+        // ONLY OWNER CAN DELETE
+        // -----------------------------------------------------
+
+        if (!isOwner(item, currentUser)) {
+            return "redirect:/my-listings";
+        }
+
+        itemService.deleteItem(id);
+
+        return "redirect:/my-listings";
+    }
+
+
+    // =========================================================
+    // OWNER CHECK
+    // =========================================================
+
+    private boolean isOwner(
+            Item item,
+            User currentUser) {
+
+        if (item == null ||
+                item.getSeller() == null ||
+                item.getSeller().getId() == null ||
+                currentUser == null ||
+                currentUser.getId() == null) {
+
+            return false;
+        }
+
+        return item.getSeller()
+                .getId()
+                .equals(currentUser.getId());
     }
 }

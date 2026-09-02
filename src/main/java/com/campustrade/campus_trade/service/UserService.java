@@ -24,10 +24,9 @@ public class UserService {
         this.passwordEncoder = passwordEncoder;
     }
 
-
-    /* =========================================================
-       REGISTER USER
-    ========================================================== */
+    // =========================================================
+    // REGISTER USER
+    // =========================================================
 
     public User register(UserRegistrationDto dto) {
 
@@ -41,46 +40,54 @@ public class UserService {
                         ? ""
                         : dto.getEmail().trim().toLowerCase();
 
-        String password =
-                dto.getPassword();
+        String password = dto.getPassword();
 
+        if (name.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Name is required."
+            );
+        }
 
-        /*
-         * Check duplicate email.
-         */
+        if (email.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Email is required."
+            );
+        }
+
+        if (password == null || password.length() < 6) {
+            throw new IllegalArgumentException(
+                    "Password must contain at least 6 characters."
+            );
+        }
+
         if (userRepository.existsByEmail(email)) {
-
             throw new IllegalArgumentException(
                     "Email is already registered."
             );
         }
 
-
-        /*
-         * Create user.
-         */
         User user = new User();
 
         user.setName(name);
-
         user.setEmail(email);
 
-        /*
-         * Always BCrypt encode newly
-         * registered passwords.
-         */
+        // Always store password using BCrypt
         user.setPassword(
                 passwordEncoder.encode(password)
         );
 
+        if (user.getRole() == null ||
+                user.getRole().isBlank()) {
+
+            user.setRole("USER");
+        }
 
         return userRepository.save(user);
     }
 
-
-    /* =========================================================
-       AUTHENTICATE USER
-    ========================================================== */
+    // =========================================================
+    // AUTHENTICATE USER
+    // =========================================================
 
     public User authenticate(
             String email,
@@ -96,14 +103,9 @@ public class UserService {
             );
         }
 
-
         String normalizedEmail =
                 email.trim().toLowerCase();
 
-
-        /*
-         * Find user.
-         */
         User user =
                 userRepository
                         .findByEmail(normalizedEmail)
@@ -113,19 +115,24 @@ public class UserService {
                                 )
                         );
 
-
         String storedPassword =
                 user.getPassword();
 
+        if (storedPassword == null ||
+                storedPassword.isBlank()) {
+
+            throw new IllegalArgumentException(
+                    "Invalid email or password."
+            );
+        }
 
         boolean matches;
 
+        // =====================================================
+        // BCrypt PASSWORD
+        // =====================================================
 
-        /*
-         * BCrypt password.
-         */
-        if (storedPassword != null &&
-                isBcryptPassword(storedPassword)) {
+        if (isBcryptPassword(storedPassword)) {
 
             matches =
                     passwordEncoder.matches(
@@ -135,20 +142,19 @@ public class UserService {
 
         }
 
-        /*
-         * Legacy plain-text password.
-         *
-         * This allows existing users from an older
-         * version of the project to continue logging in.
-         *
-         * Once they successfully log in, their password
-         * is automatically converted to BCrypt.
-         */
+        // =====================================================
+        // OLD PLAIN TEXT PASSWORD
+        // =====================================================
+
         else {
 
             matches =
                     password.equals(storedPassword);
 
+            /*
+             * Automatically convert old passwords
+             * to BCrypt after successful login.
+             */
             if (matches) {
 
                 user.setPassword(
@@ -159,10 +165,6 @@ public class UserService {
             }
         }
 
-
-        /*
-         * Password didn't match.
-         */
         if (!matches) {
 
             throw new IllegalArgumentException(
@@ -170,22 +172,64 @@ public class UserService {
             );
         }
 
-
         return user;
     }
 
+    // =========================================================
+    // RESET PASSWORD
+    // =========================================================
 
-    /* =========================================================
-       UPDATE PROFILE
-    ========================================================== */
+    public void resetPassword(
+            String email,
+            String newPassword) {
+
+        if (email == null ||
+                email.isBlank()) {
+
+            throw new IllegalArgumentException(
+                    "Invalid email."
+            );
+        }
+
+        if (newPassword == null ||
+                newPassword.length() < 6) {
+
+            throw new IllegalArgumentException(
+                    "Password must contain at least 6 characters."
+            );
+        }
+
+        String normalizedEmail =
+                email.trim().toLowerCase();
+
+        User user =
+                userRepository
+                        .findByEmail(normalizedEmail)
+                        .orElseThrow(() ->
+                                new IllegalArgumentException(
+                                        "Account not found."
+                                )
+                        );
+
+        /*
+         * IMPORTANT:
+         * Password is encoded before saving.
+         */
+        user.setPassword(
+                passwordEncoder.encode(newPassword)
+        );
+
+        userRepository.save(user);
+    }
+
+    // =========================================================
+    // UPDATE PROFILE
+    // =========================================================
 
     public User updateProfile(
             Long userId,
             UserProfileUpdateDto dto) {
 
-        /*
-         * Find current user.
-         */
         User user =
                 userRepository.findById(userId)
                         .orElseThrow(() ->
@@ -193,7 +237,6 @@ public class UserService {
                                         "User not found."
                                 )
                         );
-
 
         String name =
                 dto.getName() == null
@@ -205,10 +248,21 @@ public class UserService {
                         ? ""
                         : dto.getEmail().trim().toLowerCase();
 
+        if (name.isEmpty()) {
 
-        /*
-         * Check whether email was changed.
-         */
+            throw new IllegalArgumentException(
+                    "Name is required."
+            );
+        }
+
+        if (email.isEmpty()) {
+
+            throw new IllegalArgumentException(
+                    "Email is required."
+            );
+        }
+
+        // Check email change
         if (!user.getEmail()
                 .equalsIgnoreCase(email)) {
 
@@ -228,23 +282,21 @@ public class UserService {
             }
         }
 
-
-        /*
-         * Update name and email.
-         */
         user.setName(name);
-
         user.setEmail(email);
 
-
         /*
-         * Password is optional while editing
-         * the profile.
-         *
-         * Blank password = keep old password.
+         * Password is optional in profile update.
          */
         if (dto.getPassword() != null &&
                 !dto.getPassword().isBlank()) {
+
+            if (dto.getPassword().length() < 6) {
+
+                throw new IllegalArgumentException(
+                        "Password must contain at least 6 characters."
+                );
+            }
 
             user.setPassword(
                     passwordEncoder.encode(
@@ -253,14 +305,12 @@ public class UserService {
             );
         }
 
-
         return userRepository.save(user);
     }
 
-
-    /* =========================================================
-       FIND USER BY ID
-    ========================================================== */
+    // =========================================================
+    // FIND USER BY ID
+    // =========================================================
 
     public User findById(Long id) {
 
@@ -272,21 +322,12 @@ public class UserService {
                 );
     }
 
-
-    /* =========================================================
-       CHECK BCrypt PASSWORD
-    ========================================================== */
+    // =========================================================
+    // CHECK BCRYPT
+    // =========================================================
 
     private boolean isBcryptPassword(
             String password) {
-
-        /*
-         * BCrypt hashes normally begin with:
-         *
-         * $2a$
-         * $2b$
-         * $2y$
-         */
 
         return password.startsWith("$2a$")
                 || password.startsWith("$2b$")

@@ -1,47 +1,78 @@
 package com.campustrade.campus_trade.controller;
 
+import com.campustrade.campus_trade.dto.UserProfileUpdateDto;
+import com.campustrade.campus_trade.dto.UserRegistrationDto;
 import com.campustrade.campus_trade.model.LoginHistory;
 import com.campustrade.campus_trade.model.User;
 import com.campustrade.campus_trade.repository.LoginHistoryRepository;
 import com.campustrade.campus_trade.repository.UserRepository;
+import com.campustrade.campus_trade.service.UserService;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
+import jakarta.validation.Valid;
 
-import org.springframework.security.crypto.password.PasswordEncoder;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+
+import org.springframework.validation.BindingResult;
+
+import org.springframework.web.bind.annotation.*;
+
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.time.LocalDateTime;
 
 @Controller
 public class UserController {
 
+    private static final Logger logger =
+            LoggerFactory.getLogger(UserController.class);
+
+    private final UserService userService;
     private final UserRepository userRepository;
     private final LoginHistoryRepository loginHistoryRepository;
-    private final PasswordEncoder passwordEncoder;
 
     public UserController(
+            UserService userService,
             UserRepository userRepository,
-            LoginHistoryRepository loginHistoryRepository,
-            PasswordEncoder passwordEncoder) {
+            LoginHistoryRepository loginHistoryRepository) {
 
+        this.userService = userService;
         this.userRepository = userRepository;
         this.loginHistoryRepository = loginHistoryRepository;
-        this.passwordEncoder = passwordEncoder;
     }
+
 
     // =========================================================
     // REGISTER PAGE
     // =========================================================
 
     @GetMapping("/register")
-    public String registerPage() {
+    public String registerPage(
+            HttpSession session,
+            Model model) {
+
+        User currentUser = getCurrentUser(session);
+
+        if (currentUser != null) {
+            return "redirect:/";
+        }
+
+        if (!model.containsAttribute("userDto")) {
+
+            model.addAttribute(
+                    "userDto",
+                    new UserRegistrationDto()
+            );
+        }
+
         return "register";
     }
+
 
     // =========================================================
     // REGISTER USER
@@ -49,34 +80,84 @@ public class UserController {
 
     @PostMapping("/register")
     public String registerUser(
-            @RequestParam String name,
-            @RequestParam String email,
-            @RequestParam String password,
-            Model model) {
+            @Valid
+            @ModelAttribute("userDto")
+            UserRegistrationDto dto,
 
-        name = name.trim();
-        email = email.trim().toLowerCase();
+            BindingResult result,
 
-        if (userRepository.findByEmail(email).isPresent()) {
+            HttpSession session,
 
-            model.addAttribute(
-                    "error",
-                    "Email already registered"
-            );
+            RedirectAttributes redirectAttrs) {
 
+        if (result.hasErrors()) {
             return "register";
         }
 
-        User user = new User(
-                name,
-                email,
-                passwordEncoder.encode(password)
-        );
+        try {
 
-        userRepository.save(user);
+            User user = userService.register(dto);
 
-        return "redirect:/login?registered=true";
+            /*
+             * Make sure newly registered users are normal USER accounts.
+             * Admin role should be assigned manually from the database.
+             */
+            if (user.getRole() == null ||
+                    user.getRole().trim().isEmpty()) {
+
+                user.setRole("USER");
+
+                user = userRepository.save(user);
+            }
+
+            session.setAttribute(
+                    "currentUser",
+                    user
+            );
+
+            session.setAttribute(
+                    "loggedInUser",
+                    user.getEmail()
+            );
+
+            logger.info(
+                    "User registered successfully: {} | ROLE: {}",
+                    user.getEmail(),
+                    user.getRole()
+            );
+
+            return "redirect:/";
+
+        } catch (IllegalArgumentException e) {
+
+            logger.warn(
+                    "Registration failed: {}",
+                    e.getMessage()
+            );
+
+            redirectAttrs.addFlashAttribute(
+                    "error",
+                    e.getMessage()
+            );
+
+            return "redirect:/register";
+
+        } catch (Exception e) {
+
+            logger.error(
+                    "Unexpected registration error",
+                    e
+            );
+
+            redirectAttrs.addFlashAttribute(
+                    "error",
+                    "Registration failed. Please try again."
+            );
+
+            return "redirect:/register";
+        }
     }
+
 
     // =========================================================
     // LOGIN PAGE
@@ -84,15 +165,33 @@ public class UserController {
 
     @GetMapping("/login")
     public String loginPage(
-            @RequestParam(required = false) String registered,
-            @RequestParam(required = false) String logout,
+            @RequestParam(
+                    value = "error",
+                    required = false
+            )
+            String error,
+
+            @RequestParam(
+                    value = "logout",
+                    required = false
+            )
+            String logout,
+
+            HttpSession session,
+
             Model model) {
 
-        if ("true".equals(registered)) {
+        User currentUser = getCurrentUser(session);
+
+        if (currentUser != null) {
+            return "redirect:/";
+        }
+
+        if (error != null) {
 
             model.addAttribute(
-                    "success",
-                    "Registration successful. Please login."
+                    "error",
+                    "Invalid email or password."
             );
         }
 
@@ -107,270 +206,253 @@ public class UserController {
         return "login";
     }
 
+
     // =========================================================
     // LOGIN USER
     // =========================================================
 
     @PostMapping("/login")
     public String loginUser(
-            @RequestParam String email,
-            @RequestParam String password,
+            @RequestParam("email")
+            String email,
+
+            @RequestParam("password")
+            String password,
+
+            HttpSession session,
+
             HttpServletRequest request,
-            Model model) {
 
-        email = email.trim().toLowerCase();
+            RedirectAttributes redirectAttrs) {
 
-        User user =
-                userRepository
-                        .findByEmail(email)
-                        .orElse(null);
+        try {
 
-        // Invalid credentials
-        if (user == null ||
-                !passwordEncoder.matches(
-                        password,
-                        user.getPassword())) {
+            // -------------------------------------------------
+            // VALIDATE EMAIL
+            // -------------------------------------------------
 
-            model.addAttribute(
-                    "error",
-                    "Invalid email or password"
-            );
+            if (email == null ||
+                    email.trim().isEmpty()) {
 
-            return "login";
-        }
-
-        // =====================================================
-        // CREATE SESSION
-        // =====================================================
-
-        HttpSession session =
-                request.getSession(true);
-
-        /*
-         * MAIN LOGIN SESSION
-         *
-         * All controllers should use currentUser.
-         */
-        session.setAttribute(
-                "currentUser",
-                user
-        );
-
-        /*
-         * Compatibility attributes.
-         * These can be used by existing HTML pages.
-         */
-        session.setAttribute(
-                "loggedInUser",
-                user.getEmail()
-        );
-
-        session.setAttribute(
-                "userName",
-                user.getName()
-        );
-
-        // =====================================================
-        // LOGIN HISTORY
-        // =====================================================
-
-        String ipAddress =
-                request.getRemoteAddr();
-
-        LoginHistory loginHistory =
-                new LoginHistory(
-                        user.getEmail(),
-                        LocalDateTime.now(),
-                        ipAddress
+                redirectAttrs.addFlashAttribute(
+                        "error",
+                        "Email is required."
                 );
 
-        loginHistoryRepository.save(loginHistory);
+                return "redirect:/login";
+            }
 
-        // =====================================================
-        // GO TO HOME
-        // =====================================================
 
-        return "redirect:/";
-    }
+            // -------------------------------------------------
+            // VALIDATE PASSWORD
+            // -------------------------------------------------
 
-    // =========================================================
-    // PROFILE
-    // =========================================================
+            if (password == null ||
+                    password.isEmpty()) {
 
-    @GetMapping("/profile")
-    public String profile(
-            HttpServletRequest request,
-            Model model) {
+                redirectAttrs.addFlashAttribute(
+                        "error",
+                        "Password is required."
+                );
 
-        HttpSession session =
-                request.getSession(false);
+                return "redirect:/login";
+            }
 
-        if (session == null) {
-            return "redirect:/login";
-        }
 
-        User user =
-                (User) session.getAttribute("currentUser");
+            // -------------------------------------------------
+            // CLEAN EMAIL
+            // -------------------------------------------------
 
-        if (user == null) {
-            return "redirect:/login";
-        }
+            String cleanEmail =
+                    email.trim().toLowerCase();
 
-        model.addAttribute(
-                "user",
-                user
-        );
 
-        return "profile";
-    }
+            // -------------------------------------------------
+            // AUTHENTICATE USER
+            // -------------------------------------------------
 
-    // =========================================================
-    // EDIT PROFILE
-    // =========================================================
+            User authenticatedUser =
+                    userService.authenticate(
+                            cleanEmail,
+                            password
+                    );
 
-    @GetMapping("/profile/edit")
-    public String editProfile(
-            HttpServletRequest request,
-            Model model) {
 
-        HttpSession session =
-                request.getSession(false);
+            // -------------------------------------------------
+            // LOGIN FAILED
+            // -------------------------------------------------
 
-        if (session == null) {
-            return "redirect:/login";
-        }
+            if (authenticatedUser == null) {
 
-        User user =
-                (User) session.getAttribute("currentUser");
+                logger.warn(
+                        "Login failed for email: {}",
+                        cleanEmail
+                );
 
-        if (user == null) {
-            return "redirect:/login";
-        }
+                redirectAttrs.addFlashAttribute(
+                        "error",
+                        "Invalid email or password."
+                );
 
-        model.addAttribute(
-                "user",
-                user
-        );
+                return "redirect:/login";
+            }
 
-        return "edit-profile";
-    }
 
-    // =========================================================
-    // UPDATE PROFILE
-    // =========================================================
+            // -------------------------------------------------
+            // IMPORTANT:
+            // LOAD FRESH USER FROM DATABASE
+            // -------------------------------------------------
 
-    @PostMapping("/profile/update")
-    public String updateProfile(
-            @RequestParam String name,
-            @RequestParam String email,
-            HttpServletRequest request,
-            Model model) {
+            User user =
+                    userRepository
+                            .findByEmail(cleanEmail)
+                            .orElse(null);
 
-        HttpSession session =
-                request.getSession(false);
 
-        if (session == null) {
-            return "redirect:/login";
-        }
+            // -------------------------------------------------
+            // USER NOT FOUND
+            // -------------------------------------------------
 
-        User currentUser =
-                (User) session.getAttribute("currentUser");
+            if (user == null) {
 
-        if (currentUser == null) {
-            return "redirect:/login";
-        }
+                logger.error(
+                        "Authenticated user could not be loaded from database: {}",
+                        cleanEmail
+                );
 
-        name = name.trim();
-        email = email.trim().toLowerCase();
+                redirectAttrs.addFlashAttribute(
+                        "error",
+                        "User account could not be loaded."
+                );
 
-        // =====================================================
-        // CHECK EMAIL
-        // =====================================================
+                return "redirect:/login";
+            }
 
-        User existingUser =
-                userRepository
-                        .findByEmail(email)
-                        .orElse(null);
 
-        if (existingUser != null &&
-                !existingUser.getId()
-                        .equals(currentUser.getId())) {
+            // -------------------------------------------------
+            // MAKE SURE ROLE EXISTS
+            // -------------------------------------------------
 
-            model.addAttribute(
+            if (user.getRole() == null ||
+                    user.getRole().trim().isEmpty()) {
+
+                user.setRole("USER");
+
+                user = userRepository.save(user);
+            }
+
+
+            // -------------------------------------------------
+            // DEBUG LOG
+            // -------------------------------------------------
+
+            logger.info(
+                    "LOGIN USER: {} | ROLE: {}",
+                    user.getEmail(),
+                    user.getRole()
+            );
+
+
+            // -------------------------------------------------
+            // REMOVE OLD SESSION DATA
+            // -------------------------------------------------
+
+            session.removeAttribute(
+                    "currentUser"
+            );
+
+            session.removeAttribute(
+                    "loggedInUser"
+            );
+
+
+            // -------------------------------------------------
+            // SAVE FRESH USER IN SESSION
+            // -------------------------------------------------
+
+            session.setAttribute(
+                    "currentUser",
+                    user
+            );
+
+            session.setAttribute(
+                    "loggedInUser",
+                    user.getEmail()
+            );
+
+
+            // -------------------------------------------------
+            // GET USER IP ADDRESS
+            // -------------------------------------------------
+
+            String ipAddress =
+                    request.getRemoteAddr();
+
+
+            // -------------------------------------------------
+            // SAVE LOGIN HISTORY
+            // -------------------------------------------------
+
+            LoginHistory loginHistory =
+                    new LoginHistory(
+                            user.getEmail(),
+                            LocalDateTime.now(),
+                            ipAddress
+                    );
+
+            loginHistoryRepository.save(
+                    loginHistory
+            );
+
+
+            // -------------------------------------------------
+            // SUCCESS LOG
+            // -------------------------------------------------
+
+            logger.info(
+                    "User logged in successfully: {} | ROLE: {} | IP: {}",
+                    user.getEmail(),
+                    user.getRole(),
+                    ipAddress
+            );
+
+
+            // -------------------------------------------------
+            // REDIRECT HOME
+            // -------------------------------------------------
+
+            return "redirect:/";
+
+        } catch (IllegalArgumentException e) {
+
+            logger.warn(
+                    "Login validation failed: {}",
+                    e.getMessage()
+            );
+
+            redirectAttrs.addFlashAttribute(
                     "error",
-                    "Email is already registered by another user."
+                    "Invalid email or password."
             );
 
-            model.addAttribute(
-                    "user",
-                    currentUser
+            return "redirect:/login";
+
+        } catch (Exception e) {
+
+            logger.error(
+                    "Unexpected login error",
+                    e
             );
 
-            return "edit-profile";
-        }
+            redirectAttrs.addFlashAttribute(
+                    "error",
+                    "Unable to login. Please try again."
+            );
 
-        // =====================================================
-        // UPDATE USER
-        // =====================================================
-
-        currentUser.setName(name);
-        currentUser.setEmail(email);
-
-        userRepository.save(currentUser);
-
-        // =====================================================
-        // UPDATE SESSION
-        // =====================================================
-
-        session.setAttribute(
-                "currentUser",
-                currentUser
-        );
-
-        session.setAttribute(
-                "loggedInUser",
-                currentUser.getEmail()
-        );
-
-        session.setAttribute(
-                "userName",
-                currentUser.getName()
-        );
-
-        return "redirect:/profile?success=Profile updated successfully";
-    }
-
-    // =========================================================
-    // LOGIN HISTORY
-    // =========================================================
-
-    @GetMapping("/login-history")
-    public String loginHistory(
-            HttpServletRequest request,
-            Model model) {
-
-        HttpSession session =
-                request.getSession(false);
-
-        if (session == null) {
             return "redirect:/login";
         }
-
-        User user =
-                (User) session.getAttribute("currentUser");
-
-        if (user == null) {
-            return "redirect:/login";
-        }
-
-        model.addAttribute(
-                "loginHistory",
-                loginHistoryRepository
-                        .findAllByOrderByLoginTimeDesc()
-        );
-
-        return "login-history";
     }
+
 
     // =========================================================
     // LOGOUT
@@ -378,15 +460,483 @@ public class UserController {
 
     @GetMapping("/logout")
     public String logout(
-            HttpServletRequest request) {
+            HttpSession session) {
 
-        HttpSession session =
-                request.getSession(false);
+        try {
 
-        if (session != null) {
+            logger.info(
+                    "Logging out user: {}",
+                    session.getAttribute(
+                            "loggedInUser"
+                    )
+            );
+
+            session.removeAttribute(
+                    "currentUser"
+            );
+
+            session.removeAttribute(
+                    "loggedInUser"
+            );
+
+            session.removeAttribute(
+                    "resetEmail"
+            );
+
             session.invalidate();
+
+        } catch (IllegalStateException e) {
+
+            logger.debug(
+                    "Session was already invalidated."
+            );
         }
 
-        return "redirect:/login?logout=true";
+        return "redirect:/login?logout";
+    }
+
+
+    // =========================================================
+    // FORGOT PASSWORD PAGE
+    // =========================================================
+
+    @GetMapping("/forgot-password")
+    public String forgotPasswordPage(
+            HttpSession session) {
+
+        if (getCurrentUser(session) != null) {
+            return "redirect:/";
+        }
+
+        return "forgot-password";
+    }
+
+
+    // =========================================================
+    // FORGOT PASSWORD
+    // =========================================================
+
+    @PostMapping("/forgot-password")
+    public String forgotPassword(
+            @RequestParam("email")
+            String email,
+
+            HttpSession session,
+
+            RedirectAttributes redirectAttrs) {
+
+        if (email == null ||
+                email.trim().isEmpty()) {
+
+            redirectAttrs.addFlashAttribute(
+                    "error",
+                    "Please enter your email address."
+            );
+
+            return "redirect:/forgot-password";
+        }
+
+
+        String cleanEmail =
+                email.trim().toLowerCase();
+
+
+        User user =
+                userRepository
+                        .findByEmail(cleanEmail)
+                        .orElse(null);
+
+
+        if (user == null) {
+
+            redirectAttrs.addFlashAttribute(
+                    "error",
+                    "No account found with this email."
+            );
+
+            return "redirect:/forgot-password";
+        }
+
+
+        session.setAttribute(
+                "resetEmail",
+                cleanEmail
+        );
+
+
+        return "redirect:/reset-password";
+    }
+
+
+    // =========================================================
+    // RESET PASSWORD PAGE
+    // =========================================================
+
+    @GetMapping("/reset-password")
+    public String resetPasswordPage(
+            HttpSession session,
+
+            Model model,
+
+            RedirectAttributes redirectAttrs) {
+
+        String email =
+                (String) session.getAttribute(
+                        "resetEmail"
+                );
+
+
+        if (email == null ||
+                email.trim().isEmpty()) {
+
+            redirectAttrs.addFlashAttribute(
+                    "error",
+                    "Please verify your email first."
+            );
+
+            return "redirect:/forgot-password";
+        }
+
+
+        User user =
+                userRepository
+                        .findByEmail(
+                                email.trim().toLowerCase()
+                        )
+                        .orElse(null);
+
+
+        if (user == null) {
+
+            session.removeAttribute(
+                    "resetEmail"
+            );
+
+            redirectAttrs.addFlashAttribute(
+                    "error",
+                    "Account not found."
+            );
+
+            return "redirect:/forgot-password";
+        }
+
+
+        model.addAttribute(
+                "email",
+                user.getEmail()
+        );
+
+
+        return "reset-password";
+    }
+
+
+    // =========================================================
+    // RESET PASSWORD
+    // =========================================================
+
+    @PostMapping("/reset-password")
+    public String resetPassword(
+            @RequestParam("password")
+            String password,
+
+            @RequestParam("confirmPassword")
+            String confirmPassword,
+
+            HttpSession session,
+
+            RedirectAttributes redirectAttrs) {
+
+        String email =
+                (String) session.getAttribute(
+                        "resetEmail"
+                );
+
+
+        if (email == null ||
+                email.trim().isEmpty()) {
+
+            redirectAttrs.addFlashAttribute(
+                    "error",
+                    "Password reset session expired. Please try again."
+            );
+
+            return "redirect:/forgot-password";
+        }
+
+
+        if (password == null ||
+                password.length() < 6) {
+
+            redirectAttrs.addFlashAttribute(
+                    "error",
+                    "Password must contain at least 6 characters."
+            );
+
+            return "redirect:/reset-password";
+        }
+
+
+        if (confirmPassword == null ||
+                !password.equals(confirmPassword)) {
+
+            redirectAttrs.addFlashAttribute(
+                    "error",
+                    "Passwords do not match."
+            );
+
+            return "redirect:/reset-password";
+        }
+
+
+        try {
+
+            userService.resetPassword(
+                    email,
+                    password
+            );
+
+
+            session.removeAttribute(
+                    "resetEmail"
+            );
+
+
+            redirectAttrs.addFlashAttribute(
+                    "success",
+                    "Password reset successfully. Please login."
+            );
+
+
+            return "redirect:/login";
+
+        } catch (IllegalArgumentException e) {
+
+            redirectAttrs.addFlashAttribute(
+                    "error",
+                    e.getMessage()
+            );
+
+            return "redirect:/reset-password";
+
+        } catch (Exception e) {
+
+            logger.error(
+                    "Password reset failed",
+                    e
+            );
+
+            redirectAttrs.addFlashAttribute(
+                    "error",
+                    "Unable to reset password. Please try again."
+            );
+
+            return "redirect:/reset-password";
+        }
+    }
+
+
+    // =========================================================
+    // PROFILE
+    // =========================================================
+
+    @GetMapping("/profile")
+    public String profilePage(
+            HttpSession session,
+
+            Model model) {
+
+        User user =
+                getCurrentUser(session);
+
+
+        if (user == null) {
+
+            return "redirect:/login";
+        }
+
+
+        model.addAttribute(
+                "user",
+                user
+        );
+
+
+        return "profile";
+    }
+
+
+    // =========================================================
+    // EDIT PROFILE PAGE
+    // =========================================================
+
+    @GetMapping("/profile/edit")
+    public String editProfilePage(
+            HttpSession session,
+
+            Model model) {
+
+        User user =
+                getCurrentUser(session);
+
+
+        if (user == null) {
+
+            return "redirect:/login";
+        }
+
+
+        UserProfileUpdateDto dto =
+                new UserProfileUpdateDto();
+
+
+        dto.setName(
+                user.getName()
+        );
+
+
+        dto.setEmail(
+                user.getEmail()
+        );
+
+
+        model.addAttribute(
+                "updateDto",
+                dto
+        );
+
+
+        return "edit-profile";
+    }
+
+
+    // =========================================================
+    // UPDATE PROFILE
+    // =========================================================
+
+    @PostMapping("/profile/update")
+    public String updateProfile(
+            @Valid
+            @ModelAttribute("updateDto")
+            UserProfileUpdateDto dto,
+
+            BindingResult result,
+
+            HttpSession session,
+
+            RedirectAttributes redirectAttrs) {
+
+        User currentUser =
+                getCurrentUser(session);
+
+
+        if (currentUser == null) {
+
+            return "redirect:/login";
+        }
+
+
+        if (result.hasErrors()) {
+
+            return "edit-profile";
+        }
+
+
+        try {
+
+            User updated =
+                    userService.updateProfile(
+                            currentUser.getId(),
+                            dto
+                    );
+
+
+            // ---------------------------------------------
+            // Reload latest user from database
+            // ---------------------------------------------
+
+            User freshUser =
+                    userRepository
+                            .findById(updated.getId())
+                            .orElse(updated);
+
+
+            session.setAttribute(
+                    "currentUser",
+                    freshUser
+            );
+
+
+            session.setAttribute(
+                    "loggedInUser",
+                    freshUser.getEmail()
+            );
+
+
+            redirectAttrs.addFlashAttribute(
+                    "success",
+                    "Profile updated successfully!"
+            );
+
+
+        } catch (IllegalArgumentException e) {
+
+            logger.warn(
+                    "Profile update failed for user {}: {}",
+                    currentUser.getId(),
+                    e.getMessage()
+            );
+
+
+            redirectAttrs.addFlashAttribute(
+                    "error",
+                    e.getMessage()
+            );
+
+
+        } catch (Exception e) {
+
+            logger.error(
+                    "Unexpected profile update error",
+                    e
+            );
+
+
+            redirectAttrs.addFlashAttribute(
+                    "error",
+                    "Unable to update profile. Please try again."
+            );
+        }
+
+
+        return "redirect:/profile";
+    }
+
+
+    // =========================================================
+    // CURRENT USER
+    // =========================================================
+
+    private User getCurrentUser(
+            HttpSession session) {
+
+        if (session == null) {
+            return null;
+        }
+
+
+        Object user =
+                session.getAttribute(
+                        "currentUser"
+                );
+
+
+        if (user instanceof User) {
+
+            return (User) user;
+        }
+
+
+        return null;
     }
 }

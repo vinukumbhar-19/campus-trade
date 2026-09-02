@@ -8,9 +8,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
-@Transactional
 public class ItemService {
 
     private final ItemRepository itemRepository;
@@ -19,138 +19,188 @@ public class ItemService {
         this.itemRepository = itemRepository;
     }
 
-    public Item createItem(Item item) {
 
-        if (item.getStatus() == null ||
-                item.getStatus().isBlank()) {
+    // =========================================================
+    // SAVE ITEM
+    // =========================================================
 
-            item.setStatus("AVAILABLE");
-        }
-
+    public Item saveItem(Item item) {
         return itemRepository.save(item);
     }
 
-    public List<Item> getAllItems() {
+
+    // =========================================================
+    // GET ALL AVAILABLE ITEMS
+    // =========================================================
+
+    public List<Item> getAvailableItems() {
 
         return itemRepository
-                .findByStatusIgnoreCaseOrderByCreatedAtDesc(
-                        "AVAILABLE"
-                );
+                .findByStatusOrderByCreatedAtDesc("AVAILABLE");
     }
 
-    public List<Item> getAllItemsIncludingSold() {
+
+    // =========================================================
+    // GET ALL ITEMS
+    // =========================================================
+
+    public List<Item> getAllItems() {
 
         return itemRepository
                 .findAllByOrderByCreatedAtDesc();
     }
 
-    public Item getItemById(Long id) {
 
-        return itemRepository.findById(id)
-                .orElseThrow(() ->
-                        new IllegalArgumentException(
-                                "Item not found."
-                        )
+    // =========================================================
+    // SEARCH ITEMS
+    // =========================================================
+
+    public List<Item> searchItems(
+            String search,
+            String category) {
+
+        String searchQuery =
+                search == null
+                        ? ""
+                        : search.trim();
+
+        String selectedCategory =
+                category == null
+                        ? ""
+                        : category.trim();
+
+        // -----------------------------------------------------
+        // NO SEARCH + NO CATEGORY
+        // -----------------------------------------------------
+
+        if (searchQuery.isEmpty()
+                && selectedCategory.isEmpty()) {
+
+            return getAvailableItems();
+        }
+
+
+        // -----------------------------------------------------
+        // SEARCH + CATEGORY
+        // -----------------------------------------------------
+
+        if (!searchQuery.isEmpty()
+                && !selectedCategory.isEmpty()) {
+
+            return itemRepository
+                    .searchByKeywordAndCategory(
+                            searchQuery,
+                            selectedCategory,
+                            "AVAILABLE"
+                    );
+        }
+
+
+        // -----------------------------------------------------
+        // SEARCH ONLY
+        // -----------------------------------------------------
+
+        if (!searchQuery.isEmpty()) {
+
+            return itemRepository
+                    .searchAvailableItems(
+                            searchQuery,
+                            "AVAILABLE"
+                    );
+        }
+
+
+        // -----------------------------------------------------
+        // CATEGORY ONLY
+        // -----------------------------------------------------
+
+        return itemRepository
+                .findByCategoryIgnoreCaseAndStatusOrderByCreatedAtDesc(
+                        selectedCategory,
+                        "AVAILABLE"
                 );
     }
 
-    public List<Item> getItemsBySeller(User seller) {
 
-        return itemRepository.findBySeller(seller);
-    }
+    // =========================================================
+    // GET ITEM BY ID
+    // =========================================================
 
-    public List<Item> searchByCategory(String category) {
+    public Item getItemById(Long id) {
 
-        return itemRepository.findByCategoryIgnoreCase(
-                category
-        );
-    }
-
-    public List<Item> searchByKeyword(String keyword) {
-
-        return itemRepository.findByTitleContainingIgnoreCase(
-                keyword
-        );
-    }
-
-    public Item updateItem(
-            Long id,
-            Item updatedItem,
-            User currentUser) {
-
-        Item item = getItemById(id);
-
-        checkOwnership(item, currentUser);
-
-        item.setTitle(updatedItem.getTitle());
-        item.setDescription(updatedItem.getDescription());
-        item.setPrice(updatedItem.getPrice());
-        item.setCategory(updatedItem.getCategory());
-        item.setItemCondition(updatedItem.getItemCondition());
-        item.setImageUrl(updatedItem.getImageUrl());
-
-        /*
-         * Keep the existing status.
-         */
-        if (item.getStatus() == null ||
-                item.getStatus().isBlank()) {
-
-            item.setStatus("AVAILABLE");
+        if (id == null) {
+            return null;
         }
 
-        return itemRepository.save(item);
+        Optional<Item> item =
+                itemRepository.findById(id);
+
+        return item.orElse(null);
     }
 
-    public void markAsSold(
-            Long id,
-            User currentUser) {
 
-        Item item = getItemById(id);
+    // =========================================================
+    // GET ITEMS BY SELLER
+    // =========================================================
 
-        checkOwnership(item, currentUser);
+    public List<Item> getItemsBySeller(User seller) {
 
-        item.setStatus("SOLD");
+        if (seller == null) {
+            return List.of();
+        }
 
-        itemRepository.save(item);
+        return itemRepository
+                .findBySellerOrderByCreatedAtDesc(seller);
     }
 
-    public void markAsAvailable(
-            Long id,
-            User currentUser) {
 
-        Item item = getItemById(id);
+    // =========================================================
+    // GET ITEMS BY STATUS
+    // =========================================================
 
-        checkOwnership(item, currentUser);
+    public List<Item> getItemsByStatus(String status) {
 
-        item.setStatus("AVAILABLE");
+        if (status == null || status.trim().isEmpty()) {
+            return List.of();
+        }
 
-        itemRepository.save(item);
+        return itemRepository.findByStatus(status.trim());
     }
 
-    public void deleteItem(
-            Long id,
-            User currentUser) {
 
-        Item item = getItemById(id);
+    // =========================================================
+    // GET CATEGORIES
+    // =========================================================
 
-        checkOwnership(item, currentUser);
+    public List<String> getCategories() {
 
-        itemRepository.delete(item);
+        return itemRepository
+                .findAll()
+                .stream()
+                .map(Item::getCategory)
+                .filter(category ->
+                        category != null
+                                && !category.trim().isEmpty())
+                .map(String::trim)
+                .distinct()
+                .sorted()
+                .toList();
     }
 
-    private void checkOwnership(
-            Item item,
-            User currentUser) {
 
-        if (item.getSeller() == null ||
-                currentUser == null ||
-                !item.getSeller()
-                        .getId()
-                        .equals(currentUser.getId())) {
+    // =========================================================
+    // DELETE ITEM
+    // =========================================================
 
-            throw new IllegalArgumentException(
-                    "You can only modify your own items."
-            );
+    @Transactional
+    public void deleteItem(Long id) {
+
+        if (id == null) {
+            return;
+        }
+
+        if (itemRepository.existsById(id)) {
+            itemRepository.deleteById(id);
         }
     }
 }
