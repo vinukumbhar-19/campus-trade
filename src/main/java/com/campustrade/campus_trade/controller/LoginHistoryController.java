@@ -52,7 +52,7 @@ public class LoginHistoryController {
         }
 
         // -----------------------------------------------------
-        // GET LOGGED-IN USER EMAIL
+        // GET EMAIL FROM SESSION
         // -----------------------------------------------------
 
         String email =
@@ -66,7 +66,7 @@ public class LoginHistoryController {
         }
 
         // -----------------------------------------------------
-        // LOAD USER FROM DATABASE
+        // LOAD FRESH USER FROM DATABASE
         // -----------------------------------------------------
 
         User currentUser =
@@ -83,33 +83,40 @@ public class LoginHistoryController {
         }
 
         // -----------------------------------------------------
-        // ADMIN ROLE CHECK
+        // GET ROLE
         // -----------------------------------------------------
 
         String role = currentUser.getRole();
 
-        if (role == null || role.trim().isEmpty()) {
+        // -----------------------------------------------------
+        // NORMALIZE ROLE
+        // -----------------------------------------------------
 
-            return "redirect:/";
+        if (role == null) {
+            role = "";
         }
 
-        role = role.trim().toUpperCase();
+        role = role
+                .trim()
+                .toUpperCase()
+                .replace(" ", "");
 
-        /*
-         * Accept both:
-         *
-         * ADMIN
-         * ROLE_ADMIN
-         *
-         * This prevents the admin page from incorrectly
-         * redirecting to the homepage.
-         */
+        // -----------------------------------------------------
+        // ADMIN CHECK
+        // -----------------------------------------------------
 
         boolean isAdmin =
                 role.equals("ADMIN") ||
                 role.equals("ROLE_ADMIN");
 
         if (!isAdmin) {
+
+            System.out.println(
+                    "LOGIN HISTORY ACCESS DENIED | EMAIL="
+                            + currentUser.getEmail()
+                            + " | ROLE="
+                            + currentUser.getRole()
+            );
 
             return "redirect:/";
         }
@@ -123,15 +130,11 @@ public class LoginHistoryController {
                         .getAllLoginHistory();
 
         // -----------------------------------------------------
-        // REGISTERED USERS COUNT
+        // COUNTS
         // -----------------------------------------------------
 
         long totalRegisteredStudents =
                 userRepository.count();
-
-        // -----------------------------------------------------
-        // LOGIN RECORD COUNT
-        // -----------------------------------------------------
 
         long totalLoginRecords =
                 loginHistory.size();
@@ -161,7 +164,7 @@ public class LoginHistoryController {
         );
 
         // -----------------------------------------------------
-        // OPEN PAGE
+        // RETURN PAGE
         // -----------------------------------------------------
 
         return "login-history";
