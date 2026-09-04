@@ -2,10 +2,9 @@ package com.campustrade.campus_trade.controller;
 
 import com.campustrade.campus_trade.dto.UserProfileUpdateDto;
 import com.campustrade.campus_trade.dto.UserRegistrationDto;
-import com.campustrade.campus_trade.model.LoginHistory;
 import com.campustrade.campus_trade.model.User;
-import com.campustrade.campus_trade.repository.LoginHistoryRepository;
 import com.campustrade.campus_trade.repository.UserRepository;
+import com.campustrade.campus_trade.service.LoginHistoryService;
 import com.campustrade.campus_trade.service.UserService;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -24,7 +23,6 @@ import org.springframework.web.bind.annotation.*;
 
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import java.time.LocalDateTime;
 
 @Controller
 public class UserController {
@@ -33,17 +31,27 @@ public class UserController {
             LoggerFactory.getLogger(UserController.class);
 
     private final UserService userService;
+
     private final UserRepository userRepository;
-    private final LoginHistoryRepository loginHistoryRepository;
+
+    private final LoginHistoryService loginHistoryService;
+
+
+    // =========================================================
+    // CONSTRUCTOR
+    // =========================================================
 
     public UserController(
             UserService userService,
             UserRepository userRepository,
-            LoginHistoryRepository loginHistoryRepository) {
+            LoginHistoryService loginHistoryService) {
 
         this.userService = userService;
+
         this.userRepository = userRepository;
-        this.loginHistoryRepository = loginHistoryRepository;
+
+        this.loginHistoryService =
+                loginHistoryService;
     }
 
 
@@ -56,7 +64,8 @@ public class UserController {
             HttpSession session,
             Model model) {
 
-        User currentUser = getCurrentUser(session);
+        User currentUser =
+                getCurrentUser(session);
 
         if (currentUser != null) {
             return "redirect:/";
@@ -91,24 +100,33 @@ public class UserController {
             RedirectAttributes redirectAttrs) {
 
         if (result.hasErrors()) {
+
             return "register";
         }
 
         try {
 
-            User user = userService.register(dto);
+            User user =
+                    userService.register(dto);
 
-            /*
-             * Make sure newly registered users are normal USER accounts.
-             * Admin role should be assigned manually from the database.
-             */
+
+            // -------------------------------------------------
+            // DEFAULT USER ROLE
+            // -------------------------------------------------
+
             if (user.getRole() == null ||
                     user.getRole().trim().isEmpty()) {
 
                 user.setRole("USER");
 
-                user = userRepository.save(user);
+                user =
+                        userRepository.save(user);
             }
+
+
+            // -------------------------------------------------
+            // SAVE USER IN SESSION
+            // -------------------------------------------------
 
             session.setAttribute(
                     "currentUser",
@@ -120,13 +138,16 @@ public class UserController {
                     user.getEmail()
             );
 
+
             logger.info(
                     "User registered successfully: {} | ROLE: {}",
                     user.getEmail(),
                     user.getRole()
             );
 
+
             return "redirect:/";
+
 
         } catch (IllegalArgumentException e) {
 
@@ -141,6 +162,7 @@ public class UserController {
             );
 
             return "redirect:/register";
+
 
         } catch (Exception e) {
 
@@ -181,11 +203,14 @@ public class UserController {
 
             Model model) {
 
-        User currentUser = getCurrentUser(session);
+        User currentUser =
+                getCurrentUser(session);
 
         if (currentUser != null) {
+
             return "redirect:/";
         }
+
 
         if (error != null) {
 
@@ -195,6 +220,7 @@ public class UserController {
             );
         }
 
+
         if (logout != null) {
 
             model.addAttribute(
@@ -202,6 +228,7 @@ public class UserController {
                     "You have been logged out successfully."
             );
         }
+
 
         return "login";
     }
@@ -299,7 +326,6 @@ public class UserController {
 
 
             // -------------------------------------------------
-            // IMPORTANT:
             // LOAD FRESH USER FROM DATABASE
             // -------------------------------------------------
 
@@ -316,7 +342,7 @@ public class UserController {
             if (user == null) {
 
                 logger.error(
-                        "Authenticated user could not be loaded from database: {}",
+                        "Authenticated user could not be loaded: {}",
                         cleanEmail
                 );
 
@@ -330,7 +356,7 @@ public class UserController {
 
 
             // -------------------------------------------------
-            // MAKE SURE ROLE EXISTS
+            // DEFAULT ROLE
             // -------------------------------------------------
 
             if (user.getRole() == null ||
@@ -338,12 +364,13 @@ public class UserController {
 
                 user.setRole("USER");
 
-                user = userRepository.save(user);
+                user =
+                        userRepository.save(user);
             }
 
 
             // -------------------------------------------------
-            // DEBUG LOG
+            // LOGIN DEBUG
             // -------------------------------------------------
 
             logger.info(
@@ -354,7 +381,7 @@ public class UserController {
 
 
             // -------------------------------------------------
-            // REMOVE OLD SESSION DATA
+            // CLEAR OLD SESSION DATA
             // -------------------------------------------------
 
             session.removeAttribute(
@@ -367,7 +394,7 @@ public class UserController {
 
 
             // -------------------------------------------------
-            // SAVE FRESH USER IN SESSION
+            // SAVE USER IN SESSION
             // -------------------------------------------------
 
             session.setAttribute(
@@ -382,7 +409,7 @@ public class UserController {
 
 
             // -------------------------------------------------
-            // GET USER IP ADDRESS
+            // GET IP ADDRESS
             // -------------------------------------------------
 
             String ipAddress =
@@ -393,20 +420,41 @@ public class UserController {
             // SAVE LOGIN HISTORY
             // -------------------------------------------------
 
-            LoginHistory loginHistory =
-                    new LoginHistory(
-                            user.getEmail(),
-                            LocalDateTime.now(),
-                            ipAddress
-                    );
+            try {
 
-            loginHistoryRepository.save(
-                    loginHistory
-            );
+                var savedHistory =
+                        loginHistoryService.saveLogin(
+                                user.getEmail(),
+                                ipAddress
+                        );
+
+
+                logger.info(
+                        "LOGIN HISTORY SAVED | ID={} | EMAIL={} | TIME={} | IP={}",
+                        savedHistory.getId(),
+                        savedHistory.getEmail(),
+                        savedHistory.getLoginTime(),
+                        savedHistory.getIpAddress()
+                );
+
+
+            } catch (Exception historyException) {
+
+                /*
+                 * Login itself should not fail just because
+                 * login-history saving has a problem.
+                 */
+
+                logger.error(
+                        "LOGIN HISTORY SAVE FAILED FOR USER: {}",
+                        user.getEmail(),
+                        historyException
+                );
+            }
 
 
             // -------------------------------------------------
-            // SUCCESS LOG
+            // LOGIN SUCCESS
             // -------------------------------------------------
 
             logger.info(
@@ -417,11 +465,8 @@ public class UserController {
             );
 
 
-            // -------------------------------------------------
-            // REDIRECT HOME
-            // -------------------------------------------------
-
             return "redirect:/";
+
 
         } catch (IllegalArgumentException e) {
 
@@ -436,6 +481,7 @@ public class UserController {
             );
 
             return "redirect:/login";
+
 
         } catch (Exception e) {
 
@@ -471,6 +517,7 @@ public class UserController {
                     )
             );
 
+
             session.removeAttribute(
                     "currentUser"
             );
@@ -483,7 +530,9 @@ public class UserController {
                     "resetEmail"
             );
 
+
             session.invalidate();
+
 
         } catch (IllegalStateException e) {
 
@@ -491,6 +540,7 @@ public class UserController {
                     "Session was already invalidated."
             );
         }
+
 
         return "redirect:/login?logout";
     }
@@ -505,6 +555,7 @@ public class UserController {
             HttpSession session) {
 
         if (getCurrentUser(session) != null) {
+
             return "redirect:/";
         }
 
@@ -710,6 +761,7 @@ public class UserController {
 
             return "redirect:/login";
 
+
         } catch (IllegalArgumentException e) {
 
             redirectAttrs.addFlashAttribute(
@@ -718,6 +770,7 @@ public class UserController {
             );
 
             return "redirect:/reset-password";
+
 
         } catch (Exception e) {
 
@@ -851,10 +904,6 @@ public class UserController {
                     );
 
 
-            // ---------------------------------------------
-            // Reload latest user from database
-            // ---------------------------------------------
-
             User freshUser =
                     userRepository
                             .findById(updated.getId())
@@ -921,6 +970,7 @@ public class UserController {
             HttpSession session) {
 
         if (session == null) {
+
             return null;
         }
 
