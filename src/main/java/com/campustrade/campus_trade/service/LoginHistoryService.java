@@ -14,14 +14,19 @@ public class LoginHistoryService {
 
     private final LoginHistoryRepository loginHistoryRepository;
 
+    // =========================================================
+    // CONSTRUCTOR
+    // =========================================================
+
     public LoginHistoryService(
             LoginHistoryRepository loginHistoryRepository) {
 
-        this.loginHistoryRepository = loginHistoryRepository;
+        this.loginHistoryRepository =
+                loginHistoryRepository;
     }
 
     // =========================================================
-    // SAVE SUCCESSFUL LOGIN
+    // SAVE LOGIN
     // =========================================================
 
     @Transactional
@@ -29,9 +34,20 @@ public class LoginHistoryService {
             String email,
             String ipAddress) {
 
+        if (email == null ||
+                email.trim().isEmpty()) {
+
+            throw new IllegalArgumentException(
+                    "Email cannot be empty."
+            );
+        }
+
+        String cleanEmail =
+                email.trim().toLowerCase();
+
         LoginHistory loginHistory =
                 new LoginHistory(
-                        email,
+                        cleanEmail,
                         LocalDateTime.now(),
                         ipAddress
                 );

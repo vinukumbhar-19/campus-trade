@@ -1,6 +1,7 @@
 package com.campustrade.campus_trade.model;
 
 import jakarta.persistence.*;
+
 import java.time.LocalDateTime;
 
 @Entity
@@ -15,7 +16,6 @@ public class LoginHistory {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-
     // =========================================================
     // USER EMAIL
     // =========================================================
@@ -26,26 +26,19 @@ public class LoginHistory {
     )
     private String email;
 
-
     // =========================================================
     // LOGIN TIME
     // =========================================================
 
-    @Column(
-            nullable = false
-    )
+    @Column(nullable = false)
     private LocalDateTime loginTime;
-
 
     // =========================================================
     // IP ADDRESS
     // =========================================================
 
-    @Column(
-            length = 45
-    )
+    @Column(length = 45)
     private String ipAddress;
-
 
     // =========================================================
     // DEFAULT CONSTRUCTOR
@@ -53,7 +46,6 @@ public class LoginHistory {
 
     public LoginHistory() {
     }
-
 
     // =========================================================
     // CONSTRUCTOR
@@ -69,7 +61,6 @@ public class LoginHistory {
         this.ipAddress = ipAddress;
     }
 
-
     // =========================================================
     // GET ID
     // =========================================================
@@ -77,7 +68,6 @@ public class LoginHistory {
     public Long getId() {
         return id;
     }
-
 
     // =========================================================
     // SET ID
@@ -87,7 +77,6 @@ public class LoginHistory {
         this.id = id;
     }
 
-
     // =========================================================
     // GET EMAIL
     // =========================================================
@@ -95,7 +84,6 @@ public class LoginHistory {
     public String getEmail() {
         return email;
     }
-
 
     // =========================================================
     // SET EMAIL
@@ -105,7 +93,6 @@ public class LoginHistory {
         this.email = email;
     }
 
-
     // =========================================================
     // GET LOGIN TIME
     // =========================================================
@@ -113,7 +100,6 @@ public class LoginHistory {
     public LocalDateTime getLoginTime() {
         return loginTime;
     }
-
 
     // =========================================================
     // SET LOGIN TIME
@@ -123,7 +109,6 @@ public class LoginHistory {
         this.loginTime = loginTime;
     }
 
-
     // =========================================================
     // GET IP ADDRESS
     // =========================================================
@@ -131,7 +116,6 @@ public class LoginHistory {
     public String getIpAddress() {
         return ipAddress;
     }
-
 
     // =========================================================
     // SET IP ADDRESS

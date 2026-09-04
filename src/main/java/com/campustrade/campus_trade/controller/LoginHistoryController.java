@@ -17,24 +17,18 @@ import java.util.List;
 public class LoginHistoryController {
 
     private final LoginHistoryService loginHistoryService;
-
     private final UserRepository userRepository;
-
 
     public LoginHistoryController(
             LoginHistoryService loginHistoryService,
             UserRepository userRepository) {
 
-        this.loginHistoryService =
-                loginHistoryService;
-
-        this.userRepository =
-                userRepository;
+        this.loginHistoryService = loginHistoryService;
+        this.userRepository = userRepository;
     }
 
-
     // =========================================================
-    // LOGIN HISTORY
+    // LOGIN HISTORY PAGE
     // =========================================================
 
     @GetMapping("/login-history")
@@ -43,23 +37,22 @@ public class LoginHistoryController {
             Model model) {
 
         // -----------------------------------------------------
-        // CHECK LOGIN SESSION
+        // CHECK SESSION
         // -----------------------------------------------------
 
-        Object loggedInUserObject =
-                session.getAttribute(
-                        "loggedInUser"
-                );
-
-
-        if (loggedInUserObject == null) {
-
+        if (session == null) {
             return "redirect:/login";
         }
 
+        Object loggedInUserObject =
+                session.getAttribute("loggedInUser");
+
+        if (loggedInUserObject == null) {
+            return "redirect:/login";
+        }
 
         // -----------------------------------------------------
-        // GET CURRENT USER
+        // GET LOGGED-IN USER EMAIL
         // -----------------------------------------------------
 
         String email =
@@ -68,33 +61,58 @@ public class LoginHistoryController {
                         .trim()
                         .toLowerCase();
 
+        if (email.isEmpty()) {
+            return "redirect:/login";
+        }
+
+        // -----------------------------------------------------
+        // LOAD USER FROM DATABASE
+        // -----------------------------------------------------
 
         User currentUser =
                 userRepository
                         .findByEmail(email)
                         .orElse(null);
 
-
         if (currentUser == null) {
 
-            session.invalidate();
+            session.removeAttribute("currentUser");
+            session.removeAttribute("loggedInUser");
 
             return "redirect:/login";
         }
 
-
         // -----------------------------------------------------
-        // ADMIN CHECK
+        // ADMIN ROLE CHECK
         // -----------------------------------------------------
 
-        if (currentUser.getRole() == null ||
-                !currentUser.getRole()
-                        .trim()
-                        .equalsIgnoreCase("ADMIN")) {
+        String role = currentUser.getRole();
+
+        if (role == null || role.trim().isEmpty()) {
 
             return "redirect:/";
         }
 
+        role = role.trim().toUpperCase();
+
+        /*
+         * Accept both:
+         *
+         * ADMIN
+         * ROLE_ADMIN
+         *
+         * This prevents the admin page from incorrectly
+         * redirecting to the homepage.
+         */
+
+        boolean isAdmin =
+                role.equals("ADMIN") ||
+                role.equals("ROLE_ADMIN");
+
+        if (!isAdmin) {
+
+            return "redirect:/";
+        }
 
         // -----------------------------------------------------
         // GET ALL LOGIN HISTORY
@@ -104,21 +122,22 @@ public class LoginHistoryController {
                 loginHistoryService
                         .getAllLoginHistory();
 
-
         // -----------------------------------------------------
-        // COUNTS
+        // REGISTERED USERS COUNT
         // -----------------------------------------------------
 
         long totalRegisteredStudents =
                 userRepository.count();
 
+        // -----------------------------------------------------
+        // LOGIN RECORD COUNT
+        // -----------------------------------------------------
 
         long totalLoginRecords =
                 loginHistory.size();
 
-
         // -----------------------------------------------------
-        // SEND DATA TO HTML
+        // SEND DATA TO THYMELEAF
         // -----------------------------------------------------
 
         model.addAttribute(
@@ -126,24 +145,24 @@ public class LoginHistoryController {
                 currentUser
         );
 
-
         model.addAttribute(
                 "loginHistory",
                 loginHistory
         );
-
 
         model.addAttribute(
                 "totalRegisteredStudents",
                 totalRegisteredStudents
         );
 
-
         model.addAttribute(
                 "totalLoginRecords",
                 totalLoginRecords
         );
 
+        // -----------------------------------------------------
+        // OPEN PAGE
+        // -----------------------------------------------------
 
         return "login-history";
     }
