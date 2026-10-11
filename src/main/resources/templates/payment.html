@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Secure Checkout | Campus Trade</title>
+
+    <meta name="_csrf" th:content="${_csrf != null ? _csrf.token : ''}">
+
+    <meta name="_csrf_header" th:content="${_csrf != null ? _csrf.headerName : ''}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+
+
+    <style>
+
+        :root {
+
+            --bg:#f4f7fb; --surface:#fff; --ink:#172337; --muted:#78869a;
+
+            --border:#e3e9f1; --teal:#08bba5; --teal-dark:#079984;
+
+            --navy:#102238; --green-bg:#e9faf4; --red-bg:#fff0f1; --amber-bg:#fff7e7;
+
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+
+            margin:0; min-height:100vh; background:var(--bg); color:var(--ink);
+
+            font-family:Inter,Arial,sans-serif; font-size:14px;
+
+            animation:pageFade .65s ease both;
+
+        }
+
+        button,input { font:inherit; }
+
+        button,a { -webkit-tap-highlight-color:transparent; }
+
+        .topbar { height:76px; background:white; border-bottom:1px solid var(--border); }
+
+        .topbar-inner {
+
+            max-width:1120px; height:100%; margin:auto; padding:0 24px;
+
+            display:flex; justify-content:space-between; align-items:center;
+
+        }
+
+        .brand { color:var(--navy); font-size:22px; font-weight:800; letter-spacing:-1px; text-decoration:none; }
+
+        .brand span { color:var(--teal-dark); }
+
+        .test-label {
+
+            display:inline-flex; align-items:center; gap:7px; padding:8px 11px;
+
+            background:var(--amber-bg); border:1px solid #f1dfb8; border-radius:7px;
+
+            color:#8b641c; font-size:10px; font-weight:800; letter-spacing:1px;
+
+            animation:badgeIn .65s .2s ease both;
+
+        }
+
+        .test-dot { width:7px; height:7px; border-radius:50%; background:#e5a52d; animation:dotPulse 1.8s infinite; }
+
+        .breadcrumbs {
+
+            max-width:1120px; margin:27px auto 23px; padding:0 24px; display:flex;
+
+            align-items:center; gap:10px; color:#96a1b0; font-size:12px;
+
+            animation:riseIn .6s .08s ease both;
+
+        }
+
+        .breadcrumbs .current { color:var(--ink); font-weight:700; }
+
+        .layout {
+
+            max-width:1120px; margin:0 auto 60px; padding:0 24px;
+
+            display:grid; grid-template-columns:minmax(0,1.45fr) minmax(300px,.85fr);
+
+            gap:26px; align-items:start;
+
+        }
+
+        .main-column { min-width:0; }
+
+        .heading { margin:0 0 8px; font-size:28px; line-height:1.3; letter-spacing:-1.2px; }
+
+        .subtitle { margin:0 0 24px; color:var(--muted); line-height:1.7; font-size:13px; }
+
+        .main-column > .heading { animation:riseIn .6s .12s ease both; }
+
+        .main-column > .subtitle { animation:riseIn .6s .2s ease both; }
+
+        .card {
+
+            margin-bottom:19px; padding:25px; border:1px solid var(--border);
+
+            border-radius:15px; background:var(--surface);
+
+            box-shadow:0 5px 20px rgba(21,42,72,.025);
+
+            animation:cardIn .65s ease both;
+
+            transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+
+        }
+
+        .card:nth-of-type(1) { animation-delay:.24s; }
+
+        .card:nth-of-type(2) { animation-delay:.34s; }
+
+        .card:hover { transform:translateY(-2px); box-shadow:0 12px 32px rgba(21,42,72,.07); border-color:#d3e8e5; }
+
+        .section-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:19px; }
+
+        .section-title { margin:0; font-size:15px; font-weight:800; }
+
+        .section-number {
+
+            display:inline-grid; place-items:center; width:29px; height:29px; margin-right:9px;
+
+            border-radius:9px; background:#e7faf6; color:#078f7e; font-size:12px;
+
+            transition:transform .25s ease;
+
+        }
+
+        .card:hover .section-number { transform:rotate(-8deg) scale(1.08); }
+
+        .secure-note { color:var(--muted); font-size:11px; }
+
+        .methods { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:11px; }
+
+        .method {
+
+            min-width:0; min-height:104px; padding:14px 8px; border:1px solid var(--border);
+
+            border-radius:11px; background:white; color:var(--ink); text-align:center; cursor:pointer;
+
+            transition:transform .22s ease, border-color .22s ease, background .22s ease, box-shadow .22s ease;
+
+        }
+
+        .method:hover { border-color:#9adfd5; transform:translateY(-3px); box-shadow:0 7px 18px #1022380d; }
+
+        .method.selected { border:1.5px solid var(--teal-dark); background:#f0fcf9; box-shadow:0 0 0 2px #08bba514; }
+
+        .method-icon { display:block; margin-bottom:10px; font-size:24px; transition:transform .25s ease; }
+
+        .method:hover .method-icon { transform:scale(1.13); }
+
+        .method-name { display:block; font-size:12px; font-weight:700; }
+
+        .method-desc { display:block; margin-top:5px; color:var(--muted); font-size:10px; }
+
+        .method-info {
+
+            margin-top:16px; padding:14px; border-radius:10px; background:#f6f8fb;
+
+            color:#66768b; font-size:12px; line-height:1.7;
+
+            animation:softReveal .25s ease both;
+
+        }
+
+        .method-info strong { display:block; margin-bottom:3px; color:var(--ink); font-size:12px; }
+
+        .test-notice {
+
+            display:flex; gap:12px; align-items:flex-start; padding:15px; border:1px solid #f0dfb8;
+
+            border-radius:11px; background:var(--amber-bg); color:#76541c; font-size:12px; line-height:1.7;
+
+        }
+
+        .test-notice-icon { font-size:20px; animation:noticeFloat 3s ease-in-out infinite; }
+
+        .test-notice strong { display:block; margin-bottom:3px; }
+
+        .summary {
+
+            position:sticky; top:20px; overflow:hidden; border:1px solid var(--border);
+
+            border-radius:15px; background:white; box-shadow:0 5px 20px rgba(21,42,72,.035);
+
+            animation:summaryIn .7s .18s cubic-bezier(.2,.8,.2,1) both;
+
+            transition:box-shadow .25s ease;
+
+        }
+
+        .summary:hover { box-shadow:0 16px 38px rgba(21,42,72,.08); }
+
+        .summary-header { padding:22px 23px; border-bottom:1px solid var(--border); }
+
+        .summary-header h2 { margin:0; font-size:16px; }
+
+        .summary-content { padding:22px 23px; }
+
+        .product { display:flex; gap:14px; align-items:flex-start; margin-bottom:23px; }
+
+        .product-icon {
+
+            display:grid; place-items:center; flex:0 0 68px; height:76px; border-radius:10px;
+
+            background:linear-gradient(145deg,#e8faf6,#dceaf7); color:#087e76; font-size:29px;
+
+            animation:iconFloat 4s ease-in-out infinite;
+
+        }
+
+        .product-name { margin:3px 0 7px; font-size:13px; font-weight:800; line-height:1.6; overflow-wrap:anywhere; }
+
+        .product-label { color:var(--muted); font-size:11px; }
+
+        .product-price { margin-top:10px; font-size:16px; font-weight:800; }
+
+        .divider { height:1px; margin:19px 0; background:var(--border); }
+
+        .price-line { display:flex; justify-content:space-between; gap:15px; margin:15px 0; color:#65748a; font-size:12px; }
+
+        .price-line strong { color:var(--ink); font-weight:600; text-align:right; }
+
+        .total-line { display:flex; justify-content:space-between; align-items:center; gap:15px; }
+
+        .total-label { font-size:13px; font-weight:800; }
+
+        .total-value { color:#078f7e; font-size:26px; font-weight:800; letter-spacing:-.7px; }
+
+        .pay-button {
+
+            width:100%; min-height:51px; margin-top:23px; border:0; border-radius:10px;
+
+            background:var(--teal); color:#07342f; font-weight:800; cursor:pointer;
+
+            position:relative; overflow:hidden;
+
+            transition:background .2s, transform .2s, box-shadow .2s;
+
+            animation:buttonAppear .65s .5s ease both;
+
+        }
+
+        .pay-button::after {
+
+            content:""; position:absolute; top:-60%; left:-70%; width:45%; height:220%;
+
+            background:linear-gradient(90deg,transparent,#ffffff70,transparent);
+
+            transform:rotate(22deg); transition:left .6s ease;
+
+        }
+
+        .pay-button:hover:not(:disabled) { background:#18cbb3; transform:translateY(-2px); box-shadow:0 9px 20px #08bba538; }
+
+        .pay-button:hover:not(:disabled)::after { left:140%; }
+
+        .pay-button:active:not(:disabled) { transform:scale(.985); }
+
+        .pay-button:disabled { opacity:.6; cursor:wait; }
+
+        .button-icon { margin-right:8px; }
+
+        .payment-footnote { margin:12px 0 0; color:var(--muted); font-size:10px; line-height:1.7; text-align:center; }
+
+        .status {
+
+            display:none; margin-top:18px; padding:15px; border:1px solid transparent;
+
+            border-radius:10px; font-size:12px; line-height:1.7; overflow-wrap:anywhere;
+
+        }
+
+        .status.visible { display:block; animation:statusIn .38s cubic-bezier(.2,.8,.2,1) both; }
+
+        .status.success { border-color:#b4e7d5; background:var(--green-bg); color:#176e50; }
+
+        .status.error { border-color:#f1c4c9; background:var(--red-bg); color:#9a3542; }
+
+        .status.pending { border-color:#f0dfb8; background:var(--amber-bg); color:#76541c; }
+
+        .status.visible.success { animation:statusIn .38s ease both, successGlow 1.8s .4s ease; }
+
+        .demo-controls { display:none; margin-top:19px; padding-top:19px; border-top:1px solid var(--border); }
+
+        .demo-controls.visible { display:block; animation:softReveal .35s ease both; }
+
+        .demo-heading { margin:0 0 7px; font-size:13px; font-weight:800; }
+
+        .demo-caption { margin:0 0 13px; color:var(--muted); font-size:11px; line-height:1.6; }
+
+        .demo-button {
+
+            width:100%; margin-top:8px; padding:12px; border:1px solid var(--border);
+
+            border-radius:9px; background:white; color:var(--ink); font-size:12px;
+
+            font-weight:700; cursor:pointer; transition:transform .18s, box-shadow .18s, background .18s;
+
+        }
+
+        .demo-button:hover:not(:disabled) { transform:translateX(3px); box-shadow:0 4px 12px #1022380d; }
+
+        .demo-button.success-option { border-color:#b4e7d5; background:#edfaf5; color:#176e50; }
+
+        .demo-button.failure-option { border-color:#f1c4c9; color:#9a3542; }
+
+        .demo-button:disabled { opacity:.5; cursor:wait; }
+
+        .back-link { display:inline-block; margin-top:6px; color:#63748a; font-size:12px; text-decoration:none; transition:color .2s, transform .2s; }
+
+        .back-link:hover { color:var(--teal-dark); transform:translateX(-3px); }
+
+        .footer { padding:23px; border-top:1px solid var(--border); color:var(--muted); font-size:11px; text-align:center; line-height:1.8; }
+
+        @keyframes pageFade { from { opacity:0; } to { opacity:1; } }
+
+        @keyframes riseIn { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+
+        @keyframes cardIn { from { opacity:0; transform:translateY(18px) scale(.99); } to { opacity:1; transform:translateY(0) scale(1); } }
+
+        @keyframes summaryIn { from { opacity:0; transform:translateX(20px); } to { opacity:1; transform:translateX(0); } }
+
+        @keyframes badgeIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
+
+        @keyframes dotPulse { 0%,100% { box-shadow:0 0 0 0 #e5a52d00; } 50% { box-shadow:0 0 0 5px #e5a52d30; } }
+
+        @keyframes softReveal { from { opacity:0; transform:translateY(7px); } to { opacity:1; transform:translateY(0); } }
+
+        @keyframes noticeFloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-3px); } }
+
+        @keyframes iconFloat { 0%,100% { transform:translateY(0) rotate(0); } 50% { transform:translateY(-3px) rotate(-2deg); } }
+
+        @keyframes buttonAppear { from { opacity:0; transform:translateY(9px); } to { opacity:1; transform:translateY(0); } }
+
+        @keyframes statusIn { from { opacity:0; transform:translateY(8px) scale(.99); } to { opacity:1; transform:translateY(0) scale(1); } }
+
+        @keyframes successGlow { 0% { box-shadow:0 0 0 0 #1b9b6a00; } 40% { box-shadow:0 0 0 5px #1b9b6a16; } 100% { box-shadow:0 0 0 0 #1b9b6a00; } }
+
+        @media (max-width:760px) {
+
+            .topbar { height:67px; }
+
+            .topbar-inner { padding:0 17px; }
+
+            .breadcrumbs { margin-top:21px; padding:0 17px; }
+
+            .layout { padding:0 17px; grid-template-columns:1fr; gap:18px; }
+
+            .heading { font-size:25px; }
+
+            .summary { position:static; }
+
+        }
+
+        @media (max-width:420px) {
+
+            .card { padding:18px; }
+
+            .methods { gap:7px; }
+
+            .method { padding:12px 5px; }
+
+            .method-name { font-size:11px; }
+
+            .test-label { padding:7px 8px; font-size:9px; }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *, *::before, *::after {
+
+                animation-duration:.01ms !important;
+
+                animation-iteration-count:1 !important;
+
+                scroll-behavior:auto !important;
+
+                transition-duration:.01ms !important;
+
+            }
+
+        }
+
+
+
+        /* Animated payment outcome overlay */
+
+        .result-overlay {
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 9999;
+
+            display: grid;
+
+            place-items: center;
+
+            padding: 20px;
+
+            background: rgba(8, 20, 36, .60);
+
+            backdrop-filter: blur(8px);
+
+            -webkit-backdrop-filter: blur(8px);
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            pointer-events: none;
+
+            transition: opacity .28s ease, visibility .28s ease;
+
+        }
+
+        .result-overlay.visible {
+
+            opacity: 1;
+
+            visibility: visible;
+
+            pointer-events: auto;
+
+        }
+
+        .result-card {
+
+            width: min(100%, 420px);
+
+            padding: 34px 30px 27px;
+
+            border: 1px solid #e2eaf0;
+
+            border-radius: 24px;
+
+            background: #fff;
+
+            box-shadow: 0 28px 90px #06162b55;
+
+            text-align: center;
+
+            transform: translateY(22px) scale(.94);
+
+            opacity: 0;
+
+        }
+
+        .result-overlay.visible .result-card {
+
+            animation: resultCardEnter .48s cubic-bezier(.18,.85,.28,1.2) forwards;
+
+        }
+
+        .result-overlay.result-success .result-card {
+
+            border-top: 4px solid #13b981;
+
+        }
+
+        .result-overlay.result-failure .result-card {
+
+            border-top: 4px solid #e34b5d;
+
+            animation: resultCardEnter .48s cubic-bezier(.18,.85,.28,1.2) forwards,
+
+                       resultCardShake .42s .48s ease both;
+
+        }
+
+        .result-overlay.result-cancelled .result-card {
+
+            border-top: 4px solid #d5a03a;
+
+        }
+
+        .result-icon-wrap {
+
+            width: 100px;
+
+            height: 100px;
+
+            margin: 0 auto 20px;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 50%;
+
+            background: #e7faf2;
+
+            color: #13a875;
+
+        }
+
+        .result-failure .result-icon-wrap {
+
+            background: #fff0f1;
+
+            color: #e34b5d;
+
+        }
+
+        .result-cancelled .result-icon-wrap {
+
+            background: #fff7e7;
+
+            color: #bd8620;
+
+        }
+
+        #resultIcon {
+
+            width: 78px;
+
+            height: 78px;
+
+            overflow: visible;
+
+        }
+
+        .result-circle {
+
+            fill: none;
+
+            stroke: currentColor;
+
+            stroke-width: 3;
+
+            stroke-dasharray: 190;
+
+            stroke-dashoffset: 190;
+
+        }
+
+        .result-overlay.visible .result-circle {
+
+            animation: drawResultCircle .65s .15s ease forwards;
+
+        }
+
+        .result-mark {
+
+            fill: none;
+
+            stroke: currentColor;
+
+            stroke-width: 4;
+
+            stroke-linecap: round;
+
+            stroke-linejoin: round;
+
+            stroke-dasharray: 65;
+
+            stroke-dashoffset: 65;
+
+        }
+
+        .result-overlay.visible .result-mark {
+
+            animation: drawResultMark .42s .62s ease forwards;
+
+        }
+
+        .result-eyebrow {
+
+            color: #7b8ba0;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            letter-spacing: 1.5px;
+
+        }
+
+        .result-card h2 {
+
+            margin: 12px 0 10px;
+
+            color: #172337;
+
+            font-size: 25px;
+
+            letter-spacing: -.7px;
+
+        }
+
+        .result-card p {
+
+            margin: 0 auto 18px;
+
+            max-width: 315px;
+
+            color: #718096;
+
+            font-size: 13px;
+
+            line-height: 1.75;
+
+        }
+
+        .result-status-pill {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            margin-bottom: 22px;
+
+            padding: 9px 12px;
+
+            border-radius: 999px;
+
+            background: #e7faf2;
+
+            color: #16825a;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            letter-spacing: .8px;
+
+        }
+
+        .result-failure .result-status-pill {
+
+            background: #fff0f1;
+
+            color: #bd3445;
+
+        }
+
+        .result-cancelled .result-status-pill {
+
+            background: #fff7e7;
+
+            color: #946a1b;
+
+        }
+
+        .result-close {
+
+            width: 100%;
+
+            min-height: 48px;
+
+            border: 0;
+
+            border-radius: 11px;
+
+            background: #0bbba5;
+
+            color: #07342f;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            transition: transform .2s ease, box-shadow .2s ease;
+
+        }
+
+        .result-close:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow: 0 8px 18px #08bba538;
+
+        }
+
+        .result-footnote {
+
+            margin-top: 16px;
+
+            color: #9aa5b4;
+
+            font-size: 9px;
+
+            font-weight: 700;
+
+            letter-spacing: .8px;
+
+        }
+
+        @keyframes resultCardEnter {
+
+            0% { opacity: 0; transform: translateY(22px) scale(.94); }
+
+            70% { opacity: 1; transform: translateY(-3px) scale(1.015); }
+
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+
+        }
+
+        @keyframes resultCardShake {
+
+            0%,100% { transform: translateX(0); }
+
+            20%,60% { transform: translateX(-6px); }
+
+            40%,80% { transform: translateX(6px); }
+
+        }
+
+        @keyframes drawResultCircle { to { stroke-dashoffset: 0; } }
+
+        @keyframes drawResultMark { to { stroke-dashoffset: 0; } }
+
+        @media (max-width: 420px) {
+
+            .result-card { padding: 28px 20px 23px; }
+
+            .result-card h2 { font-size: 22px; }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .result-overlay, .result-card, .result-circle, .result-mark {
+
+                animation: none !important;
+
+                transition: none !important;
+
+            }
+
+            .result-overlay.visible .result-card { opacity: 1; transform: none; }
+
+            .result-overlay.visible .result-circle,
+
+            .result-overlay.visible .result-mark { stroke-dashoffset: 0; }
+
+        }
+
+
+
+    
+        /* Campus Trade saved Dark AI Cyberpunk palette */
+        :root {
+            --bg: #090D16;
+            --surface: #131927;
+            --ink: #EAF4F4;
+            --muted: #99A4B8;
+            --border: #293347;
+            --teal: #06B6D4;
+            --teal-dark: #0891B2;
+            --navy: #071A2B;
+            --green-bg: #102B2B;
+            --red-bg: #321D2A;
+            --amber-bg: #30291B;
+        }
+        body { background: #090D16; color: #EAF4F4; }
+        .topbar { background: #071A2B; border-color: #293347; }
+        .brand { color: #FFFFFF; }
+        .brand span { color: #67E8F9; }
+        .test-label { background: #30291B; border-color: #66502A; color: #FCD58A; }
+        .breadcrumbs { color: #99A4B8; }
+        .breadcrumbs .current { color: #EAF4F4; }
+        .heading, .section-title, .product-name, .summary-header h2,
+        .price-line strong, .total-label, .method-info strong,
+        .demo-heading { color: #EAF4F4; }
+        .subtitle, .secure-note, .product-label, .payment-footnote,
+        .demo-caption, .back-link, .footer { color: #99A4B8; }
+        .card, .summary { background: #131927; border-color: #293347; box-shadow: 0 12px 35px rgba(0,0,0,.22); }
+        .card:hover, .summary:hover { border-color: #36516A; }
+        .method, .demo-button { background: #111827; color: #EAF4F4; border-color: #334155; }
+        .method:hover, .demo-button:hover:not(:disabled) { border-color: #06B6D4; background: #172338; }
+        .method.selected { border-color: #06B6D4; background: #102A3A; box-shadow: 0 0 0 2px rgba(6,182,212,.12); }
+        .method-info { background: #0D1726; color: #A9C0D0; }
+        .section-number { background: #12313C; color: #67E8F9; }
+        .test-notice { background: #30291B; border-color: #66502A; color: #FCD58A; }
+        .summary-header { border-color: #293347; }
+        .product-icon { background: #173040; color: #67E8F9; }
+        .divider { background: #293347; }
+        .total-value { color: #67E8F9; }
+        .pay-button, .result-close { background: #06B6D4; color: #020408; }
+        .pay-button:hover:not(:disabled), .result-close:hover { background: #0891B2; color: #FFFFFF; }
+        .status.success { border-color: #1E6656; background: #102B2B; color: #9CE8CE; }
+        .status.error { border-color: #71313D; background: #321D2A; color: #FFB4C0; }
+        .status.pending { border-color: #66502A; background: #30291B; color: #FCD58A; }
+        .demo-button.success-option { border-color: #1E6656; background: #102B2B; color: #9CE8CE; }
+        .demo-button.failure-option { border-color: #71313D; color: #FFB4C0; }
+        .back-link:hover { color: #67E8F9; }
+        .footer { border-color: #293347; }
+        .result-overlay { background: rgba(2,4,8,.82); }
+        .result-card { background: #131927; border-color: #334155; color: #EAF4F4; }
+        .result-card h2 { color: #FFFFFF; }
+        .result-card p { color: #A9C0D0; }
+        .result-eyebrow, .result-footnote { color: #99A4B8; }
+        .result-status-pill { background: #102B2B; color: #9CE8CE; }
+        .result-failure .result-status-pill { background: #321D2A; color: #FFB4C0; }
+        .result-cancelled .result-status-pill { background: #30291B; color: #FCD58A; }
+        .result-icon-wrap { background: #102B2B; color: #67E8F9; }
+        .result-failure .result-icon-wrap { background: #321D2A; color: #FFB4C0; }
+        .result-cancelled .result-icon-wrap { background: #30291B; color: #FCD58A; }
+        .result-overlay.result-success .result-card { border-top-color: #06B6D4; }
+        .result-overlay.result-failure .result-card { border-top-color: #A855F7; }
+        .result-overlay.result-cancelled .result-card { border-top-color: #F59E0B; }
+
+    </style>
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <div class="topbar-inner">
+
+        <a href="/browse" class="brand">Campus<span>Trade</span></a>
+
+        <span class="test-label"><span class="test-dot"></span>TEST MODE</span>
+
+    </div>
+
+</header>
+
+
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+
+    <span>Marketplace</span><span>›</span><span>Checkout</span><span>›</span>
+
+    <span class="current">Payment</span>
+
+</nav>
+
+
+
+<main class="layout">
+
+    <section class="main-column">
+
+        <h1 class="heading">Complete your purchase</h1>
+
+        <p class="subtitle">Review your order and select a payment method to continue.</p>
+
+
+
+        <section class="card">
+
+            <div class="section-heading">
+
+                <h2 class="section-title"><span class="section-number">01</span>Payment method</h2>
+
+                <span class="secure-note">Choose one</span>
+
+            </div>
+
+            <div class="methods" role="group" aria-label="Payment method">
+
+                <button type="button" class="method selected" data-method="upi" aria-pressed="true">
+
+                    <span class="method-icon">▦</span><span class="method-name">UPI</span>
+
+                    <span class="method-desc">GPay · BHIM</span>
+
+                </button>
+
+                <button type="button" class="method" data-method="card" aria-pressed="false">
+
+                    <span class="method-icon">▤</span><span class="method-name">Card</span>
+
+                    <span class="method-desc">Credit · Debit</span>
+
+                </button>
+
+                <button type="button" class="method" data-method="netbanking" aria-pressed="false">
+
+                    <span class="method-icon">▥</span><span class="method-name">Net Banking</span>
+
+                    <span class="method-desc">Bank transfer</span>
+
+                </button>
+
+            </div>
+
+            <div class="method-info" id="methodInfo">
+
+                <strong>UPI payment simulation</strong>
+
+                <span>Preview the UPI checkout experience. No UPI app opens and no payment is sent.</span>
+
+            </div>
+
+        </section>
+
+
+
+        <section class="card">
+
+            <div class="section-heading">
+
+                <h2 class="section-title"><span class="section-number">02</span>Order confirmation</h2>
+
+            </div>
+
+            <div class="test-notice">
+
+                <span class="test-notice-icon">ⓘ</span>
+
+                <div><strong>Development checkout</strong>
+
+                    This is a local payment simulation for your college project.
+
+                    It does not contact a bank, charge a card, or transfer money.
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <a class="back-link" th:href="@{/item/{id}(id=${item.id})}">← Back to item details</a>
+
+    </section>
+
+
+
+    <aside class="summary">
+
+        <div class="summary-header"><h2>Order summary</h2></div>
+
+        <div class="summary-content">
+
+            <div class="product">
+
+                <div class="product-icon" aria-hidden="true">▤</div>
+
+                <div>
+
+                    <div class="product-label">CAMPUS TRADE LISTING</div>
+
+                    <h3 class="product-name" th:text="${item.title}">Item title</h3>
+
+                    <div class="product-label">Student marketplace item</div>
+
+                    <div class="product-price">₹<span th:text="${item.price}">0.00</span></div>
+
+                </div>
+
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="price-line"><span>Item price</span><strong>₹<span th:text="${item.price}">0.00</span></strong></div>
+
+            <div class="price-line"><span>Platform fee</span><strong>₹0.00</strong></div>
+
+            <div class="price-line"><span>Taxes and delivery</span><strong>Not included</strong></div>
+
+            <div class="divider"></div>
+
+            <div class="total-line">
+
+                <span class="total-label">Total payable</span>
+
+                <span class="total-value">₹<span th:text="${item.price}">0.00</span></span>
+
+            </div>
+
+
+
+            <button id="payButton" class="pay-button" type="button" th:data-item-id="${item.id}">
+
+                <span class="button-icon">▣</span><span id="payButtonText">Continue to payment</span>
+
+            </button>
+
+            <p class="payment-footnote">🔒 Local test simulation only.<br>No real payment is processed.</p>
+
+
+
+            <div id="status" class="status" role="status" aria-live="polite"></div>
+
+
+
+            <div id="demoControls" class="demo-controls">
+
+                <h3 class="demo-heading">Simulate payment result</h3>
+
+                <p class="demo-caption">Select a test result to verify your application's success and error handling.</p>
+
+                <button type="button" class="demo-button success-option" data-outcome="SUCCESS">✓ Simulate successful payment</button>
+
+                <button type="button" class="demo-button failure-option" data-outcome="FAILURE">✕ Simulate failed payment</button>
+
+                <button type="button" class="demo-button" data-outcome="CANCELLED">Cancel test payment</button>
+
+            </div>
+
+        </div>
+
+        <div class="footer">Campus Trade · Built for students, by students.<br>DEMO ENVIRONMENT — NO REAL MONEY</div>
+
+    </aside>
+
+</main>
+
+
+
+<div id="paymentResultOverlay" class="result-overlay" aria-hidden="true">
+
+    <div class="result-card" id="resultCard" role="dialog"
+
+         aria-modal="true" aria-labelledby="resultTitle">
+
+        <div class="result-icon-wrap" id="resultIconWrap">
+
+            <svg id="resultIcon" viewBox="0 0 72 72" aria-hidden="true">
+
+                <circle class="result-circle" cx="36" cy="36" r="30"></circle>
+
+                <path class="result-mark" id="resultMark" d="M20 37 L31 48 L52 25"></path>
+
+            </svg>
+
+        </div>
+
+        <div class="result-eyebrow">CAMPUS TRADE · TEST MODE</div>
+
+        <h2 id="resultTitle">Payment successful</h2>
+
+        <p id="resultDescription">This is a simulated result. No real payment was made.</p>
+
+        <div class="result-status-pill" id="resultStatusPill">SIMULATED SUCCESS</div>
+
+        <button type="button" class="result-close" id="resultClose">Continue</button>
+
+        <div class="result-footnote">DEMO ONLY · NO MONEY TRANSFERRED</div>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+(() => {
+
+    "use strict";
+
+
+
+    const payButton = document.getElementById("payButton");
+
+    const payButtonText = document.getElementById("payButtonText");
+
+    const statusBox = document.getElementById("status");
+
+    const demoControls = document.getElementById("demoControls");
+
+    const methodInfo = document.getElementById("methodInfo");
+
+    const methodButtons = [...document.querySelectorAll("[data-method]")];
+
+    const outcomeButtons = [...document.querySelectorAll("[data-outcome]")];
+
+
+
+    const csrfToken = document.querySelector('meta[name="_csrf"]')?.content;
+
+    const csrfHeader = document.querySelector('meta[name="_csrf_header"]')?.content;
+
+
+
+    let currentOrderId = null;
+
+    let selectedMethod = "upi";
+
+    let busy = false;
+
+
+
+    const resultOverlay = document.getElementById("paymentResultOverlay");
+
+    const resultTitle = document.getElementById("resultTitle");
+
+    const resultDescription = document.getElementById("resultDescription");
+
+    const resultStatusPill = document.getElementById("resultStatusPill");
+
+    const resultMark = document.getElementById("resultMark");
+
+    const resultClose = document.getElementById("resultClose");
+
+
+
+    function showAnimatedResult(kind, title, description, pill, markPath) {
+
+        resultOverlay.classList.remove("result-success", "result-failure", "result-cancelled");
+
+        resultOverlay.classList.add("result-" + kind);
+
+        resultTitle.textContent = title;
+
+        resultDescription.textContent = description;
+
+        resultStatusPill.textContent = pill;
+
+        resultMark.setAttribute("d", markPath);
+
+
+
+        // Restart SVG drawing and card entrance animations on each result.
+
+        resultOverlay.classList.remove("visible");
+
+        resultMark.style.animation = "none";
+
+        const circle = resultOverlay.querySelector(".result-circle");
+
+        circle.style.animation = "none";
+
+        void resultOverlay.offsetWidth;
+
+        resultMark.style.animation = "";
+
+        circle.style.animation = "";
+
+        resultOverlay.classList.add("visible");
+
+        resultOverlay.setAttribute("aria-hidden", "false");
+
+        resultClose.focus();
+
+    }
+
+
+
+    function hideAnimatedResult() {
+
+        resultOverlay.classList.remove("visible");
+
+        resultOverlay.setAttribute("aria-hidden", "true");
+
+    }
+
+
+
+    resultClose.addEventListener("click", hideAnimatedResult);
+
+    resultOverlay.addEventListener("click", event => {
+
+        if (event.target === resultOverlay) hideAnimatedResult();
+
+    });
+
+    document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape" && resultOverlay.classList.contains("visible")) {
+
+            hideAnimatedResult();
+
+        }
+
+    });
+
+
+
+    const descriptions = {
+
+        upi: ["UPI payment simulation", "Preview the UPI checkout experience. No UPI app opens and no payment is sent."],
+
+        card: ["Card payment simulation", "Preview a card checkout experience. Do not enter real card details; this demo does not process card payments."],
+
+        netbanking: ["Net Banking simulation", "Preview a bank payment experience. No bank website is opened and no funds are transferred."]
+
+    };
+
+
+
+    function showStatus(message, type) {
+
+        statusBox.textContent = message;
+
+        statusBox.className = "status visible " + type;
+
+    }
+
+
+
+    function setBusy(value) {
+
+        busy = value;
+
+        payButton.disabled = value;
+
+        outcomeButtons.forEach(button => button.disabled = value);
+
+    }
+
+
+
+    async function postJson(url, payload) {
+
+        const headers = {"Content-Type": "application/json"};
+
+        if (csrfToken && csrfHeader) headers[csrfHeader] = csrfToken;
+
+
+
+        const response = await fetch(url, {
+
+            method: "POST",
+
+            credentials: "same-origin",
+
+            headers,
+
+            body: JSON.stringify(payload)
+
+        });
+
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) throw new Error(data.error || data.message || "The request failed. Please try again.");
+
+        return data;
+
+    }
+
+
+
+    methodButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            if (busy || currentOrderId) return;
+
+            selectedMethod = button.dataset.method;
+
+            methodButtons.forEach(other => {
+
+                const selected = other.dataset.method === selectedMethod;
+
+                other.classList.toggle("selected", selected);
+
+                other.setAttribute("aria-pressed", String(selected));
+
+            });
+
+            const [title, description] = descriptions[selectedMethod];
+
+            methodInfo.replaceChildren();
+
+            const strong = document.createElement("strong");
+
+            strong.textContent = title;
+
+            const text = document.createElement("span");
+
+            text.textContent = description;
+
+            methodInfo.append(strong, text);
+
+        });
+
+    });
+
+
+
+    payButton.addEventListener("click", async () => {
+
+        if (busy) return;
+
+        if (currentOrderId) {
+
+            showStatus("Choose a simulated outcome below to finish this test order.", "pending");
+
+            return;
+
+        }
+
+
+
+        setBusy(true);
+
+        payButtonText.textContent = "Creating secure test order...";
+
+        demoControls.classList.remove("visible");
+
+        statusBox.className = "status";
+
+
+
+        try {
+
+            const itemId = Number(payButton.dataset.itemId);
+
+            if (!Number.isSafeInteger(itemId) || itemId <= 0) {
+
+                throw new Error("Invalid item. Return to the item page.");
+
+            }
+
+
+
+            const order = await postJson("/api/payments/create-order", {itemId});
+
+            if (order.testMode !== true || typeof order.orderId !== "string") {
+
+                throw new Error("Unexpected test order response.");
+
+            }
+
+
+
+            currentOrderId = order.orderId;
+
+            payButtonText.textContent = "Test order created";
+
+            demoControls.classList.add("visible");
+
+            showStatus(
+
+                "TEST ORDER CREATED · " + order.orderId +
+
+                " · ₹" + Number(order.amount).toFixed(2) +
+
+                " · Method: " + selectedMethod.toUpperCase() +
+
+                ". No money has been taken.",
+
+                "pending"
+
+            );
+
+        } catch (error) {
+
+            showStatus(error.message, "error");
+
+            payButtonText.textContent = "Try again";
+
+        } finally {
+
+            setBusy(false);
+
+        }
+
+    });
+
+
+
+    outcomeButtons.forEach(button => {
+
+        button.addEventListener("click", async () => {
+
+            if (busy || !currentOrderId) return;
+
+            setBusy(true);
+
+
+
+            try {
+
+                const result = await postJson("/api/payments/mock/complete", {
+
+                    orderId: currentOrderId,
+
+                    outcome: button.dataset.outcome
+
+                });
+
+
+
+                const outcomes = {
+
+                    SIMULATED_SUCCESS: ["PAYMENT SUCCESSFUL — SIMULATED", "Your mock payment workflow completed. No real payment was made.", "success"],
+
+                    SIMULATED_FAILURE: ["PAYMENT FAILED — SIMULATED", "The failure-handling workflow was tested. No real payment was made.", "error"],
+
+                    SIMULATED_CANCELLED: ["PAYMENT CANCELLED — SIMULATED", "The cancellation workflow was tested. No real payment was made.", "pending"]
+
+                };
+
+                const resultView = outcomes[result.status];
+
+                if (!resultView) throw new Error("Unknown test payment result.");
+
+
+
+                currentOrderId = null;
+
+                demoControls.classList.remove("visible");
+
+                showStatus(resultView[0] + ". " + resultView[1], resultView[2]);
+
+                payButtonText.textContent = "Create another test order";
+
+
+
+                if (result.status === "SIMULATED_SUCCESS") {
+
+                    showAnimatedResult(
+
+                        "success",
+
+                        "Payment successful!",
+
+                        "Your Campus Trade checkout demo completed successfully. No real payment was made.",
+
+                        "SIMULATED SUCCESS",
+
+                        "M20 37 L31 48 L52 25"
+
+                    );
+
+                } else if (result.status === "SIMULATED_FAILURE") {
+
+                    showAnimatedResult(
+
+                        "failure",
+
+                        "Payment failed",
+
+                        "This is a simulated failure. No money was charged. You can try the test flow again.",
+
+                        "SIMULATED FAILURE",
+
+                        "M24 24 L48 48 M48 24 L24 48"
+
+                    );
+
+                } else {
+
+                    showAnimatedResult(
+
+                        "cancelled",
+
+                        "Payment cancelled",
+
+                        "You cancelled the simulated checkout. No real payment was made.",
+
+                        "SIMULATED CANCELLATION",
+
+                        "M36 19 L36 38 M36 48 L36 49"
+
+                    );
+
+                }
+
+            } catch (error) {
+
+                showStatus(error.message, "error");
+
+            } finally {
+
+                setBusy(false);
+
+            }
+
+        });
+
+    });
+
+})();
+
+</script>
+
+
+
+
+
+
+
+</body>
+
+</html>

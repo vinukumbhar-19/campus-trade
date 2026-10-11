@@ -1,0 +1,554 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Conversation | Campus Trade</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #020408;
+            --surface: #090D16;
+            --card: #111827;
+            --border: rgba(103,232,249,.16);
+            --cyan: #06B6D4;
+            --cyan-light: #67E8F9;
+            --purple: #A855F7;
+            --text: #E5F0FA;
+            --muted: #99A4B8;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--text);
+            background:
+                radial-gradient(ellipse at 15% 0%,rgba(6,182,212,.09),transparent 35%),
+                var(--bg);
+            font-family: 'Inter',sans-serif;
+        }
+
+        a { text-decoration: none; }
+
+        .navbar {
+            padding: 16px 5%;
+            background: rgba(9,13,22,.94);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            color: var(--cyan-light);
+            font: 800 19px 'Orbitron',sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .brand:hover { color:white; }
+
+        .chat-shell {
+            display: flex;
+            width: min(950px,94%);
+            height: min(760px,calc(100vh - 135px));
+            min-height: 480px;
+            flex-direction: column;
+            overflow: hidden;
+            margin: 25px auto;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background: rgba(9,13,22,.97);
+            box-shadow: 0 20px 65px rgba(0,0,0,.3);
+        }
+
+        .chat-head {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 18px 22px;
+            border-bottom: 1px solid var(--border);
+            background: #0C1320;
+        }
+
+        .back {
+            display: flex;
+            width: 37px;
+            height: 37px;
+            flex-shrink: 0;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--cyan-light);
+        }
+
+        .back:hover { background: rgba(6,182,212,.12); }
+
+        .avatar {
+            display: flex;
+            width: 43px;
+            height: 43px;
+            flex-shrink: 0;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(103,232,249,.3);
+            border-radius: 14px;
+            background: linear-gradient(135deg,rgba(6,182,212,.18),rgba(168,85,247,.18));
+            color: var(--cyan-light);
+            font-weight: 800;
+        }
+
+        .person-name { font-size: 14px; font-weight: 800; }
+
+        .person-email {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 11px;
+            overflow-wrap: anywhere;
+        }
+
+        .connection {
+            margin-left: auto;
+            color: var(--muted);
+            font-size: 11px;
+            text-align: right;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            margin-right: 5px;
+            border-radius: 50%;
+            background: #F59E0B;
+        }
+
+        .status-dot.connected { background: #34D399; }
+
+        .messages {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            gap: 13px;
+            overflow-y: auto;
+            padding: 24px;
+            background-image: radial-gradient(rgba(103,232,249,.04) 1px,transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .date-label {
+            align-self: center;
+            margin: 3px 0 10px;
+            padding: 7px 11px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: #0C1320;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .message-row {
+            display: flex;
+            max-width: 82%;
+            flex-direction: column;
+            align-self: flex-start;
+        }
+
+        .message-row.mine { align-self: flex-end; }
+
+        .message-author {
+            margin: 0 0 5px 4px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .bubble {
+            padding: 11px 14px;
+            border: 1px solid rgba(103,232,249,.14);
+            border-radius: 4px 15px 15px 15px;
+            background: #131927;
+            color: var(--text);
+            font-size: 13px;
+            line-height: 1.65;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+        }
+
+        .mine .bubble {
+            border-color: rgba(6,182,212,.32);
+            border-radius: 15px 4px 15px 15px;
+            background: linear-gradient(135deg,rgba(6,182,212,.15),rgba(6,182,212,.07));
+        }
+
+        .message-time {
+            margin-top: 5px;
+            color: #75839A;
+            font-size: 9px;
+            text-align: right;
+        }
+
+        .empty-chat {
+            margin: auto;
+            padding: 20px;
+            color: var(--muted);
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .composer {
+            display: flex;
+            align-items: flex-end;
+            gap: 12px;
+            padding: 17px;
+            border-top: 1px solid var(--border);
+            background: #090D16;
+        }
+
+        .message-input {
+            flex: 1;
+            min-height: 45px;
+            max-height: 120px;
+            resize: none;
+            padding: 13px 15px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            outline: none;
+            background: #070B13;
+            color: var(--text);
+            font: 13px 'Inter',sans-serif;
+        }
+
+        .message-input:focus {
+            border-color: var(--cyan);
+            box-shadow: 0 0 0 3px rgba(6,182,212,.08);
+        }
+
+        .message-input::placeholder { color: #718096; }
+
+        .send-btn {
+            min-width: 90px;
+            height: 45px;
+            padding: 0 16px;
+            border: 0;
+            border-radius: 11px;
+            background: var(--cyan);
+            color: #020408;
+            font-size: 12px;
+            font-weight: 800;
+            transition: .2s;
+        }
+
+        .send-btn:hover { background: var(--cyan-light); }
+        .send-btn:disabled { opacity: .45; cursor: not-allowed; }
+
+        .error-message {
+            padding: 8px 18px;
+            background: rgba(239,68,68,.08);
+            color: #FCA5A5;
+            font-size: 12px;
+        }
+
+        @media(max-width:600px) {
+            .chat-shell {
+                width: 100%;
+                height: calc(100dvh - 78px);
+                min-height: 0;
+                margin: 0;
+                border-right: 0;
+                border-left: 0;
+                border-radius: 0;
+            }
+
+            .chat-head { padding: 13px; }
+            .messages { padding: 16px 12px; }
+            .message-row { max-width: 90%; }
+            .composer { gap: 8px; padding: 11px; }
+            .send-btn { min-width: 66px; padding: 0 10px; }
+            .connection { font-size: 9px; }
+        }
+    </style>
+</head>
+
+<body>
+<nav class="navbar">
+    <a class="brand" th:href="@{/}">CAMPUS<span style="color:#A855F7">TRADE</span></a>
+</nav>
+
+<main class="chat-shell">
+    <header class="chat-head">
+        <a th:href="@{/chat}" class="back" aria-label="Back to inbox">←</a>
+
+        <div class="avatar"
+             th:text="${otherUser.name != null and !#strings.isEmpty(otherUser.name)
+                ? #strings.substring(otherUser.name,0,1).toUpperCase() : 'U'}">
+            U
+        </div>
+
+        <div style="min-width:0">
+            <div class="person-name"
+                 th:text="${otherUser.name != null ? otherUser.name : 'Student'}">
+                Student
+            </div>
+            <div class="person-email" th:text="${otherUser.email}">
+                student@example.com
+            </div>
+        </div>
+
+        <div class="connection">
+            <span id="statusDot" class="status-dot"></span>
+            <span id="connectionStatus">Connecting...</span>
+        </div>
+    </header>
+
+    <div id="chatError"
+         class="error-message"
+         th:if="${chatError != null}"
+         th:text="${chatError}">
+        Chat error
+    </div>
+
+    <section id="messages" class="messages" aria-live="polite">
+        <div class="date-label">Conversation history</div>
+
+        <div th:if="${messages == null or #lists.isEmpty(messages)}"
+             id="emptyChat"
+             class="empty-chat">
+            <div style="font-size:32px;margin-bottom:10px">✦</div>
+            <strong>Start the conversation</strong>
+            <p style="margin-top:7px">Send a message to begin chatting.</p>
+        </div>
+
+        <div th:each="message : ${messages}"
+             class="message-row"
+             th:classappend="${message.sender.email.equalsIgnoreCase(currentUser.email)}
+                 ? ' mine' : ''">
+
+            <div class="message-author"
+                 th:text="${message.sender.email.equalsIgnoreCase(currentUser.email)
+                    ? 'You' : message.sender.name}">
+                Student
+            </div>
+
+            <div class="bubble"
+                 th:text="${message.content}">
+                Message text
+            </div>
+
+            <div class="message-time"
+                 th:text="${#temporals.format(message.sentAt,'dd MMM, HH:mm')}">
+                11 Oct, 20:30
+            </div>
+        </div>
+    </section>
+
+    <form id="messageForm" class="composer">
+        <textarea id="messageInput"
+                  class="message-input"
+                  rows="1"
+                  maxlength="2000"
+                  placeholder="Write a message..."
+                  aria-label="Write a message"
+                  required></textarea>
+
+        <button id="sendButton" class="send-btn" type="submit" disabled>
+            Send ↑
+        </button>
+    </form>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/sockjs-client@1.6.1/dist/sockjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.0.0/bundles/stomp.umd.min.js"></script>
+
+<script th:inline="javascript">
+    const conversationId = Number([[${conversation.id}]]);
+    const currentEmail = [[${currentUser.email}]];
+
+    const messagesContainer = document.getElementById('messages');
+    const messageInput = document.getElementById('messageInput');
+    const sendButton = document.getElementById('sendButton');
+    const statusLabel = document.getElementById('connectionStatus');
+    const statusDot = document.getElementById('statusDot');
+    const emptyChat = document.getElementById('emptyChat');
+    const chatError = document.getElementById('chatError');
+
+    let stompClient = null;
+    let connected = false;
+
+    function setConnectionStatus(text, isConnected) {
+        statusLabel.textContent = text;
+        statusDot.classList.toggle('connected', isConnected);
+        sendButton.disabled = !isConnected;
+    }
+
+    function showError(text) {
+        if (!chatError) {
+            const error = document.createElement('div');
+            error.id = 'chatError';
+            error.className = 'error-message';
+            document.querySelector('.chat-shell').insertBefore(
+                error, messagesContainer
+            );
+        }
+
+        document.getElementById('chatError').textContent = text;
+    }
+
+    function formatTime(value) {
+        if (!value) return new Date().toLocaleString();
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+            return String(value);
+        }
+
+        return date.toLocaleString([], {
+            day: '2-digit',
+            month: 'short',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+    }
+
+    function appendMessage(message) {
+        if (!message || !message.senderEmail) return;
+
+        if (emptyChat && emptyChat.isConnected) {
+            emptyChat.remove();
+        }
+
+        const row = document.createElement('div');
+        const mine = message.senderEmail.toLowerCase()
+            === currentEmail.toLowerCase();
+
+        row.className = mine ? 'message-row mine' : 'message-row';
+
+        const author = document.createElement('div');
+        author.className = 'message-author';
+        author.textContent = mine ? 'You' : (message.senderName || 'Student');
+
+        const bubble = document.createElement('div');
+        bubble.className = 'bubble';
+        bubble.textContent = message.content || '';
+
+        const time = document.createElement('div');
+        time.className = 'message-time';
+        time.textContent = formatTime(message.sentAt);
+
+        row.append(author, bubble, time);
+        messagesContainer.appendChild(row);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    function connectChat() {
+        if (typeof SockJS === 'undefined'
+                || typeof StompJs === 'undefined') {
+            setConnectionStatus('Chat library unavailable', false);
+            showError('Could not load the chat libraries. Check your internet connection.');
+            return;
+        }
+
+        const socket = new SockJS('/ws-chat');
+
+        stompClient = new StompJs.Client({
+            webSocketFactory: () => socket,
+            reconnectDelay: 3000,
+            heartbeatIncoming: 10000,
+            heartbeatOutgoing: 10000,
+
+            onConnect: function () {
+                connected = true;
+                setConnectionStatus('Connected', true);
+
+                stompClient.subscribe(
+                    '/topic/conversation/' + conversationId,
+                    function (frame) {
+                        try {
+                            appendMessage(JSON.parse(frame.body));
+                        } catch (error) {
+                            console.error('Invalid chat message received.', error);
+                        }
+                    },
+                    { id: 'conversation-' + conversationId }
+                );
+            },
+
+            onStompError: function (frame) {
+                console.error('Chat broker error:', frame.headers['message']);
+                showError('The chat server rejected a request. Refresh the page or sign in again.');
+            },
+
+            onWebSocketClose: function () {
+                connected = false;
+                setConnectionStatus('Reconnecting...', false);
+            },
+
+            onWebSocketError: function () {
+                connected = false;
+                setConnectionStatus('Connection error', false);
+            }
+        });
+
+        stompClient.activate();
+    }
+
+    document.getElementById('messageForm').addEventListener(
+        'submit',
+        function (event) {
+            event.preventDefault();
+
+            const content = messageInput.value.trim();
+
+            if (!content || !connected || !stompClient) {
+                return;
+            }
+
+            if (content.length > 2000) {
+                showError('Messages cannot exceed 2000 characters.');
+                return;
+            }
+
+            stompClient.publish({
+                destination: '/app/chat.send',
+                body: JSON.stringify({
+                    conversationId: conversationId,
+                    content: content
+                })
+            });
+
+            messageInput.value = '';
+            messageInput.style.height = 'auto';
+            messageInput.focus();
+        }
+    );
+
+    messageInput.addEventListener('input', function () {
+        this.style.height = 'auto';
+        this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+    });
+
+    messageInput.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' && !event.shiftKey) {
+            event.preventDefault();
+            document.getElementById('messageForm').requestSubmit();
+        }
+    });
+
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    connectChat();
+
+    window.addEventListener('beforeunload', function () {
+        if (stompClient) {
+            stompClient.deactivate();
+        }
+    });
+</script>
+</body>
+</html>

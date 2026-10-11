@@ -1,212 +1,136 @@
+
 package com.campustrade.campus_trade.controller;
 
-import com.campustrade.campus_trade.model.Message;
+import com.campustrade.campus_trade.model.ChatConversation;
+import com.campustrade.campus_trade.model.ChatMessage;
 import com.campustrade.campus_trade.model.User;
-import com.campustrade.campus_trade.repository.MessageRepository;
 import com.campustrade.campus_trade.repository.UserRepository;
+import com.campustrade.campus_trade.service.ChatService;
 
 import jakarta.servlet.http.HttpSession;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
 @Controller
 public class ChatController {
 
+    private final ChatService chatService;
     private final UserRepository userRepository;
-    private final MessageRepository messageRepository;
 
     public ChatController(
-            UserRepository userRepository,
-            MessageRepository messageRepository) {
-
+            ChatService chatService,
+            UserRepository userRepository) {
+        this.chatService = chatService;
         this.userRepository = userRepository;
-        this.messageRepository = messageRepository;
     }
 
-    // =========================================================
-    // OPEN CHAT WITH USER
-    // =========================================================
+    @GetMapping("/chat")
+    public String inbox(HttpSession session, Model model) {
 
-    @GetMapping("/chat/{userId}")
-    public String openChat(
-            @PathVariable Long userId,
-            HttpSession session,
-            Model model) {
-
-        // Check login
-        String loggedInEmail =
-                (String) session.getAttribute("loggedInUser");
-
-        if (loggedInEmail == null) {
-            return "redirect:/login";
-        }
-
-        // Current logged-in user
-        User currentUser =
-                userRepository.findByEmail(loggedInEmail)
-                        .orElse(null);
+        User currentUser = getCurrentUser(session);
 
         if (currentUser == null) {
-            session.invalidate();
             return "redirect:/login";
         }
 
-        // Seller / other user
-        User otherUser =
-                userRepository.findById(userId)
-                        .orElse(null);
-
-        if (otherUser == null) {
-            return "redirect:/browse";
-        }
-
-        // Prevent chatting with yourself
-        if (currentUser.getId().equals(otherUser.getId())) {
-            return "redirect:/browse";
-        }
-
-        // Get conversation
-        List<Message> messages =
-                messageRepository
-                        .findBySenderAndReceiverOrReceiverAndSenderOrderBySentAtAsc(
-                                currentUser,
-                                otherUser,
-                                currentUser,
-                                otherUser
-                        );
-
-        // Mark received messages as read
-        for (Message message : messages) {
-
-            if (message.getReceiver()
-                    .getId()
-                    .equals(currentUser.getId())) {
-
-                if (!message.isRead()) {
-
-                    message.setRead(true);
-
-                    messageRepository.save(message);
-                }
-            }
-        }
+        List<ChatConversation> conversations =
+                chatService.getConversationsWithIncomingMessages(
+                        currentUser.getEmail());
 
         model.addAttribute("currentUser", currentUser);
-        model.addAttribute("otherUser", otherUser);
-        model.addAttribute("messages", messages);
+        model.addAttribute("conversations", conversations);
 
         return "chat";
     }
 
-
-    // =========================================================
-    // SEND MESSAGE
-    // =========================================================
-
-    @PostMapping("/chat/send")
-    public String sendMessage(
-            @RequestParam Long receiverId,
-            @RequestParam String message,
+    @GetMapping("/chat/new/{userId}")
+    public String startConversation(
+            @PathVariable Long userId,
             HttpSession session) {
 
-        // Check login
-        String loggedInEmail =
-                (String) session.getAttribute("loggedInUser");
+        User currentUser = getCurrentUser(session);
 
-        if (loggedInEmail == null) {
+        if (currentUser == null) {
             return "redirect:/login";
         }
 
-        // Current user
-        User sender =
-                userRepository.findByEmail(loggedInEmail)
-                        .orElse(null);
+        try {
+            ChatConversation conversation =
+                    chatService.getOrCreateConversation(
+                            currentUser.getEmail(),
+                            userId);
 
-        if (sender == null) {
-            session.invalidate();
-            return "redirect:/login";
+            return "redirect:/chat/" + conversation.getId();
+
+        } catch (IllegalArgumentException exception) {
+            return "redirect:/chat";
         }
-
-        // Receiver
-        User receiver =
-                userRepository.findById(receiverId)
-                        .orElse(null);
-
-        if (receiver == null) {
-            return "redirect:/browse";
-        }
-
-        // Don't allow empty messages
-        if (message == null || message.trim().isEmpty()) {
-
-            return "redirect:/chat/" + receiverId;
-        }
-
-        // Don't allow sending message to yourself
-        if (sender.getId().equals(receiver.getId())) {
-
-            return "redirect:/browse";
-        }
-
-        // Create message
-        Message newMessage =
-                new Message(
-                        sender,
-                        receiver,
-                        message.trim()
-                );
-
-        // Save message
-        messageRepository.save(newMessage);
-
-        // Return to conversation
-        return "redirect:/chat/" + receiverId;
     }
 
-
-    // =========================================================
-    // CHAT LIST
-    // =========================================================
-
-    @GetMapping("/chats")
-    public String chats(
+    @GetMapping("/chat/{conversationId}")
+    public String openConversation(
+            @PathVariable Long conversationId,
+            @RequestParam(required = false) String error,
             HttpSession session,
             Model model) {
 
-        String loggedInEmail =
-                (String) session.getAttribute("loggedInUser");
-
-        if (loggedInEmail == null) {
-            return "redirect:/login";
-        }
-
-        User currentUser =
-                userRepository.findByEmail(loggedInEmail)
-                        .orElse(null);
+        User currentUser = getCurrentUser(session);
 
         if (currentUser == null) {
-            session.invalidate();
             return "redirect:/login";
         }
 
-        List<Message> receivedMessages =
-                messageRepository
-                        .findByReceiverOrderBySentAtDesc(currentUser);
+        try {
+            ChatConversation conversation =
+                    chatService.getConversationForUser(
+                            conversationId,
+                            currentUser.getEmail());
 
-        model.addAttribute(
-                "currentUser",
-                currentUser
-        );
+            List<ChatMessage> messages =
+                    chatService.getMessages(
+                            conversationId,
+                            currentUser.getEmail());
 
-        model.addAttribute(
-                "messages",
-                receivedMessages
-        );
+            User otherUser =
+                    conversation.getOtherUser(
+                            currentUser.getEmail());
 
-        return "chats";
+            model.addAttribute("currentUser", currentUser);
+            model.addAttribute("conversation", conversation);
+            model.addAttribute("otherUser", otherUser);
+            model.addAttribute("messages", messages);
+            model.addAttribute("chatError", error);
+
+            return "chat-conversation";
+
+        } catch (IllegalArgumentException exception) {
+            return "redirect:/chat";
+        }
+    }
+
+    private User getCurrentUser(HttpSession session) {
+
+        if (session == null) {
+            return null;
+        }
+
+        Object emailAttribute =
+                session.getAttribute("loggedInUser");
+
+        if (emailAttribute == null) {
+            return null;
+        }
+
+        return userRepository.findByEmail(
+                        emailAttribute.toString()
+                                .trim()
+                                .toLowerCase())
+                .orElse(null);
     }
 }

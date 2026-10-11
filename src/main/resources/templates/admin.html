@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Console | Campus Trade</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg:#020408; --surface:#090D16; --card:#131927; --card2:#071A2B;
+            --line:rgba(103,232,249,.14); --cyan:#06B6D4; --cyan2:#67E8F9;
+            --purple:#A855F7; --purple2:#D8B4FE; --text:#E8F3FA;
+            --muted:#A9C0D0; --green:#34D399; --yellow:#FBBF24; --red:#FB7185;
+        }
+        *{box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{margin:0;background:radial-gradient(ellipse at 75% 0%,rgba(6,182,212,.09),transparent 32%),var(--bg);color:var(--text);font-family:Inter, sans-serif;min-height:100vh}
+        a{color:inherit;text-decoration:none}
+        button,input{font:inherit}
+        .app{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}
+        .sidebar{background:rgba(9,13,22,.94);border-right:1px solid var(--line);padding:25px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;z-index:5}
+        .brand{display:flex;align-items:center;gap:12px;padding:0 10px 30px}
+        .brand-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--purple));color:#031018;font-size:21px;box-shadow:0 0 26px rgba(6,182,212,.18)}
+        .brand strong{display:block;font:700 17px 'Space Grotesk',sans-serif;letter-spacing:-.4px}
+        .brand small{color:var(--muted);font-size:11px}
+        .nav-label{padding:12px 12px 8px;color:#71879B;text-transform:uppercase;font-size:10px;font-weight:800;letter-spacing:1.5px}
+        .nav-link{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;color:var(--muted);font-size:13px;font-weight:600;margin:3px 0;transition:.2s}
+        .nav-link i{font-size:17px;width:20px;text-align:center}
+        .nav-link:hover,.nav-link.active{color:var(--cyan2);background:linear-gradient(90deg,rgba(6,182,212,.15),rgba(168,85,247,.08));border:1px solid rgba(103,232,249,.13)}
+        .nav-link.active{box-shadow:inset 3px 0 var(--cyan)}
+        .sidebar-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:18px}
+        .user-mini{display:flex;align-items:center;gap:10px;padding:10px}
+        .avatar{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#164E63,#6B21A8);display:grid;place-items:center;font-weight:800;color:white}
+        .user-mini strong{display:block;font-size:12px;max-width:135px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .user-mini small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+        .main{min-width:0;padding:28px clamp(16px,3vw,42px) 40px}
+        .topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:30px}
+        .eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--cyan2);font-weight:800;margin-bottom:8px}
+        h1,h2,h3,p{margin-top:0}
+        h1{font:700 clamp(24px,3vw,34px) 'Space Grotesk',sans-serif;letter-spacing:-1.1px;margin-bottom:8px}
+        .subtitle{color:var(--muted);font-size:13px;margin-bottom:0}
+        .top-actions{display:flex;gap:10px;align-items:center}
+        .icon-btn,.btn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:12px;padding:10px 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:12px;font-weight:700;transition:.2s}
+        .icon-btn:hover,.btn:hover{border-color:var(--cyan);transform:translateY(-1px)}
+        .btn-primary{background:linear-gradient(135deg,var(--cyan),#0E7490);color:#031018;border:0}
+        .btn-danger{color:#FDA4AF;background:rgba(251,113,133,.08);border-color:rgba(251,113,133,.2)}
+        .alert{padding:13px 15px;border-radius:12px;margin-bottom:18px;font-size:13px;border:1px solid var(--line)}
+        .alert-success{background:rgba(52,211,153,.08);color:#A7F3D0}
+        .alert-error{background:rgba(251,113,133,.08);color:#FDA4AF}
+        .hero{border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(115deg,rgba(6,182,212,.13),rgba(168,85,247,.12) 70%,rgba(19,25,39,.8));position:relative;overflow:hidden;margin-bottom:22px}
+        .hero:after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;right:8%;top:-130px;border:1px solid rgba(103,232,249,.2);box-shadow:0 0 0 25px rgba(103,232,249,.025),0 0 0 50px rgba(168,85,247,.025)}
+        .hero h2{font:700 22px 'Space Grotesk',sans-serif;margin-bottom:8px;position:relative;z-index:1}
+        .hero p{font-size:12px;color:var(--muted);margin:0;max-width:520px;line-height:1.7;position:relative;z-index:1}
+        .hero .btn{position:relative;z-index:1;white-space:nowrap}
+        .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:26px}
+        .stat{background:linear-gradient(145deg,rgba(19,25,39,.96),rgba(7,26,43,.8));border:1px solid var(--line);border-radius:17px;padding:18px;min-width:0}
+        .stat-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px;font-weight:600}
+        .stat-icon{width:35px;height:35px;border-radius:11px;display:grid;place-items:center;font-size:16px;background:rgba(6,182,212,.12);color:var(--cyan2)}
+        .stat:nth-child(2) .stat-icon{background:rgba(168,85,247,.13);color:var(--purple2)}
+        .stat:nth-child(3) .stat-icon{background:rgba(52,211,153,.12);color:var(--green)}
+        .stat:nth-child(4) .stat-icon{background:rgba(251,191,36,.12);color:var(--yellow)}
+        .stat-value{font:700 29px 'Space Grotesk',sans-serif;margin:17px 0 5px;letter-spacing:-.7px}
+        .stat-note{font-size:10px;color:#7890A5}
+        .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 14px}
+        .section-head h2{font:700 18px 'Space Grotesk',sans-serif;margin-bottom:5px}
+        .section-head p{color:var(--muted);font-size:11px;margin:0}
+        .panel{background:rgba(13,19,32,.88);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+        .panel-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+        .panel-head strong{font-size:13px}
+        .search{position:relative;min-width:220px}
+        .search i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#7890A5}
+        .search input{width:100%;background:#080D16;border:1px solid var(--line);color:var(--text);padding:10px 12px 10px 34px;border-radius:10px;outline:none;font-size:11px}
+        .search input:focus{border-color:var(--cyan)}
+        .table-wrap{overflow-x:auto}
+        table{border-collapse:collapse;width:100%;min-width:680px}
+        th{text-align:left;padding:12px 18px;background:rgba(7,26,43,.55);color:#829AAF;font-size:9px;text-transform:uppercase;letter-spacing:1.2px;font-weight:800;white-space:nowrap}
+        td{padding:14px 18px;border-top:1px solid rgba(103,232,249,.07);font-size:11px;color:#D9E7F0;vertical-align:middle}
+        tbody tr:hover{background:rgba(6,182,212,.035)}
+        .person{display:flex;align-items:center;gap:10px;min-width:160px}
+        .person .avatar{width:32px;height:32px;font-size:11px;flex-shrink:0}
+        .person strong{display:block;font-size:11px}
+        .person small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+        .pill{display:inline-flex;align-items:center;gap:5px;border-radius:100px;padding:5px 8px;font-size:9px;font-weight:800;white-space:nowrap;background:rgba(103,232,249,.09);color:var(--cyan2)}
+        .pill.green{background:rgba(52,211,153,.1);color:#6EE7B7}
+        .pill.purple{background:rgba(168,85,247,.13);color:#D8B4FE}
+        .pill.yellow{background:rgba(251,191,36,.1);color:#FCD34D}
+        .pill.red{background:rgba(251,113,133,.1);color:#FDA4AF}
+        .empty{padding:34px;text-align:center;color:var(--muted);font-size:12px}
+        .empty i{display:block;font-size:27px;color:#5E778B;margin-bottom:10px}
+        .listing-title{font-weight:700;max-width:230px}
+        .muted{color:var(--muted)}
+        .delete-form{display:inline}
+        .footer{padding-top:28px;margin-top:28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;color:#71879B;font-size:10px}
+        .mobile-toggle{display:none}
+        @media(max-width:1050px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.app{grid-template-columns:220px minmax(0,1fr)}}
+        @media(max-width:760px){
+            .app{display:block}.sidebar{position:fixed;left:-270px;top:0;width:250px;transition:left .25s;box-shadow:20px 0 50px #0008}.sidebar.open{left:0}
+            .mobile-toggle{display:inline-flex}.main{padding:18px 14px 28px}.topbar{align-items:flex-start}.top-actions .hide-mobile{display:none}
+            .hero{align-items:flex-start;flex-direction:column;padding:20px}.hero h2{font-size:20px}.stats{gap:10px}.stat{padding:14px}.stat-value{font-size:25px}
+            .section-head{align-items:flex-start;flex-direction:column}.panel-head{align-items:stretch;flex-direction:column}.search{min-width:0;width:100%}.footer{flex-direction:column}
+        }
+        @media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.stat-top{align-items:flex-start;flex-direction:column}.stat-value{margin-top:12px}.topbar h1{font-size:24px}}
+    </style>
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar" id="sidebar">
+        <a class="brand" th:href="@{/admin}">
+            <span class="brand-icon"><i class="bi bi-boxes"></i></span>
+            <span><strong>Campus Trade</strong><small>Admin Console</small></span>
+        </a>
+        <div class="nav-label">Workspace</div>
+        <a class="nav-link active" href="#overview"><i class="bi bi-grid-1x2-fill"></i> Overview</a>
+        <a class="nav-link" href="#users"><i class="bi bi-people"></i> Students & Users</a>
+        <a class="nav-link" href="#listings"><i class="bi bi-box-seam"></i> Item Listings</a>
+        <a class="nav-link" href="#categories"><i class="bi bi-tags"></i> Categories</a>
+        <div class="nav-label">Marketplace</div>
+        <a class="nav-link" href="#activity"><i class="bi bi-activity"></i> Marketplace Activity</a>
+        <a class="nav-link" th:href="@{/}"><i class="bi bi-arrow-up-right-square"></i> View Marketplace</a>
+        <div class="sidebar-bottom">
+            <div class="user-mini">
+                <div class="avatar" th:text="${currentUser.name != null and !currentUser.name.isBlank() ? #strings.substring(currentUser.name,0,1).toUpperCase() : 'A'}">A</div>
+                <div><strong th:text="${currentUser.name}">Administrator</strong><small>Administrator access</small></div>
+            </div>
+            <a class="nav-link" th:href="@{/logout}"><i class="bi bi-box-arrow-left"></i> Sign out</a>
+        </div>
+    </aside>
+
+    <main class="main" id="overview">
+        <header class="topbar">
+            <div style="display:flex;align-items:flex-start;gap:12px">
+                <button class="icon-btn mobile-toggle" type="button" onclick="toggleSidebar()" aria-label="Toggle navigation"><i class="bi bi-list"></i></button>
+                <div>
+                    <div class="eyebrow">Campus Trade / Control Center</div>
+                    <h1>Admin dashboard</h1>
+                    <p class="subtitle">Your marketplace at a glance. Keep the student trading community safe and organized.</p>
+                </div>
+            </div>
+            <div class="top-actions">
+                <a class="icon-btn hide-mobile" th:href="@{/browse}"><i class="bi bi-shop"></i> Browse site</a>
+                <div class="avatar" th:text="${currentUser.name != null and !currentUser.name.isBlank() ? #strings.substring(currentUser.name,0,1).toUpperCase() : 'A'}">A</div>
+            </div>
+        </header>
+
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <section class="hero">
+            <div>
+                <div class="eyebrow">System overview</div>
+                <h2>Good to see you, <span th:text="${currentUser.name}">Admin</span>.</h2>
+                <p>Monitor student accounts and listings from one place. Review marketplace content and keep Campus Trade useful for everyone.</p>
+            </div>
+            <a class="btn btn-primary" href="#listings"><i class="bi bi-arrow-down-right"></i> Manage listings</a>
+        </section>
+
+        <section class="stats" aria-label="Marketplace statistics">
+            <article class="stat"><div class="stat-top"><span>Registered users</span><span class="stat-icon"><i class="bi bi-people-fill"></i></span></div><div class="stat-value" th:text="${totalUsers}">0</div><div class="stat-note">Accounts in the user database</div></article>
+            <article class="stat"><div class="stat-top"><span>Total listings</span><span class="stat-icon"><i class="bi bi-box-seam"></i></span></div><div class="stat-value" th:text="${totalItems}">0</div><div class="stat-note">Items listed on Campus Trade</div></article>
+            <article class="stat"><div class="stat-top"><span>Available items</span><span class="stat-icon"><i class="bi bi-check2-circle"></i></span></div><div class="stat-value" th:text="${availableItems}">0</div><div class="stat-note">Currently marked AVAILABLE</div></article>
+            <article class="stat"><div class="stat-top"><span>Sold items</span><span class="stat-icon"><i class="bi bi-bag-check"></i></span></div><div class="stat-value" th:text="${soldItems}">0</div><div class="stat-note">Listings marked SOLD</div></article>
+        </section>
+
+        <section id="users">
+            <div class="section-head"><div><h2>Students & users</h2><p>Registered accounts and assigned roles</p></div><span class="pill"><i class="bi bi-shield-check"></i> Admin protected</span></div>
+            <div class="panel">
+                <div class="panel-head"><strong><i class="bi bi-people me-2" style="color:var(--cyan)"></i> User directory</strong><label class="search"><i class="bi bi-search"></i><input type="search" placeholder="Search name, email or role..." oninput="filterTable(this,'usersTable')"></label></div>
+                <div class="table-wrap">
+                    <table id="usersTable"><thead><tr><th>User</th><th>Email</th><th>Role</th><th>Account</th></tr></thead><tbody>
+                    <tr th:each="u : ${users}">
+                        <td><div class="person"><div class="avatar" th:text="${u.name != null and !u.name.isBlank() ? #strings.substring(u.name,0,1).toUpperCase() : 'U'}">U</div><div><strong th:text="${u.name}">Student</strong><small th:text="'User ID · ' + ${u.id}">User ID</small></div></div></td>
+                        <td th:text="${u.email}">student@example.com</td>
+                        <td><span class="pill purple" th:text="${u.role != null ? u.role : 'USER'}">USER</span></td>
+                        <td><span class="pill green"><i class="bi bi-check-circle"></i> Registered</span></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(users)}"><td colspan="4"><div class="empty"><i class="bi bi-person-x"></i>No registered users found.</div></td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+        </section>
+
+        <section id="listings">
+            <div class="section-head"><div><h2>Item listings</h2><p>Review published items and remove inappropriate listings</p></div><span class="pill"><i class="bi bi-boxes"></i> <span th:text="${totalItems}">0</span> total</span></div>
+            <div class="panel">
+                <div class="panel-head"><strong><i class="bi bi-box-seam me-2" style="color:var(--purple2)"></i> Marketplace inventory</strong><label class="search"><i class="bi bi-search"></i><input type="search" placeholder="Search item, category or seller..." oninput="filterTable(this,'itemsTable')"></label></div>
+                <div class="table-wrap">
+                    <table id="itemsTable"><thead><tr><th>Item</th><th>Category</th><th>Seller</th><th>Price</th><th>Status</th><th>Action</th></tr></thead><tbody>
+                    <tr th:each="item : ${items}">
+                        <td><div class="listing-title" th:text="${item.title}">Item title</div><small class="muted" th:text="'Listing #' + ${item.id}">Listing ID</small></td>
+                        <td th:text="${item.category}">Books</td>
+                        <td th:text="${item.seller != null ? item.seller.name : 'Unknown'}">Seller</td>
+                        <td th:text="'₹' + ${item.price}">₹0</td>
+                        <td><span class="pill" th:classappend="${item.status != null and item.status.equalsIgnoreCase('AVAILABLE')} ? ' green' : (${item.status != null and item.status.equalsIgnoreCase('SOLD')} ? ' purple' : ' yellow')" th:text="${item.status != null ? item.status : 'UNKNOWN'}">AVAILABLE</span></td>
+                        <td><form class="delete-form" method="post" th:action="@{/admin/items/{id}/delete(id=${item.id})}" onsubmit="return confirm('Remove this listing from Campus Trade? This cannot be undone.');"><button class="btn btn-danger" type="submit"><i class="bi bi-trash3"></i> Remove</button></form></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(items)}"><td colspan="6"><div class="empty"><i class="bi bi-inboxes"></i>No item listings found.</div></td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+        </section>
+
+        <section id="categories">
+            <div class="section-head"><div><h2>Marketplace categories</h2><p>Categories currently returned by your item service</p></div></div>
+            <div class="panel" style="padding:18px">
+                <div style="display:flex;flex-wrap:wrap;gap:10px" th:if="${categories != null and !#lists.isEmpty(categories)}">
+                    <span class="pill" th:each="category : ${categories}"><i class="bi bi-tag"></i><span th:text="${category}">Books</span></span>
+                </div>
+                <div class="muted" style="font-size:12px" th:if="${categories == null or #lists.isEmpty(categories)}">No categories are configured yet.</div>
+            </div>
+        </section>
+
+        <section id="activity">
+            <div class="section-head"><div><h2>Marketplace activity</h2><p>Current summary based on your listings and accounts</p></div></div>
+            <div class="panel" style="padding:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px">
+                <div style="padding:14px;border-radius:13px;background:rgba(6,182,212,.06);border:1px solid var(--line)"><div class="eyebrow">Accounts with admin role</div><div class="stat-value" style="font-size:23px" th:text="${adminCount}">0</div></div>
+                <div style="padding:14px;border-radius:13px;background:rgba(168,85,247,.06);border:1px solid var(--line)"><div class="eyebrow">Listed item value</div><div class="stat-value" style="font-size:23px" th:text="'₹' + ${#aggregates.sum(items.![price] ?: {})}">₹0</div><div class="stat-note">Sum of listed item prices; not payment revenue</div></div>
+                <div style="padding:14px;border-radius:13px;background:rgba(52,211,153,.05);border:1px solid var(--line)"><div class="eyebrow">Environment</div><div class="stat-value" style="font-size:20px">Test-ready</div><div class="stat-note">Payment simulation only; no real payment analytics shown here</div></div>
+            </div>
+        </section>
+
+        <footer class="footer"><span>© 2026 Campus Trade · Built for students, by students.</span><span><i class="bi bi-shield-lock"></i> Restricted administrator area</span></footer>
+    </main>
+</div>
+<script>
+    function toggleSidebar() {
+        document.getElementById('sidebar').classList.toggle('open');
+    }
+    function filterTable(input, tableId) {
+        const query = input.value.toLowerCase().trim();
+        const rows = document.querySelectorAll('#' + tableId + ' tbody tr');
+        rows.forEach(row => {
+            if (row.querySelector('.empty')) return;
+            row.style.display = row.innerText.toLowerCase().includes(query) ? '' : 'none';
+        });
+    }
+    document.querySelectorAll('.nav-link[href^="#"]').forEach(link => {
+        link.addEventListener('click', () => {
+            document.querySelectorAll('.nav-link').forEach(item => item.classList.remove('active'));
+            link.classList.add('active');
+            if (window.innerWidth <= 760) document.getElementById('sidebar').classList.remove('open');
+        });
+    });
+</script>
+</body>
+</html>

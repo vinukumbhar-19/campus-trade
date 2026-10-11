@@ -1,129 +1,129 @@
 package com.campustrade.campus_trade.config;
 
+import java.io.IOException;
+
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.filter.OncePerRequestFilter;
 
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
-
-    // =========================================================
-    // PASSWORD ENCODER
-    // =========================================================
 
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
-
-    // =========================================================
-    // SECURITY FILTER CHAIN
-    // =========================================================
-
     @Bean
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http) throws Exception {
 
         http
-
-            // =================================================
-            // CSRF
-            // =================================================
-            // Disabled because the current project uses
-            // custom session-based authentication.
-            // =================================================
-
             .csrf(csrf -> csrf.disable())
 
-
-            // =================================================
-            // AUTHORIZATION
-            // =================================================
-
             .authorizeHttpRequests(auth -> auth
-
-                // -------------------------------------------------
-                // PUBLIC PAGES
-                // -------------------------------------------------
-
-                .requestMatchers(
-                        "/",
-                        "/login",
-                        "/register",
-                        "/forgot-password",
-                        "/reset-password",
-                        "/browse",
-                        "/item/**",
-
-                        // CSS
-                        "/css/**",
-
-                        // JavaScript
-                        "/js/**",
-
-                        // Images
-                        "/images/**",
-
-                        // Uploaded item images
-                        "/uploads/**",
-
-                        // Favicon
-                        "/favicon.ico"
-                ).permitAll()
-
-
-                // -------------------------------------------------
-                // OTHER REQUESTS
-                // -------------------------------------------------
-
-                /*
-                 * UserController, ItemController and other
-                 * controllers perform their own session checks.
-                 */
                 .anyRequest().permitAll()
             )
 
-
-            // =================================================
-            // SPRING SECURITY LOGIN
-            // =================================================
-
-            /*
-             * We are NOT using Spring Security's default
-             * login system.
-             *
-             * Login is handled by:
-             *
-             * UserController -> /login
-             */
-
             .formLogin(form -> form.disable())
+            .logout(logout -> logout.disable())
 
-
-            // =================================================
-            // SPRING SECURITY LOGOUT
-            // =================================================
-
-            /*
-             * Logout is handled by:
-             *
-             * UserController -> /logout
-             *
-             * Therefore Spring Security logout is disabled.
-             */
-
-            .logout(logout -> logout.disable());
-
+            .addFilterBefore(
+                new PaymentLoginFilter(),
+                org.springframework.security.web
+                    .context.SecurityContextHolderFilter.class
+            );
 
         return http.build();
+    }
+
+    /**
+     * Requires the existing custom session login
+     * before checkout and payment operations.
+     */
+    private static class PaymentLoginFilter
+            extends OncePerRequestFilter {
+
+        @Override
+        protected boolean shouldNotFilter(
+                HttpServletRequest request) {
+
+            String path = request.getServletPath();
+
+            // Protect checkout and every payment API.
+            return !(
+                path.equals("/payments/checkout")
+                || path.startsWith("/api/payments/")
+            );
+        }
+
+        @Override
+        protected void doFilterInternal(
+                HttpServletRequest request,
+                HttpServletResponse response,
+                FilterChain filterChain)
+                throws ServletException, IOException {
+
+            HttpSession session = request.getSession(false);
+
+            boolean loggedIn =
+                session != null
+                && session.getAttribute("loggedInUser") != null;
+
+            if (!loggedIn) {
+                String path = request.getServletPath();
+
+                if (path.equals("/payments/checkout")
+                        && "GET".equalsIgnoreCase(
+                                request.getMethod())) {
+
+                    String query = request.getQueryString();
+
+                    String checkoutUrl = request.getRequestURI();
+
+                    if (query != null && !query.isBlank()) {
+                        checkoutUrl += "?" + query;
+                    }
+
+                    String loginUrl = request.getContextPath()
+                            + "/login?redirect="
+                            + java.net.URLEncoder.encode(
+                                checkoutUrl,
+                                java.nio.charset.StandardCharsets.UTF_8
+                            );
+
+                    response.sendRedirect(loginUrl);
+                    return;
+                }
+
+                // Payment API requests must not proceed
+                // without an authenticated session.
+                response.setStatus(
+                    HttpServletResponse.SC_UNAUTHORIZED
+                );
+                response.setContentType("application/json");
+                response.setCharacterEncoding("UTF-8");
+
+                response.getWriter().write(
+                    "{\"success\":false,"
+                    + "\"message\":\"Please log in before making a payment.\"}"
+                );
+                return;
+            }
+
+            filterChain.doFilter(request, response);
+        }
     }
 }

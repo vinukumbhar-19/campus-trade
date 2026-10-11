@@ -5,55 +5,53 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Campus Trade | Student Marketplace</title>
+    <title>Campus Trade | AI-Native Student Marketplace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <meta name="description"
-          content="Campus Trade is a student marketplace for buying, selling and exchanging used items within the college community.">
+        content="Campus Trade is a student marketplace for buying, selling and exchanging used items within the college community.">
 
     <meta property="og:title" content="Campus Trade | Student Marketplace">
     <meta property="og:description"
-          content="Buy, sell and exchange used books, electronics, and project materials with students from your campus.">
+        content="Buy, sell and exchange used books, electronics, and project materials with students from your campus.">
     <meta property="og:type" content="website">
 
     <!-- Bootstrap -->
-    <link
-            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-            rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Bootstrap Icons -->
-    <link
-            rel="stylesheet"
-            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <style>
-
         :root {
-            --primary-dark: #071A2B;
-            --primary-mid: #0D3B5C;
-            --primary-blue: #168AAD;
-            --primary-teal: #00C2B8;
-            --accent: #5DEDE4;
+            --primary-dark: #020408;
+            --primary-mid: #111827;
+            --primary-blue: #06B6D4;
+            --primary-teal: #06B6D4;
+            --accent: #67E8F9;
 
-            --background: #071A2B;
-            --card-bg: #102F47;
-            --card-hover: #143B57;
+            --background: #090D16;
+            --card-bg: rgba(19, 25, 39, 0.78);
+            --card-hover: rgba(28, 36, 55, 0.96);
 
             --text-main: #EAF4F4;
             --text-secondary: #A9C0D0;
-            --text-muted: #7895A8;
+            --text-muted: #99A4B8;
 
-            --border: rgba(255,255,255,0.09);
-            --soft-teal: rgba(0,194,184,0.12);
+            --border: rgba(255, 255, 255, 0.085);
+            --soft-teal: rgba(6, 182, 212, 0.12);
 
-            --shadow-sm: 0 5px 20px rgba(0,0,0,0.18);
-            --shadow-md: 0 12px 35px rgba(0,0,0,0.25);
-            --shadow-lg: 0 25px 70px rgba(0,0,0,0.35);
+            --shadow-sm: 0 5px 20px rgba(0, 0, 0, 0.18);
+            --shadow-md: 0 12px 35px rgba(0, 0, 0, 0.25);
+            --shadow-lg: 0 25px 70px rgba(0, 0, 0, 0.35);
 
             --radius-md: 14px;
             --radius-lg: 20px;
             --radius-xl: 30px;
 
-            --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         * {
@@ -69,28 +67,24 @@
         body {
             min-height: 100vh;
             background:
-                    radial-gradient(
-                            circle at 10% 10%,
-                            rgba(0,194,184,0.08),
-                            transparent 28%
-                    ),
-                    radial-gradient(
-                            circle at 90% 45%,
-                            rgba(22,138,173,0.08),
-                            transparent 30%
-                    ),
-                    var(--background);
+                radial-gradient(circle at 10% 10%,
+                    rgba(0, 194, 184, 0.08),
+                    transparent 28%),
+                radial-gradient(circle at 90% 45%,
+                    rgba(22, 138, 173, 0.08),
+                    transparent 30%),
+                var(--background);
 
             color: var(--text-main);
 
             font-family:
-                    Inter,
-                    system-ui,
-                    -apple-system,
-                    "Segoe UI",
-                    Roboto,
-                    Arial,
-                    sans-serif;
+                Inter,
+                system-ui,
+                -apple-system,
+                "Segoe UI",
+                Roboto,
+                Arial,
+                sans-serif;
 
             line-height: 1.6;
             -webkit-font-smoothing: antialiased;
@@ -135,11 +129,9 @@
             margin: auto;
 
             background:
-                    linear-gradient(
-                            135deg,
-                            var(--primary-blue),
-                            var(--primary-teal)
-                    );
+                linear-gradient(135deg,
+                    var(--primary-blue),
+                    var(--primary-teal));
 
             color: white;
             font-size: 26px;
@@ -147,7 +139,7 @@
             animation: loaderPulse 1s infinite alternate;
 
             box-shadow:
-                    0 0 30px rgba(0,194,184,0.35);
+                0 0 30px rgba(0, 194, 184, 0.35);
         }
 
         .loader-content p {
@@ -179,10 +171,10 @@
         ========================= */
 
         .navbar {
-            background: rgba(7,26,43,0.97);
+            background: rgba(7, 26, 43, 0.97);
 
             border-bottom:
-                    1px solid rgba(255,255,255,0.07);
+                1px solid rgba(255, 255, 255, 0.07);
 
             padding: 12px 0;
 
@@ -194,10 +186,10 @@
             backdrop-filter: blur(15px);
 
             box-shadow:
-                    0 4px 20px rgba(0,0,0,0.20);
+                0 4px 20px rgba(0, 0, 0, 0.20);
 
             animation:
-                    navDrop 0.8s ease both;
+                navDrop 0.8s ease both;
         }
 
         @keyframes navDrop {
@@ -236,22 +228,20 @@
             justify-content: center;
 
             background:
-                    linear-gradient(
-                            135deg,
-                            var(--primary-blue),
-                            var(--primary-teal)
-                    );
+                linear-gradient(135deg,
+                    var(--primary-blue),
+                    var(--primary-teal));
 
             color: #FFFFFF;
             font-size: 19px;
 
             box-shadow:
-                    0 5px 18px rgba(0,194,184,0.25);
+                0 5px 18px rgba(0, 194, 184, 0.25);
 
             transition: var(--transition);
 
             animation:
-                    brandGlow 3s ease-in-out infinite;
+                brandGlow 3s ease-in-out infinite;
         }
 
         .navbar-brand:hover .brand-icon {
@@ -263,12 +253,12 @@
             0%,
             100% {
                 box-shadow:
-                        0 5px 18px rgba(0,194,184,0.20);
+                    0 5px 18px rgba(0, 194, 184, 0.20);
             }
 
             50% {
                 box-shadow:
-                        0 5px 30px rgba(0,194,184,0.45);
+                    0 5px 30px rgba(0, 194, 184, 0.45);
             }
         }
 
@@ -282,17 +272,14 @@
 
         .btn-nav:hover {
             transform:
-                    translateY(-2px)
-                    scale(1.02);
+                translateY(-2px) scale(1.02);
         }
 
         .btn-sell-nav {
             background:
-                    linear-gradient(
-                            135deg,
-                            var(--primary-teal),
-                            var(--primary-blue)
-                    );
+                linear-gradient(135deg,
+                    var(--primary-teal),
+                    var(--primary-blue));
 
             color: #fff !important;
             border: none;
@@ -301,11 +288,11 @@
         .btn-sell-nav:hover {
             color: #fff !important;
             box-shadow:
-                    0 7px 20px rgba(0,194,184,0.30);
+                0 7px 20px rgba(0, 194, 184, 0.30);
         }
 
         .user-greeting {
-            color: rgba(255,255,255,0.86);
+            color: rgba(255, 255, 255, 0.86);
             font-size: 13px;
             margin-right: 10px;
 
@@ -323,10 +310,10 @@
             align-items: center;
             justify-content: center;
 
-            background: rgba(0,194,184,0.13);
+            background: rgba(0, 194, 184, 0.13);
 
             border:
-                    1px solid rgba(0,194,184,0.25);
+                1px solid rgba(0, 194, 184, 0.25);
 
             color: var(--accent);
             font-size: 14px;
@@ -343,29 +330,23 @@
             color: #FFFFFF;
 
             padding:
-                    clamp(70px,10vw,120px)
-                    20px
-                    100px;
+                clamp(70px, 10vw, 120px) 20px 100px;
 
             border-radius:
-                    0 0
-                    var(--radius-xl)
-                    var(--radius-xl);
+                0 0 var(--radius-xl) var(--radius-xl);
 
             background:
-                    linear-gradient(
-                            120deg,
-                            #071A2B,
-                            #0D3B5C,
-                            #087EA4,
-                            #0D3B5C,
-                            #071A2B
-                    );
+                linear-gradient(120deg,
+                    #071A2B,
+                    #0D3B5C,
+                    #087EA4,
+                    #0D3B5C,
+                    #071A2B);
 
             background-size: 300% 300%;
 
             animation:
-                    heroGradient 12s ease infinite;
+                heroGradient 12s ease infinite;
         }
 
         @keyframes heroGradient {
@@ -394,13 +375,13 @@
             border-radius: 50%;
 
             background:
-                    rgba(0,194,184,0.08);
+                rgba(0, 194, 184, 0.08);
 
             top: -220px;
             right: -100px;
 
             animation:
-                    floatCircle 7s ease-in-out infinite;
+                floatCircle 7s ease-in-out infinite;
         }
 
         .hero::after {
@@ -414,13 +395,13 @@
             border-radius: 50%;
 
             background:
-                    rgba(22,138,173,0.08);
+                rgba(22, 138, 173, 0.08);
 
             bottom: -180px;
             left: -100px;
 
             animation:
-                    floatCircle 9s ease-in-out infinite reverse;
+                floatCircle 9s ease-in-out infinite reverse;
         }
 
         @keyframes floatCircle {
@@ -428,14 +409,12 @@
             0%,
             100% {
                 transform:
-                        translate(0,0)
-                        scale(1);
+                    translate(0, 0) scale(1);
             }
 
             50% {
                 transform:
-                        translate(25px,-20px)
-                        scale(1.08);
+                    translate(25px, -20px) scale(1.08);
             }
         }
 
@@ -447,9 +426,7 @@
             margin: auto;
 
             animation:
-                    heroContent 1s
-                    cubic-bezier(0.2,0.8,0.2,1)
-                    both;
+                heroContent 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
         }
 
         @keyframes heroContent {
@@ -474,10 +451,10 @@
             border-radius: 50px;
 
             background:
-                    rgba(0,194,184,0.10);
+                rgba(0, 194, 184, 0.10);
 
             border:
-                    1px solid rgba(0,194,184,0.25);
+                1px solid rgba(0, 194, 184, 0.25);
 
             color: #8FFFF8;
 
@@ -487,7 +464,7 @@
             margin-bottom: 22px;
 
             animation:
-                    badgeFloat 3s ease-in-out infinite;
+                badgeFloat 3s ease-in-out infinite;
         }
 
         @keyframes badgeFloat {
@@ -504,7 +481,7 @@
 
         .hero h1 {
             font-size:
-                    clamp(2.4rem,6vw,4.5rem);
+                clamp(2.4rem, 6vw, 4.5rem);
 
             font-weight: 850;
             letter-spacing: -2px;
@@ -513,9 +490,7 @@
             margin-bottom: 20px;
 
             animation:
-                    titleReveal 1s
-                    0.15s
-                    both;
+                titleReveal 1s 0.15s both;
         }
 
         @keyframes titleReveal {
@@ -523,15 +498,13 @@
             from {
                 opacity: 0;
                 transform:
-                        translateY(25px)
-                        scale(0.97);
+                    translateY(25px) scale(0.97);
             }
 
             to {
                 opacity: 1;
                 transform:
-                        translateY(0)
-                        scale(1);
+                    translateY(0) scale(1);
             }
         }
 
@@ -540,9 +513,7 @@
             display: inline-block;
 
             animation:
-                    accentPulse 3s
-                    ease-in-out
-                    infinite;
+                accentPulse 3s ease-in-out infinite;
         }
 
         @keyframes accentPulse {
@@ -550,31 +521,29 @@
             0%,
             100% {
                 text-shadow:
-                        0 0 0 rgba(93,237,228,0);
+                    0 0 0 rgba(93, 237, 228, 0);
             }
 
             50% {
                 text-shadow:
-                        0 0 25px rgba(93,237,228,0.20);
+                    0 0 25px rgba(93, 237, 228, 0.20);
             }
         }
 
         .hero .lead {
             font-size:
-                    clamp(1rem,2vw,1.25rem);
+                clamp(1rem, 2vw, 1.25rem);
 
             max-width: 680px;
 
             margin:
-                    0 auto 30px;
+                0 auto 30px;
 
             color:
-                    rgba(255,255,255,0.75);
+                rgba(255, 255, 255, 0.75);
 
             animation:
-                    fadeUp 1s
-                    0.3s
-                    both;
+                fadeUp 1s 0.3s both;
         }
 
         /* =========================
@@ -591,9 +560,7 @@
             margin-bottom: 32px;
 
             animation:
-                    fadeUp 1s
-                    0.45s
-                    both;
+                fadeUp 1s 0.45s both;
         }
 
         .btn-hero-primary,
@@ -615,75 +582,69 @@
 
         .btn-hero-primary {
             background:
-                    linear-gradient(
-                            135deg,
-                            var(--primary-teal),
-                            var(--primary-blue)
-                    );
+                linear-gradient(135deg,
+                    var(--primary-teal),
+                    var(--primary-blue));
 
             color: #FFFFFF;
 
             border: none;
 
             box-shadow:
-                    0 7px 25px
-                    rgba(0,194,184,0.25);
+                0 7px 25px rgba(0, 194, 184, 0.25);
         }
 
         .btn-hero-primary:hover {
             transform:
-                    translateY(-3px)
-                    scale(1.03);
+                translateY(-3px) scale(1.03);
 
             color: #FFFFFF;
 
             box-shadow:
-                    0 12px 35px
-                    rgba(0,194,184,0.40);
+                0 12px 35px rgba(0, 194, 184, 0.40);
         }
 
         .btn-hero-secondary {
             background:
-                    rgba(255,255,255,0.06);
+                rgba(255, 255, 255, 0.06);
 
             color: #FFFFFF;
 
             border:
-                    1px solid rgba(255,255,255,0.18);
+                1px solid rgba(255, 255, 255, 0.18);
         }
 
         .btn-hero-secondary:hover {
             background:
-                    rgba(0,194,184,0.10);
+                rgba(0, 194, 184, 0.10);
 
             border-color:
-                    rgba(0,194,184,0.4);
+                rgba(0, 194, 184, 0.4);
 
             color: #FFFFFF;
 
             transform:
-                    translateY(-3px)
-                    scale(1.03);
+                translateY(-3px) scale(1.03);
         }
 
         .btn-hero-sell {
             background:
-                    rgba(0,194,184,0.13);
+                rgba(0, 194, 184, 0.13);
 
             border:
-                    1px solid rgba(93,237,228,0.35);
+                1px solid rgba(93, 237, 228, 0.35);
 
             color: #8FFFF8;
         }
 
         .btn-hero-sell:hover {
             background:
-                    rgba(0,194,184,0.22);
+                rgba(0, 194, 184, 0.22);
 
             color: #FFFFFF;
 
             border-color:
-                    var(--accent);
+                var(--accent);
         }
 
         /* =========================
@@ -700,23 +661,20 @@
             align-items: center;
 
             background:
-                    rgba(16,47,71,0.92);
+                rgba(16, 47, 71, 0.92);
 
             border:
-                    1px solid rgba(255,255,255,0.10);
+                1px solid rgba(255, 255, 255, 0.10);
 
             border-radius: 15px;
 
             box-shadow:
-                    0 15px 35px
-                    rgba(0,0,0,0.25);
+                0 15px 35px rgba(0, 0, 0, 0.25);
 
             transition: var(--transition);
 
             animation:
-                    searchReveal 1s
-                    0.6s
-                    both;
+                searchReveal 1s 0.6s both;
         }
 
         @keyframes searchReveal {
@@ -725,31 +683,27 @@
                 opacity: 0;
 
                 transform:
-                        translateY(20px)
-                        scale(0.96);
+                    translateY(20px) scale(0.96);
             }
 
             to {
                 opacity: 1;
 
                 transform:
-                        translateY(0)
-                        scale(1);
+                    translateY(0) scale(1);
             }
         }
 
         .hero-search:focus-within {
             border-color:
-                    var(--primary-teal);
+                var(--primary-teal);
 
             box-shadow:
-                    0 0 0 4px
-                    rgba(0,194,184,0.08),
-                    0 15px 40px
-                    rgba(0,0,0,0.30);
+                0 0 0 4px rgba(0, 194, 184, 0.08),
+                0 15px 40px rgba(0, 0, 0, 0.30);
 
             transform:
-                    translateY(-2px);
+                translateY(-2px);
         }
 
         .hero-search-icon {
@@ -759,13 +713,12 @@
             transition: var(--transition);
         }
 
-        .hero-search:focus-within
-        .hero-search-icon {
+        .hero-search:focus-within .hero-search-icon {
             color:
-                    var(--accent);
+                var(--accent);
 
             transform:
-                    scale(1.1);
+                scale(1.1);
         }
 
         .hero-search input {
@@ -794,11 +747,9 @@
             border-radius: 11px;
 
             background:
-                    linear-gradient(
-                            135deg,
-                            var(--primary-teal),
-                            var(--primary-blue)
-                    );
+                linear-gradient(135deg,
+                    var(--primary-teal),
+                    var(--primary-blue));
 
             color: #FFFFFF;
 
@@ -814,12 +765,10 @@
 
         .search-button:hover {
             transform:
-                    translateY(-1px)
-                    scale(1.03);
+                translateY(-1px) scale(1.03);
 
             box-shadow:
-                    0 6px 18px
-                    rgba(0,194,184,0.30);
+                0 6px 18px rgba(0, 194, 184, 0.30);
         }
 
         /* =========================
@@ -830,19 +779,18 @@
             opacity: 0;
 
             transform:
-                    translateY(35px);
+                translateY(35px);
 
             transition:
-                    opacity 0.8s ease,
-                    transform 0.8s
-                    cubic-bezier(0.2,0.8,0.2,1);
+                opacity 0.8s ease,
+                transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
         }
 
         .fade-up.show {
             opacity: 1;
 
             transform:
-                    translateY(0);
+                translateY(0);
         }
 
         @keyframes fadeUp {
@@ -851,14 +799,14 @@
                 opacity: 0;
 
                 transform:
-                        translateY(25px);
+                    translateY(25px);
             }
 
             to {
                 opacity: 1;
 
                 transform:
-                        translateY(0);
+                    translateY(0);
             }
         }
 
@@ -875,26 +823,24 @@
 
         .stats-card {
             background:
-                    rgba(16,47,71,0.96);
+                rgba(16, 47, 71, 0.96);
 
             border:
-                    1px solid rgba(255,255,255,0.08);
+                1px solid rgba(255, 255, 255, 0.08);
 
             border-radius: 18px;
 
             padding:
-                    22px 15px;
+                22px 15px;
 
             box-shadow:
-                    var(--shadow-md);
+                var(--shadow-md);
 
             transition:
-                    var(--transition);
+                var(--transition);
 
             animation:
-                    statsReveal 1s
-                    0.8s
-                    both;
+                statsReveal 1s 0.8s both;
         }
 
         @keyframes statsReveal {
@@ -903,37 +849,33 @@
                 opacity: 0;
 
                 transform:
-                        translateY(40px)
-                        scale(0.97);
+                    translateY(40px) scale(0.97);
             }
 
             to {
                 opacity: 1;
 
                 transform:
-                        translateY(0)
-                        scale(1);
+                    translateY(0) scale(1);
             }
         }
 
         .stats-card:hover {
             transform:
-                    translateY(-4px);
+                translateY(-4px);
 
             box-shadow:
-                    0 20px 50px
-                    rgba(0,0,0,0.30);
+                0 20px 50px rgba(0, 0, 0, 0.30);
         }
 
         .stat {
             text-align: center;
 
             border-right:
-                    1px solid
-                    rgba(255,255,255,0.08);
+                1px solid rgba(255, 255, 255, 0.08);
 
             transition:
-                    var(--transition);
+                var(--transition);
         }
 
         .stat:last-child {
@@ -942,7 +884,7 @@
 
         .stat:hover {
             transform:
-                    translateY(-3px);
+                translateY(-3px);
         }
 
         .stat-number {
@@ -951,11 +893,10 @@
             font-weight: 800;
 
             color:
-                    var(--accent);
+                var(--accent);
 
             text-shadow:
-                    0 0 15px
-                    rgba(93,237,228,0.12);
+                0 0 15px rgba(93, 237, 228, 0.12);
         }
 
         .stat-label {
@@ -970,7 +911,7 @@
 
         .section {
             padding:
-                    85px 0 20px;
+                85px 0 20px;
         }
 
         .section-header {
@@ -980,12 +921,12 @@
 
         .section-title {
             font-size:
-                    clamp(1.6rem,3vw,2.2rem);
+                clamp(1.6rem, 3vw, 2.2rem);
 
             font-weight: 800;
 
             color:
-                    var(--text-main);
+                var(--text-main);
 
             letter-spacing: -0.7px;
 
@@ -994,7 +935,7 @@
 
         .section-subtitle {
             color:
-                    var(--text-muted);
+                var(--text-muted);
 
             font-size: 14px;
 
@@ -1017,19 +958,18 @@
             padding: 18px;
 
             background:
-                    var(--card-bg);
+                var(--card-bg);
 
             border:
-                    1px solid
-                    var(--border);
+                1px solid var(--border);
 
             border-radius: 16px;
 
             color:
-                    var(--text-main);
+                var(--text-main);
 
             transition:
-                    var(--transition);
+                var(--transition);
 
             height: 100%;
 
@@ -1050,12 +990,10 @@
             height: 2px;
 
             background:
-                    linear-gradient(
-                            90deg,
-                            transparent,
-                            var(--accent),
-                            transparent
-                    );
+                linear-gradient(90deg,
+                    transparent,
+                    var(--accent),
+                    transparent);
 
             transition: 0.5s;
         }
@@ -1067,19 +1005,19 @@
         .category-card:hover,
         .category-card:focus {
             transform:
-                    translateY(-7px);
+                translateY(-7px);
 
             background:
-                    var(--card-hover);
+                var(--card-hover);
 
             box-shadow:
-                    var(--shadow-md);
+                var(--shadow-md);
 
             border-color:
-                    rgba(0,194,184,0.20);
+                rgba(0, 194, 184, 0.20);
 
             color:
-                    var(--text-main);
+                var(--text-main);
         }
 
         .category-icon {
@@ -1096,31 +1034,27 @@
             border-radius: 13px;
 
             background:
-                    var(--soft-teal);
+                var(--soft-teal);
 
             color:
-                    var(--accent);
+                var(--accent);
 
             font-size: 20px;
 
             transition:
-                    var(--transition);
+                var(--transition);
         }
 
-        .category-card:hover
-        .category-icon {
+        .category-card:hover .category-icon {
             background:
-                    linear-gradient(
-                            135deg,
-                            var(--primary-teal),
-                            var(--primary-blue)
-                    );
+                linear-gradient(135deg,
+                    var(--primary-teal),
+                    var(--primary-blue));
 
             color: #FFFFFF;
 
             transform:
-                    rotate(-5deg)
-                    scale(1.08);
+                rotate(-5deg) scale(1.08);
         }
 
         .category-name {
@@ -1131,7 +1065,7 @@
 
         .category-description {
             color:
-                    var(--text-muted);
+                var(--text-muted);
 
             font-size: 11px;
         }
@@ -1144,25 +1078,24 @@
             height: 100%;
 
             background:
-                    var(--card-bg);
+                var(--card-bg);
 
             border:
-                    1px solid
-                    var(--border);
+                1px solid var(--border);
 
             border-radius:
-                    var(--radius-lg);
+                var(--radius-lg);
 
             padding:
-                    32px 25px;
+                32px 25px;
 
             text-align: center;
 
             box-shadow:
-                    var(--shadow-sm);
+                var(--shadow-sm);
 
             transition:
-                    var(--transition);
+                var(--transition);
 
             position: relative;
 
@@ -1180,32 +1113,32 @@
             border-radius: 50%;
 
             background:
-                    rgba(0,194,184,0.04);
+                rgba(0, 194, 184, 0.04);
 
             top: -60px;
             right: -60px;
 
             transition:
-                    0.4s;
+                0.4s;
         }
 
         .feature-card:hover::after {
             transform:
-                    scale(1.8);
+                scale(1.8);
         }
 
         .feature-card:hover {
             transform:
-                    translateY(-8px);
+                translateY(-8px);
 
             background:
-                    var(--card-hover);
+                var(--card-hover);
 
             box-shadow:
-                    var(--shadow-md);
+                var(--shadow-md);
 
             border-color:
-                    rgba(0,194,184,0.20);
+                rgba(0, 194, 184, 0.20);
         }
 
         .feature-icon {
@@ -1220,11 +1153,9 @@
             border-radius: 17px;
 
             background:
-                    linear-gradient(
-                            135deg,
-                            var(--primary-teal),
-                            var(--primary-blue)
-                    );
+                linear-gradient(135deg,
+                    var(--primary-teal),
+                    var(--primary-blue));
 
             color: #FFFFFF;
 
@@ -1233,23 +1164,18 @@
             margin-bottom: 20px;
 
             box-shadow:
-                    0 8px 20px
-                    rgba(0,194,184,0.18);
+                0 8px 20px rgba(0, 194, 184, 0.18);
 
             transition:
-                    var(--transition);
+                var(--transition);
         }
 
-        .feature-card:hover
-        .feature-icon {
+        .feature-card:hover .feature-icon {
             transform:
-                    translateY(-4px)
-                    rotate(4deg)
-                    scale(1.06);
+                translateY(-4px) rotate(4deg) scale(1.06);
 
             box-shadow:
-                    0 12px 28px
-                    rgba(0,194,184,0.28);
+                0 12px 28px rgba(0, 194, 184, 0.28);
         }
 
         .feature-card h3 {
@@ -1260,12 +1186,12 @@
             margin-bottom: 9px;
 
             color:
-                    var(--text-main);
+                var(--text-main);
         }
 
         .feature-card p {
             color:
-                    var(--text-muted);
+                var(--text-muted);
 
             margin: 0;
 
@@ -1300,7 +1226,7 @@
 
         .steps-section {
             padding:
-                    80px 0;
+                80px 0;
         }
 
         .step-card {
@@ -1309,12 +1235,12 @@
             padding: 20px;
 
             transition:
-                    var(--transition);
+                var(--transition);
         }
 
         .step-card:hover {
             transform:
-                    translateY(-6px);
+                translateY(-6px);
         }
 
         .step-number {
@@ -1322,7 +1248,7 @@
             height: 52px;
 
             margin:
-                    0 auto 16px;
+                0 auto 16px;
 
             display: flex;
 
@@ -1336,28 +1262,23 @@
             font-weight: 800;
 
             background:
-                    linear-gradient(
-                            135deg,
-                            var(--primary-teal),
-                            var(--primary-blue)
-                    );
+                linear-gradient(135deg,
+                    var(--primary-teal),
+                    var(--primary-blue));
 
             box-shadow:
-                    0 7px 20px
-                    rgba(0,194,184,0.20);
+                0 7px 20px rgba(0, 194, 184, 0.20);
 
             transition:
-                    var(--transition);
+                var(--transition);
         }
 
-        .step-card:hover
-        .step-number {
+        .step-card:hover .step-number {
             transform:
-                    scale(1.12);
+                scale(1.12);
 
             box-shadow:
-                    0 10px 30px
-                    rgba(0,194,184,0.35);
+                0 10px 30px rgba(0, 194, 184, 0.35);
         }
 
         .step-card h3 {
@@ -1368,12 +1289,12 @@
             margin-bottom: 7px;
 
             color:
-                    var(--text-main);
+                var(--text-main);
         }
 
         .step-card p {
             color:
-                    var(--text-muted);
+                var(--text-muted);
 
             font-size: 13px;
 
@@ -1388,7 +1309,7 @@
 
         .cta-section {
             padding:
-                    25px 0 80px;
+                25px 0 80px;
         }
 
         .cta-card {
@@ -1397,31 +1318,29 @@
             overflow: hidden;
 
             border-radius:
-                    var(--radius-xl);
+                var(--radius-xl);
 
             padding:
-                    55px 30px;
+                55px 30px;
 
             text-align: center;
 
             color: #FFFFFF;
 
             background:
-                    linear-gradient(
-                            135deg,
-                            #0D3B5C,
-                            #087EA4,
-                            #00A8A8
-                    );
+                linear-gradient(135deg,
+                    #0D3B5C,
+                    #087EA4,
+                    #00A8A8);
 
             background-size:
-                    200% 200%;
+                200% 200%;
 
             box-shadow:
-                    var(--shadow-lg);
+                var(--shadow-lg);
 
             animation:
-                    ctaGradient 7s ease infinite;
+                ctaGradient 7s ease infinite;
         }
 
         @keyframes ctaGradient {
@@ -1450,15 +1369,13 @@
             border-radius: 50%;
 
             background:
-                    rgba(255,255,255,0.06);
+                rgba(255, 255, 255, 0.06);
 
             right: -90px;
             top: -130px;
 
             animation:
-                    floatCircle 8s
-                    ease-in-out
-                    infinite;
+                floatCircle 8s ease-in-out infinite;
         }
 
         .cta-card::after {
@@ -1472,16 +1389,13 @@
             border-radius: 50%;
 
             background:
-                    rgba(255,255,255,0.04);
+                rgba(255, 255, 255, 0.04);
 
             left: -100px;
             bottom: -120px;
 
             animation:
-                    floatCircle 6s
-                    ease-in-out
-                    infinite
-                    reverse;
+                floatCircle 6s ease-in-out infinite reverse;
         }
 
         .cta-content {
@@ -1491,7 +1405,7 @@
 
         .cta-card h2 {
             font-size:
-                    clamp(1.6rem,4vw,2.2rem);
+                clamp(1.6rem, 4vw, 2.2rem);
 
             font-weight: 800;
 
@@ -1500,7 +1414,7 @@
 
         .cta-card p {
             color:
-                    rgba(255,255,255,0.82);
+                rgba(255, 255, 255, 0.82);
 
             font-size: 14px;
 
@@ -1522,37 +1436,36 @@
             gap: 8px;
 
             background:
-                    var(--primary-teal);
+                var(--primary-teal);
 
             color:
-                    #071A2B;
+                #071A2B;
 
             border-radius: 11px;
 
             padding:
-                    11px 22px;
+                11px 22px;
 
             font-size: 13px;
 
             font-weight: 750;
 
             transition:
-                    var(--transition);
+                var(--transition);
         }
 
         .btn-cta:hover {
             color:
-                    #071A2B;
+                #071A2B;
 
             background:
-                    var(--accent);
+                var(--accent);
 
             transform:
-                    translateY(-3px);
+                translateY(-3px);
 
             box-shadow:
-                    0 8px 22px
-                    rgba(0,0,0,0.20);
+                0 8px 22px rgba(0, 0, 0, 0.20);
         }
 
         .btn-cta-outline {
@@ -1563,12 +1476,12 @@
             color: #fff;
 
             border:
-                    1px solid rgba(255,255,255,0.35);
+                1px solid rgba(255, 255, 255, 0.35);
 
             border-radius: 11px;
 
             padding:
-                    10px 21px;
+                10px 21px;
 
             font-size: 13px;
             font-weight: 700;
@@ -1580,12 +1493,12 @@
             color: #fff;
 
             background:
-                    rgba(255,255,255,0.10);
+                rgba(255, 255, 255, 0.10);
 
             border-color: #fff;
 
             transform:
-                    translateY(-3px);
+                translateY(-3px);
         }
 
         /* =========================
@@ -1594,17 +1507,16 @@
 
         .site-footer {
             background:
-                    #04111E;
+                #04111E;
 
             color:
-                    #FFFFFF;
+                #FFFFFF;
 
             padding:
-                    45px 0 25px;
+                45px 0 25px;
 
             border-top:
-                    1px solid
-                    rgba(255,255,255,0.06);
+                1px solid rgba(255, 255, 255, 0.06);
         }
 
         .footer-brand {
@@ -1615,7 +1527,7 @@
             gap: 9px;
 
             color:
-                    #FFFFFF;
+                #FFFFFF;
 
             font-size: 17px;
 
@@ -1632,7 +1544,7 @@
             max-width: 420px;
 
             color:
-                    rgba(255,255,255,0.55);
+                rgba(255, 255, 255, 0.55);
 
             font-size: 12px;
 
@@ -1655,12 +1567,12 @@
 
         .footer-links a {
             color:
-                    rgba(255,255,255,0.58);
+                rgba(255, 255, 255, 0.58);
 
             font-size: 12px;
 
             transition:
-                    var(--transition);
+                var(--transition);
 
             position: relative;
         }
@@ -1677,15 +1589,15 @@
             height: 1px;
 
             background:
-                    var(--accent);
+                var(--accent);
 
             transition:
-                    width 0.3s;
+                width 0.3s;
         }
 
         .footer-links a:hover {
             color:
-                    var(--accent);
+                var(--accent);
         }
 
         .footer-links a:hover::after {
@@ -1696,11 +1608,10 @@
             padding-top: 20px;
 
             border-top:
-                    1px solid
-                    rgba(255,255,255,0.08);
+                1px solid rgba(255, 255, 255, 0.08);
 
             color:
-                    rgba(255,255,255,0.42);
+                rgba(255, 255, 255, 0.42);
 
             font-size: 11px;
         }
@@ -1728,28 +1639,28 @@
 
             .navbar {
                 padding:
-                        10px 0;
+                    10px 0;
             }
 
             .hero {
                 padding:
-                        65px 18px 75px;
+                    65px 18px 75px;
 
                 border-radius:
-                        0 0 22px 22px;
+                    0 0 22px 22px;
             }
 
             .hero h1 {
                 letter-spacing:
-                        -1.2px;
+                    -1.2px;
             }
 
             .hero-buttons {
                 flex-direction:
-                        column;
+                    column;
 
                 align-items:
-                        center;
+                    center;
             }
 
             .btn-hero-primary,
@@ -1766,44 +1677,43 @@
 
             .search-button {
                 padding:
-                        10px 14px;
+                    10px 14px;
             }
 
             .stat {
                 border-right:
-                        none;
+                    none;
 
                 border-bottom:
-                        1px solid
-                        rgba(255,255,255,0.08);
+                    1px solid rgba(255, 255, 255, 0.08);
 
                 padding:
-                        12px 0;
+                    12px 0;
             }
 
             .stat:last-child {
                 border-bottom:
-                        none;
+                    none;
             }
 
             .section {
                 padding-top:
-                        65px;
+                    65px;
             }
 
             .steps-section {
                 padding:
-                        60px 0;
+                    60px 0;
             }
 
             .cta-section {
                 padding-bottom:
-                        60px;
+                    60px;
             }
 
             .cta-card {
                 padding:
-                        42px 20px;
+                    42px 20px;
             }
         }
 
@@ -1864,17 +1774,219 @@
             *::before,
             *::after {
                 animation-duration:
-                        0.01ms !important;
+                    0.01ms !important;
 
                 animation-iteration-count:
-                        1 !important;
+                    1 !important;
 
                 transition-duration:
-                        0.01ms !important;
+                    0.01ms !important;
 
                 scroll-behavior:
-                        auto !important;
+                    auto !important;
             }
+        }
+
+        /* =========================
+           AI-NATIVE GLASS & GLOW LAYER
+           ========================= */
+        body {
+            background:
+                radial-gradient(ellipse at 12% 4%, rgba(168,85,247,.14), transparent 30%),
+                radial-gradient(ellipse at 88% 17%, rgba(6,182,212,.10), transparent 30%),
+                #020408;
+            font-family: Inter, system-ui, sans-serif;
+        }
+        h1, h2, h3, .section-title, .stat-number, .navbar-brand {
+            font-family: "Space Grotesk", Inter, sans-serif;
+        }
+        .navbar {
+            background: rgba(5,8,15,.82);
+            border-bottom: 1px solid rgba(255,255,255,.085);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+        }
+        .hero {
+            background:
+                radial-gradient(ellipse at 78% 20%, rgba(168,85,247,.20), transparent 34%),
+                radial-gradient(ellipse at 20% 95%, rgba(6,182,212,.18), transparent 36%),
+                linear-gradient(135deg, #090D16, #070B14 55%, #101026);
+            border-bottom: 1px solid rgba(255,255,255,.07);
+        }
+        .hero-badge {
+            color: #E9D5FF;
+            background: rgba(168,85,247,.12);
+            border-color: rgba(168,85,247,.35);
+        }
+        .hero h1 span {
+            background: linear-gradient(100deg, #D8B4FE, #67E8F9);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero-search, .stats-card, .category-card, .feature-card, .cta-card {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .hero-search {
+            background: rgba(19,25,39,.78);
+            border-color: rgba(255,255,255,.10);
+        }
+        .search-button, .btn-hero-primary, .btn-sell-nav, .feature-icon, .step-number, .brand-icon {
+            background: linear-gradient(120deg, #A855F7, #06B6D4);
+        }
+        .btn-hero-primary, .btn-sell-nav {
+            box-shadow: 0 8px 25px rgba(168,85,247,.20);
+        }
+        .btn-hero-secondary {
+            background: rgba(255,255,255,.045);
+            border-color: rgba(255,255,255,.14);
+        }
+        .stats-card, .category-card, .feature-card {
+            background: rgba(19,25,39,.72);
+            border-color: rgba(255,255,255,.085);
+            box-shadow: inset 0 1px rgba(255,255,255,.025), 0 18px 45px rgba(0,0,0,.15);
+        }
+        .category-card:hover, .feature-card:hover {
+            background: rgba(25,32,49,.94);
+            border-color: rgba(6,182,212,.32);
+            box-shadow: 0 22px 55px rgba(0,0,0,.28), 0 0 25px rgba(168,85,247,.06);
+        }
+        .category-icon {
+            background: rgba(6,182,212,.12);
+            color: #67E8F9;
+        }
+        .feature-icon { box-shadow: 0 8px 24px rgba(168,85,247,.16); }
+        .cta-card {
+            background:
+                radial-gradient(ellipse at 85% 5%, rgba(6,182,212,.26), transparent 34%),
+                radial-gradient(ellipse at 12% 100%, rgba(168,85,247,.28), transparent 38%),
+                rgba(16,20,34,.95);
+            border: 1px solid rgba(255,255,255,.10);
+        }
+        .btn-cta { background: #F59E0B; color: #1B1203; }
+        .btn-cta:hover { background: #FBBF24; color: #1B1203; }
+        .site-footer { background: #03060C; }
+        .ai-kicker {
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 7px 11px; border-radius: 999px;
+            color: #D8B4FE; background: rgba(168,85,247,.12);
+            border: 1px solid rgba(168,85,247,.28);
+            font-size: 10px; font-weight: 800; letter-spacing: 1.1px;
+            text-transform: uppercase;
+        }
+        .ai-bento {
+            display: grid; grid-template-columns: 1.15fr .85fr;
+            grid-template-rows: repeat(3, 155px); gap: 15px;
+        }
+        .ai-bento-card {
+            min-height: 0; position: relative; overflow: hidden;
+            display: flex; flex-direction: column; justify-content: end;
+            padding: 24px; border-radius: 22px;
+            border: 1px solid rgba(255,255,255,.09);
+            background:
+                radial-gradient(ellipse at 90% 10%, rgba(6,182,212,.14), transparent 45%),
+                radial-gradient(ellipse at 10% 100%, rgba(168,85,247,.13), transparent 48%),
+                rgba(19,25,39,.76);
+            backdrop-filter: blur(20px);
+            transition: transform .25s, border-color .25s, box-shadow .25s;
+        }
+        .ai-bento-card:hover {
+            transform: translateY(-4px); border-color: rgba(6,182,212,.3);
+            box-shadow: 0 22px 50px rgba(0,0,0,.22);
+        }
+        .ai-bento-card.large { grid-row: span 3; }
+        .ai-bento-card h3 { font-size: clamp(19px,2.5vw,26px); font-weight: 700; margin: 12px 0 8px; }
+        .ai-bento-card p { color: #AAB5C8; font-size: 12px; line-height: 1.7; margin-bottom: 13px; max-width: 480px; }
+        .ai-bento-card .ai-card-icon {
+            position: absolute; top: 20px; right: 22px; font-size: 38px;
+            color: rgba(103,232,249,.25);
+        }
+        .ai-mini-tags { display:flex; flex-wrap:wrap; gap:7px; margin-top:4px; }
+        .ai-mini-tags span {
+            padding: 6px 9px; border:1px solid rgba(255,255,255,.09);
+            border-radius: 999px; color:#B9C5D7; background:rgba(255,255,255,.035); font-size:10px;
+        }
+        .ai-search-tools { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:8px; margin:12px auto 0; }
+        .ai-search-tools button, .ai-search-tools label {
+            cursor:pointer; border:1px solid rgba(255,255,255,.10); border-radius:999px;
+            padding:7px 11px; color:#AAB5C8; background:rgba(255,255,255,.035); font-size:10px;
+            transition: .2s;
+        }
+        .ai-search-tools button:hover, .ai-search-tools label:hover { color:#fff; border-color:rgba(6,182,212,.45); }
+        #visualSearchInput { display:none; }
+        .visual-preview {
+            display:none; max-width:650px; margin:10px auto 0; text-align:left;
+            padding:10px 12px; border-radius:12px; border:1px solid rgba(6,182,212,.25);
+            background:rgba(6,182,212,.07); color:#C7D2E2; font-size:11px;
+        }
+        .visual-preview.visible { display:flex; align-items:center; gap:12px; }
+        .visual-preview img { width:44px; height:44px; object-fit:cover; border-radius:8px; }
+        .ai-fab {
+            position:fixed; right:22px; bottom:22px; z-index:1050;
+            border:0; border-radius:999px; padding:13px 17px; color:#fff;
+            font-size:12px; font-weight:750;
+            background:linear-gradient(110deg,#A855F7,#0891B2);
+            box-shadow:0 12px 35px rgba(0,0,0,.42),0 0 28px rgba(168,85,247,.25);
+            transition:transform .2s;
+        }
+        .ai-fab:hover { transform:translateY(-3px); }
+        .ai-drawer-overlay {
+            position:fixed; inset:0; z-index:1090; background:rgba(0,0,0,.62);
+            opacity:0; pointer-events:none; transition:opacity .25s;
+        }
+        .ai-drawer-overlay.open { opacity:1; pointer-events:auto; }
+        .ai-drawer {
+            position:fixed; top:0; right:0; bottom:0; z-index:1100;
+            width:min(420px,100%); padding:25px; overflow-y:auto;
+            background:rgba(9,13,22,.97); border-left:1px solid rgba(255,255,255,.10);
+            backdrop-filter:blur(24px); transform:translateX(105%); transition:transform .28s;
+            box-shadow:-25px 0 70px rgba(0,0,0,.35);
+        }
+        .ai-drawer.open { transform:translateX(0); }
+        .ai-drawer-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+        .ai-drawer-head h3 { margin:0; font-size:22px; }
+        .ai-close {
+            width:36px;height:36px;border-radius:11px;border:1px solid rgba(255,255,255,.10);
+            color:#fff;background:rgba(255,255,255,.05);font-size:20px;
+        }
+        .ai-drawer-copy { color:#99A4B8; font-size:12px; line-height:1.7; }
+        .ai-field { margin:15px 0; }
+        .ai-field label { display:block;color:#D8E1EF;font-size:11px;font-weight:700;margin-bottom:7px; }
+        .ai-field select { width:100%; border:1px solid rgba(255,255,255,.12); border-radius:11px; padding:11px 12px; color:#F4F7FB; background:#111827; outline:none; }
+        .ai-recommendation {
+            display:none; padding:14px; margin-top:14px; border-radius:14px;
+            border:1px solid rgba(168,85,247,.25); background:rgba(168,85,247,.09);
+            color:#E9D5FF;font-size:12px;line-height:1.7;
+        }
+        .ai-recommendation.show { display:block; }
+        .ai-disclaimer { color:#748198;font-size:10px;line-height:1.6;margin-top:14px; }
+        .search-suggest-wrap { position:relative; z-index:30; width:100%; max-width:760px; margin:8px auto 0; }
+        .search-autocomplete { position:absolute; inset:0 0 auto; top:0; padding:8px; border:1px solid rgba(6,182,212,.25); border-radius:15px; background:rgba(11,15,25,.97); backdrop-filter:blur(18px); box-shadow:0 22px 55px rgba(0,0,0,.38); }
+        .search-autocomplete[hidden], .recent-searches-wrap[hidden] { display:none !important; }
+        .autocomplete-option { display:flex; align-items:center; gap:10px; width:100%; padding:11px 12px; border:0; border-radius:10px; color:#e5edf8; background:transparent; text-align:left; font-size:12px; }
+        .autocomplete-option:hover,.autocomplete-option:focus { background:rgba(6,182,212,.12); outline:none; }
+        .autocomplete-option i { color:#06b6d4; }
+        .recent-searches-wrap { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; max-width:800px; margin:11px auto 0; }
+        .recent-searches-label { color:#8390a5; font-size:10px; }
+        .recent-searches { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; }
+        .recent-search-pill { border:1px solid rgba(255,255,255,.11); border-radius:999px; padding:6px 10px; color:#c7d3e4; background:rgba(15,23,42,.7); font-size:10px; }
+        .recent-search-pill:hover { border-color:rgba(6,182,212,.5); color:#fff; }
+        .visual-drop-zone { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; width:100%; min-height:130px; margin-top:8px; padding:16px 12px; border:1px dashed rgba(6,182,212,.42); border-radius:15px; background:rgba(6,182,212,.045); text-align:center; transition:background .18s,border-color .18s,transform .18s; }
+        .visual-drop-zone > i { color:#06b6d4; font-size:26px; }
+        .visual-drop-zone strong { color:#e5edf8; font-size:12px; }
+        .visual-drop-zone span { color:#8592a8; font-size:9px; line-height:1.5; }
+        .visual-drop-zone.drag-active { border-color:#8b5cf6; background:rgba(139,92,246,.14); transform:scale(1.01); }
+        .toast-container .toast { color:#f4f7fb; background:rgba(17,24,39,.97); border:1px solid rgba(6,182,212,.28); backdrop-filter:blur(18px); box-shadow:0 20px 50px rgba(0,0,0,.35); font-size:12px; }
+        .toast-container .toast .toast-body { padding:12px 15px; }
+        @media(max-width:767px) {
+            .ai-bento { grid-template-columns:1fr; grid-template-rows:auto; }
+            .ai-bento-card, .ai-bento-card.large { grid-row:auto; min-height:190px; padding:21px; }
+            .ai-bento-card.large { min-height:230px; }
+            .ai-fab { right:13px; bottom:13px; }
+        }
+        @media(prefers-reduced-motion:reduce) {
+            .ai-bento-card,.ai-fab,.ai-drawer,.ai-drawer-overlay { transition:none !important; }
         }
 
     </style>
@@ -1882,1057 +1994,988 @@
 
 <body>
 
-<!-- =========================
+    <!-- =========================
      PAGE LOADER
 ========================= -->
 
-<div class="page-loader">
+    <div class="page-loader">
 
-    <div class="loader-content">
+        <div class="loader-content">
 
-        <div class="loader-icon">
-            <i class="bi bi-shop"></i>
+            <div class="loader-icon">
+                <i class="bi bi-shop"></i>
+            </div>
+
+            <p>Loading Campus Trade...</p>
+
         </div>
-
-        <p>Loading Campus Trade...</p>
 
     </div>
 
-</div>
 
-
-<!-- =========================
+    <!-- =========================
      NAVBAR
 ========================= -->
 
-<nav class="navbar navbar-dark">
+    <nav class="navbar navbar-dark">
 
-    <div class="container">
+        <div class="container">
 
-        <!-- BRAND -->
+            <!-- BRAND -->
 
-        <a class="navbar-brand"
-           th:href="@{/}">
+            <a class="navbar-brand" th:href="@{/}">
 
-            <span class="brand-icon">
-                <i class="bi bi-shop" aria-hidden="true"></i>
-            </span>
-
-            <span>
-                Campus Trade
-            </span>
-
-        </a>
-
-
-        <!-- GUEST -->
-
-        <div
-                th:if="${session.currentUser == null}"
-                class="d-flex align-items-center">
-
-            <a
-                    th:href="@{/login}"
-                    class="btn btn-light btn-sm btn-nav me-2">
-
-                <i class="bi bi-box-arrow-in-right me-1"></i>
-                Login
-
-            </a>
-
-            <a
-                    th:href="@{/register}"
-                    class="btn btn-outline-light btn-sm btn-nav">
-
-                <i class="bi bi-person-plus me-1"></i>
-                Register
-
-            </a>
-
-        </div>
-
-
-        <!-- LOGGED IN -->
-
-        <div
-                th:if="${session.currentUser != null}"
-                class="d-flex align-items-center">
-
-            <span
-                    class="user-greeting d-none d-md-flex">
-
-                <span class="user-avatar">
-                    <i class="bi bi-person"></i>
+                <span class="brand-icon">
+                    <i class="bi bi-shop" aria-hidden="true"></i>
                 </span>
-
-                <span
-                        th:text="'Hi, ' + ${session.currentUser.name}">
-                    Hi, User
-                </span>
-
-            </span>
-
-
-            <!-- SELL -->
-
-            <a
-                    th:href="@{/sell}"
-                    class="btn btn-sm btn-nav btn-sell-nav me-2">
-
-                <i class="bi bi-plus-circle me-1"></i>
-                Sell
-
-            </a>
-
-
-            <!-- PROFILE -->
-
-            <a
-                    th:href="@{/profile}"
-                    class="btn btn-outline-light btn-sm btn-nav me-2">
-
-                <i class="bi bi-person me-1"></i>
-                Profile
-
-            </a>
-
-
-            <!-- LOGOUT -->
-
-            <a
-                    th:href="@{/logout}"
-                    class="btn btn-light btn-sm btn-nav">
-
-                <i class="bi bi-box-arrow-right me-1"></i>
-                Logout
-
-            </a>
-
-        </div>
-
-    </div>
-
-</nav>
-
-
-<main>
-
-    <!-- =========================
-         HERO
-    ========================= -->
-
-    <section class="hero text-center">
-
-        <div class="hero-content">
-
-            <div class="hero-badge">
-
-                <i class="bi bi-mortarboard-fill"></i>
 
                 <span>
-                    Student-to-Student Marketplace
+                    Campus Trade
                 </span>
+
+            </a>
+
+
+            <!-- GUEST -->
+
+            <div th:if="${session.currentUser == null}" class="d-flex align-items-center">
+
+                <button type="button" class="btn btn-outline-light btn-sm btn-nav me-2" id="openAiFromNavGuest"><i class="bi bi-stars me-1"></i> Smart Match</button>
+
+                <a th:href="@{/login}" class="btn btn-light btn-sm btn-nav me-2">
+
+                    <i class="bi bi-box-arrow-in-right me-1"></i>
+                    Login
+
+                </a>
+
+                <a th:href="@{/register}" class="btn btn-outline-light btn-sm btn-nav">
+
+                    <i class="bi bi-person-plus me-1"></i>
+                    Register
+
+                </a>
 
             </div>
 
 
-            <h1>
+            <!-- LOGGED IN -->
 
-                Trade smarter.
+            <div th:if="${session.currentUser != null}" class="d-flex align-items-center">
 
-                <span>
-                    Save more.
+                <button type="button" class="btn btn-outline-light btn-sm btn-nav me-2" id="openAiFromNavUser"><i class="bi bi-stars me-1"></i> Smart Match</button>
+
+                <span class="user-greeting d-none d-md-flex">
+
+                    <span class="user-avatar">
+                        <i class="bi bi-person"></i>
+                    </span>
+
+                    <span th:text="'Hi, ' + ${session.currentUser.name}">
+                        Hi, User
+                    </span>
+
                 </span>
 
-            </h1>
+
+                <!-- MESSAGES / CHAT INBOX -->
+                <a th:href="@{/chat}" class="btn btn-outline-info btn-sm btn-nav me-2">
+                    <i class="bi bi-chat-dots-fill me-1"></i>
+                    Messages
+                </a>
+
+                <!-- SELL -->
+
+                <a th:href="@{/sell}" class="btn btn-sm btn-nav btn-sell-nav me-2">
+
+                    <i class="bi bi-plus-circle me-1"></i>
+                    Sell
+
+                </a>
 
 
-            <p class="lead">
+                <!-- PROFILE -->
 
-                Buy, sell and exchange used books,
-                electronics, project materials and more
-                with students from your campus.
+                <a th:href="@{/profile}" class="btn btn-outline-light btn-sm btn-nav me-2">
+
+                    <i class="bi bi-person me-1"></i>
+                    Profile
+
+                </a>
+
+
+                <!-- LOGOUT -->
+
+                <a th:href="@{/logout}" class="btn btn-light btn-sm btn-nav">
+
+                    <i class="bi bi-box-arrow-right me-1"></i>
+                    Logout
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <main>
+
+        <!-- =========================
+         HERO
+    ========================= -->
+
+        <section class="hero text-center">
+
+            <div class="hero-content">
+
+                <div class="hero-badge">
+
+                    <i class="bi bi-mortarboard-fill"></i>
+
+                    <span>
+                        Student-to-Student Marketplace
+                    </span>
+
+                </div>
+
+
+                <h1>
+
+                    Trade smarter.
+
+                    <span>
+                        Save more.
+                    </span>
+
+                </h1>
+
+
+                <p class="lead">
+
+                    Buy, sell and exchange used books,
+                    electronics, project materials and more
+                    with students from your campus.
+
+                </p>
+
+
+                <!-- HERO BUTTONS -->
+
+                <div class="hero-buttons">
+
+                    <!-- BROWSE -->
+
+                    <a th:href="@{/browse}" class="btn-hero-primary">
+
+                        <i class="bi bi-search"></i>
+                        Browse Items
+
+                    </a>
+
+
+                    <!-- SELL - ONLY LOGGED IN -->
+
+                    <a th:if="${session.currentUser != null}" th:href="@{/sell}"
+                        class="btn-hero-secondary btn-hero-sell">
+
+                        <i class="bi bi-plus-circle"></i>
+                        Sell an Item
+
+                    </a>
+
+
+                    <!-- REGISTER - ONLY GUEST -->
+
+                    <a th:if="${session.currentUser == null}" th:href="@{/register}" class="btn-hero-secondary">
+
+                        <i class="bi bi-person-plus"></i>
+                        Join Campus Trade
+
+                    </a>
+
+                </div>
+
+
+                <!-- SEARCH -->
+
+                <form th:action="@{/browse}" method="get" class="hero-search">
+
+                    <i class="bi bi-search hero-search-icon" aria-hidden="true">
+                    </i>
+
+                    <input type="search" name="search" id="campusSearchInput" placeholder="Try “engineering textbook” or “project electronics”..."
+                        aria-label="Search items" autocomplete="off">
+
+                    <button type="button" class="search-button" id="visualSearchButton"
+                        style="margin-right:7px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.30);">
+                        <i class="bi bi-image me-1"></i> Image
+                    </button>
+                    <button type="submit" class="search-button">
+                        Search <i class="bi bi-arrow-up-right ms-1"></i>
+                    </button>
+
+                </form>
+
+                <div class="search-suggest-wrap">
+                    <div id="searchAutocomplete" class="search-autocomplete" role="listbox" aria-label="Search suggestions" hidden></div>
+                </div>
+                <div class="recent-searches-wrap" id="recentSearchesWrap" hidden>
+                    <span class="recent-searches-label"><i class="bi bi-clock-history"></i> Recent</span>
+                    <div id="recentSearches" class="recent-searches" aria-label="Recent searches"></div>
+                </div>
+
+                <input type="file" id="visualSearchInput" accept="image/*" aria-label="Upload an item image">
+                <div class="ai-search-tools" aria-label="Quick search suggestions">
+                    <button type="button" data-search-prompt="textbooks">📚 Textbooks & notes</button>
+                    <button type="button" data-search-prompt="electronics">⌘ Electronics</button>
+                    <button type="button" data-search-prompt="project">⚙ Project materials</button>
+                    <button type="button" id="openAiFromHero">✦ Ask Campus AI</button>
+                </div>
+                <div class="visual-preview" id="visualSearchPreview" aria-live="polite">
+                    <img id="visualSearchImage" alt="Selected item preview">
+                    <div><strong id="visualSearchName">Image selected</strong><div id="visualSearchMessage">Image preview ready.</div></div>
+                    <button type="button" id="clearVisualSearch" class="ai-close" style="margin-left:auto;width:30px;height:30px">×</button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+         STATISTICS
+    ========================= -->
+
+        <section class="stats-section">
+
+            <div class="container">
+
+                <div class="stats-card">
+
+                    <div class="row g-0">
+
+                        <!-- ITEMS -->
+
+                        <div class="col-6 col-md-3 stat">
+
+                            <div class="stat-number counter" th:data-target="${totalItems}" data-suffix="+">
+                                0
+                            </div>
+
+                            <div class="stat-label">
+                                Student Items
+                            </div>
+
+                        </div>
+
+
+                        <!-- STUDENTS -->
+
+                        <div class="col-6 col-md-3 stat">
+
+                            <div class="stat-number counter" th:data-target="${totalStudents}" data-suffix="+">
+                                0
+                            </div>
+
+                            <div class="stat-label">
+                                Registered Students
+                            </div>
+
+                        </div>
+
+
+                        <!-- WAYS -->
+
+                        <div class="col-6 col-md-3 stat">
+
+                            <div class="stat-number counter" data-target="3" data-suffix="">
+                                0
+                            </div>
+
+                            <div class="stat-label">
+                                Ways to Trade
+                            </div>
+
+                        </div>
+
+
+                        <!-- FOCUS -->
+
+                        <div class="col-6 col-md-3 stat">
+
+                            <div class="stat-number counter" data-target="100" data-suffix="%">
+                                0
+                            </div>
+
+                            <div class="stat-label">
+                                Student Focused
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+         CATEGORIES
+    ========================= -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="section-header fade-up">
+
+                    <h2 class="section-title">
+                        Explore Categories
+                    </h2>
+
+                    <p class="section-subtitle">
+                        Find useful items for your studies,
+                        projects and everyday campus life.
+                    </p>
+
+                </div>
+
+
+                <div class="row g-3">
+
+                    <!-- BOOKS -->
+
+                    <div class="col-12 col-sm-6 col-lg-3 fade-up">
+
+                        <a th:href="@{/browse(category='books')}" class="category-card">
+
+                            <div class="category-icon">
+                                <i class="bi bi-book"></i>
+                            </div>
+
+                            <div>
+
+                                <div class="category-name">
+                                    Books
+                                </div>
+
+                                <div class="category-description">
+                                    Textbooks & notes
+                                </div>
+
+                            </div>
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- ELECTRONICS -->
+
+                    <div class="col-12 col-sm-6 col-lg-3 fade-up">
+
+                        <a th:href="@{/browse(category='electronics')}" class="category-card">
+
+                            <div class="category-icon">
+                                <i class="bi bi-laptop"></i>
+                            </div>
+
+                            <div>
+
+                                <div class="category-name">
+                                    Electronics
+                                </div>
+
+                                <div class="category-description">
+                                    Devices & accessories
+                                </div>
+
+                            </div>
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- PROJECT -->
+
+                    <div class="col-12 col-sm-6 col-lg-3 fade-up">
+
+                        <a th:href="@{/browse(category='project')}" class="category-card">
+
+                            <div class="category-icon">
+                                <i class="bi bi-tools"></i>
+                            </div>
+
+                            <div>
+
+                                <div class="category-name">
+                                    Project Tools
+                                </div>
+
+                                <div class="category-description">
+                                    Components & materials
+                                </div>
+
+                            </div>
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- OTHER -->
+
+                    <div class="col-12 col-sm-6 col-lg-3 fade-up">
+
+                        <a th:href="@{/browse(category='other')}" class="category-card">
+
+                            <div class="category-icon">
+                                <i class="bi bi-grid"></i>
+                            </div>
+
+                            <div>
+
+                                <div class="category-name">
+                                    Other Items
+                                </div>
+
+                                <div class="category-description">
+                                    Useful campus items
+                                </div>
+
+                            </div>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+         AI DISCOVERY STUDIO
+        ========================= -->
+        <section class="section" id="campus-ai-studio">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <span class="ai-kicker"><i class="bi bi-stars"></i> AI-native campus tools</span>
+                    <h2 class="section-title mt-3">A smarter way to find what you need.</h2>
+                    <p class="section-subtitle">Describe an item, explore a category, or use the Campus AI assistant to get a helpful starting point.</p>
+                </div>
+
+                <div class="ai-bento">
+                    <article class="ai-bento-card large fade-up">
+                        <i class="bi bi-stars ai-card-icon"></i>
+                        <span class="ai-kicker"><i class="bi bi-search"></i> Smart discovery</span>
+                        <h3>Search by what you need — not just what it’s called.</h3>
+                        <p>Try a natural-language phrase like “affordable second-year engineering textbooks” or “used electronics for a project”. Search submits to your existing Browse Items endpoint.</p>
+                        <div class="ai-mini-tags">
+                            <span>Books & notes</span><span>Project components</span><span>Budget-friendly</span>
+                        </div>
+                        <div style="margin-top:17px">
+                            <a th:href="@{/browse}" class="btn-hero-primary" style="padding:10px 15px;font-size:12px">Explore listings <i class="bi bi-arrow-up-right"></i></a>
+                        </div>
+                    </article>
+                    <article class="ai-bento-card fade-up">
+                        <i class="bi bi-image ai-card-icon"></i>
+                        <span class="ai-kicker">Visual search preview</span>
+                        <h3>Have a reference photo?</h3>
+                        <p>Choose an image or drag it into this zone to preview your reference item.</p>
+                        <div class="visual-drop-zone" id="visualDropZone" tabindex="0" role="button" aria-label="Upload or drop an item image">
+                            <i class="bi bi-cloud-arrow-up"></i>
+                            <strong>Drop an image here</strong>
+                            <span>or browse from your device · JPG, PNG, WEBP · max 8 MB</span>
+                            <button type="button" class="btn-hero-secondary" id="visualSearchBento" style="align-self:center;padding:9px 13px;font-size:11px"><i class="bi bi-upload"></i> Choose image</button>
+                        </div>
+                    </article>
+                    <article class="ai-bento-card fade-up">
+                        <i class="bi bi-sliders ai-card-icon"></i>
+                        <span class="ai-kicker">Smart item match</span>
+                        <h3>Find a better fit for your budget.</h3>
+                        <p>Choose a category and budget in the assistant to get suggested searches for available campus listings.</p>
+                        <button type="button" class="btn-hero-secondary" id="openAiFromBento" style="align-self:flex-start;padding:9px 13px;font-size:11px"><i class="bi bi-magic"></i> Build my search</button>
+                    </article>
+                    <article class="ai-bento-card fade-up">
+                        <i class="bi bi-card-checklist ai-card-icon"></i>
+                        <span class="ai-kicker">Listing insights · concept</span>
+                        <h3>Know what to check.</h3>
+                        <p>A future listing-summary feature can highlight condition, included accessories, and questions to ask the seller before you trade.</p>
+                        <div class="ai-mini-tags"><span>Condition</span><span>What's included</span><span>Seller questions</span></div>
+                    </article>
+                </div>
+                <p class="text-center mt-3" style="color:#748198;font-size:10px">AI interaction note: these controls demonstrate the front-end experience. Live image recognition or an AI model requires a connected backend/API.</p>
+            </div>
+        </section>
+
+
+        <!-- =========================
+         WHY CAMPUS TRADE
+    ========================= -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="section-header fade-up">
+
+                    <h2 class="section-title">
+                        Why Campus Trade?
+                    </h2>
+
+                    <p class="section-subtitle">
+                        A simple marketplace designed around
+                        the needs of college students.
+                    </p>
+
+                </div>
+
+
+                <div class="row g-4">
+
+                    <!-- BUY -->
+
+                    <div class="col-md-4 fade-up">
+
+                        <article class="feature-card">
+
+                            <div class="feature-icon">
+                                <i class="bi bi-cart3"></i>
+                            </div>
+
+                            <h3>
+                                Buy
+                            </h3>
+
+                            <p>
+                                Find affordable second-hand
+                                books, electronics, academic tools
+                                and other useful items from
+                                fellow students.
+                            </p>
+
+                            <a th:href="@{/browse}" class="feature-action">
+
+                                Browse Items
+                                <i class="bi bi-arrow-right"></i>
+
+                            </a>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- SELL -->
+
+                    <div class="col-md-4 fade-up">
+
+                        <article class="feature-card">
+
+                            <div class="feature-icon">
+                                <i class="bi bi-cash-stack"></i>
+                            </div>
+
+                            <h3>
+                                Sell
+                            </h3>
+
+                            <p>
+                                Turn unused items into money
+                                by listing them for students
+                                who need them.
+                            </p>
+
+
+                            <!-- LOGGED IN -->
+
+                            <a th:if="${session.currentUser != null}" th:href="@{/sell}" class="feature-action">
+
+                                Sell an Item
+                                <i class="bi bi-arrow-right"></i>
+
+                            </a>
+
+
+                            <!-- GUEST -->
+
+                            <a th:if="${session.currentUser == null}" th:href="@{/login}" class="feature-action">
+
+                                Login to Sell
+                                <i class="bi bi-arrow-right"></i>
+
+                            </a>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- TRADE -->
+
+                    <div class="col-md-4 fade-up">
+
+                        <article class="feature-card">
+
+                            <div class="feature-icon">
+                                <i class="bi bi-arrow-left-right"></i>
+                            </div>
+
+                            <h3>
+                                Trade
+                            </h3>
+
+                            <p>
+                                Exchange useful items with
+                                other students and make better
+                                use of resources.
+                            </p>
+
+                            <a th:href="@{/browse}" class="feature-action">
+
+                                Find Items
+                                <i class="bi bi-arrow-right"></i>
+
+                            </a>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+         HOW IT WORKS
+    ========================= -->
+
+        <section class="steps-section">
+
+            <div class="container">
+
+                <div class="section-header fade-up">
+
+                    <h2 class="section-title">
+                        How It Works
+                    </h2>
+
+                    <p class="section-subtitle">
+                        Start trading with your campus
+                        community in three simple steps.
+                    </p>
+
+                </div>
+
+
+                <div class="row g-4">
+
+                    <!-- STEP 1 -->
+
+                    <div class="col-md-4 fade-up">
+
+                        <div class="step-card">
+
+                            <div class="step-number">
+                                1
+                            </div>
+
+                            <h3>
+                                Find an Item
+                            </h3>
+
+                            <p>
+                                Browse available products
+                                and find something you need.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- STEP 2 -->
+
+                    <div class="col-md-4 fade-up">
+
+                        <div class="step-card">
+
+                            <div class="step-number">
+                                2
+                            </div>
+
+                            <h3>
+                                Connect
+                            </h3>
+
+                            <p>
+                                Connect with the student
+                                who listed the item.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- STEP 3 -->
+
+                    <div class="col-md-4 fade-up">
+
+                        <div class="step-card">
+
+                            <div class="step-number">
+                                3
+                            </div>
+
+                            <h3>
+                                Trade
+                            </h3>
+
+                            <p>
+                                Complete the exchange
+                                and give the item a new life.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+         CTA
+    ========================= -->
+
+        <section class="cta-section">
+
+            <div class="container">
+
+                <div class="cta-card fade-up">
+
+                    <div class="cta-content">
+
+                        <h2>
+                            Ready to start trading?
+                        </h2>
+
+                        <p>
+                            Join Campus Trade and discover
+                            affordable items from your
+                            student community.
+                        </p>
+
+
+                        <div class="cta-buttons">
+
+                            <!-- BROWSE -->
+
+                            <a th:href="@{/browse}" class="btn-cta">
+
+                                Browse Items
+
+                                <i class="bi bi-arrow-right"></i>
+
+                            </a>
+
+
+                            <!-- SELL LOGGED IN -->
+
+                            <a th:if="${session.currentUser != null}" th:href="@{/sell}" class="btn-cta-outline">
+
+                                <i class="bi bi-plus-circle"></i>
+                                Sell an Item
+
+                            </a>
+
+
+                            <!-- REGISTER GUEST -->
+
+                            <a th:if="${session.currentUser == null}" th:href="@{/register}" class="btn-cta-outline">
+
+                                <i class="bi bi-person-plus"></i>
+                                Join Now
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+     FOOTER
+========================= -->
+
+    <footer class="site-footer">
+
+        <div class="container text-center">
+
+            <div class="footer-brand">
+
+                <span class="brand-icon">
+                    <i class="bi bi-shop"></i>
+                </span>
+
+                Campus Trade
+
+            </div>
+
+
+            <p class="footer-description mx-auto">
+
+                A student-to-student marketplace designed
+                to make buying, selling and exchanging
+                useful items easier and more affordable.
 
             </p>
 
 
-            <!-- HERO BUTTONS -->
+            <div class="footer-links">
 
-            <div class="hero-buttons">
+                <a th:href="@{/}">
+                    Home
+                </a>
 
-                <!-- BROWSE -->
-
-                <a
-                        th:href="@{/browse}"
-                        class="btn-hero-primary">
-
-                    <i class="bi bi-search"></i>
+                <a th:href="@{/browse}">
                     Browse Items
-
                 </a>
 
-
-                <!-- SELL - ONLY LOGGED IN -->
-
-                <a
-                        th:if="${session.currentUser != null}"
-                        th:href="@{/sell}"
-                        class="btn-hero-secondary btn-hero-sell">
-
-                    <i class="bi bi-plus-circle"></i>
-                    Sell an Item
-
+                <a th:if="${session.currentUser != null}" th:href="@{/sell}">
+                    Sell Item
                 </a>
 
+                <a th:href="@{/register}">
+                    Register
+                </a>
 
-                <!-- REGISTER - ONLY GUEST -->
+                <a th:href="@{/login}">
+                    Login
+                </a>
 
-                <a
-                        th:if="${session.currentUser == null}"
-                        th:href="@{/register}"
-                        class="btn-hero-secondary">
-
-                    <i class="bi bi-person-plus"></i>
-                    Join Campus Trade
-
+                <a th:href="@{/profile}">
+                    Profile
                 </a>
 
             </div>
 
 
-            <!-- SEARCH -->
+            <div class="copyright">
 
-            <form
-                    th:action="@{/browse}"
-                    method="get"
-                    class="hero-search">
-
-                <i
-                        class="bi bi-search hero-search-icon"
-                        aria-hidden="true">
-                </i>
-
-                <input
-                        type="search"
-                        name="search"
-                        placeholder="Search books, electronics, tools..."
-                        aria-label="Search items"
-                        autocomplete="off">
-
-                <button
-                        type="submit"
-                        class="search-button">
-
-                    Search
-
-                </button>
-
-            </form>
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================
-         STATISTICS
-    ========================= -->
-
-    <section class="stats-section">
-
-        <div class="container">
-
-            <div class="stats-card">
-
-                <div class="row g-0">
-
-                    <!-- ITEMS -->
-
-                    <div class="col-6 col-md-3 stat">
-
-                        <div
-                                class="stat-number counter"
-                                th:data-target="${totalItems}"
-                                data-suffix="+">
-                            0
-                        </div>
-
-                        <div class="stat-label">
-                            Student Items
-                        </div>
-
-                    </div>
-
-
-                    <!-- STUDENTS -->
-
-                    <div class="col-6 col-md-3 stat">
-
-                        <div
-                                class="stat-number counter"
-                                th:data-target="${totalStudents}"
-                                data-suffix="+">
-                            0
-                        </div>
-
-                        <div class="stat-label">
-                            Registered Students
-                        </div>
-
-                    </div>
-
-
-                    <!-- WAYS -->
-
-                    <div class="col-6 col-md-3 stat">
-
-                        <div
-                                class="stat-number counter"
-                                data-target="3"
-                                data-suffix="">
-                            0
-                        </div>
-
-                        <div class="stat-label">
-                            Ways to Trade
-                        </div>
-
-                    </div>
-
-
-                    <!-- FOCUS -->
-
-                    <div class="col-6 col-md-3 stat">
-
-                        <div
-                                class="stat-number counter"
-                                data-target="100"
-                                data-suffix="%">
-                            0
-                        </div>
-
-                        <div class="stat-label">
-                            Student Focused
-                        </div>
-
-                    </div>
-
-                </div>
+                &copy; 2026 Campus Trade.
+                Built for students, by students.
 
             </div>
 
         </div>
 
-    </section>
+    </footer>
 
 
-    <!-- =========================
-         CATEGORIES
-    ========================= -->
-
-    <section class="section">
-
-        <div class="container">
-
-            <div class="section-header fade-up">
-
-                <h2 class="section-title">
-                    Explore Categories
-                </h2>
-
-                <p class="section-subtitle">
-                    Find useful items for your studies,
-                    projects and everyday campus life.
-                </p>
-
+    <!-- Campus AI assistant drawer -->
+    <div class="ai-drawer-overlay" id="aiDrawerOverlay"></div>
+    <aside class="ai-drawer" id="aiDrawer" role="dialog" aria-modal="true" aria-labelledby="aiDrawerTitle">
+        <div class="ai-drawer-head">
+            <div>
+                <span class="ai-kicker"><i class="bi bi-stars"></i> CAMPUS TRADE AI</span>
+                <h3 id="aiDrawerTitle" class="mt-2">Find your next useful item.</h3>
             </div>
-
-
-            <div class="row g-3">
-
-                <!-- BOOKS -->
-
-                <div class="col-12 col-sm-6 col-lg-3 fade-up">
-
-                    <a
-                            th:href="@{/browse(category='books')}"
-                            class="category-card">
-
-                        <div class="category-icon">
-                            <i class="bi bi-book"></i>
-                        </div>
-
-                        <div>
-
-                            <div class="category-name">
-                                Books
-                            </div>
-
-                            <div class="category-description">
-                                Textbooks & notes
-                            </div>
-
-                        </div>
-
-                    </a>
-
-                </div>
-
-
-                <!-- ELECTRONICS -->
-
-                <div class="col-12 col-sm-6 col-lg-3 fade-up">
-
-                    <a
-                            th:href="@{/browse(category='electronics')}"
-                            class="category-card">
-
-                        <div class="category-icon">
-                            <i class="bi bi-laptop"></i>
-                        </div>
-
-                        <div>
-
-                            <div class="category-name">
-                                Electronics
-                            </div>
-
-                            <div class="category-description">
-                                Devices & accessories
-                            </div>
-
-                        </div>
-
-                    </a>
-
-                </div>
-
-
-                <!-- PROJECT -->
-
-                <div class="col-12 col-sm-6 col-lg-3 fade-up">
-
-                    <a
-                            th:href="@{/browse(category='project')}"
-                            class="category-card">
-
-                        <div class="category-icon">
-                            <i class="bi bi-tools"></i>
-                        </div>
-
-                        <div>
-
-                            <div class="category-name">
-                                Project Tools
-                            </div>
-
-                            <div class="category-description">
-                                Components & materials
-                            </div>
-
-                        </div>
-
-                    </a>
-
-                </div>
-
-
-                <!-- OTHER -->
-
-                <div class="col-12 col-sm-6 col-lg-3 fade-up">
-
-                    <a
-                            th:href="@{/browse(category='other')}"
-                            class="category-card">
-
-                        <div class="category-icon">
-                            <i class="bi bi-grid"></i>
-                        </div>
-
-                        <div>
-
-                            <div class="category-name">
-                                Other Items
-                            </div>
-
-                            <div class="category-description">
-                                Useful campus items
-                            </div>
-
-                        </div>
-
-                    </a>
-
-                </div>
-
-            </div>
-
+            <button type="button" class="ai-close" id="closeAiDrawer" aria-label="Close assistant">×</button>
         </div>
-
-    </section>
-
-
-    <!-- =========================
-         WHY CAMPUS TRADE
-    ========================= -->
-
-    <section class="section">
-
-        <div class="container">
-
-            <div class="section-header fade-up">
-
-                <h2 class="section-title">
-                    Why Campus Trade?
-                </h2>
-
-                <p class="section-subtitle">
-                    A simple marketplace designed around
-                    the needs of college students.
-                </p>
-
-            </div>
-
-
-            <div class="row g-4">
-
-                <!-- BUY -->
-
-                <div class="col-md-4 fade-up">
-
-                    <article class="feature-card">
-
-                        <div class="feature-icon">
-                            <i class="bi bi-cart3"></i>
-                        </div>
-
-                        <h3>
-                            Buy
-                        </h3>
-
-                        <p>
-                            Find affordable second-hand
-                            books, electronics, academic tools
-                            and other useful items from
-                            fellow students.
-                        </p>
-
-                        <a
-                                th:href="@{/browse}"
-                                class="feature-action">
-
-                            Browse Items
-                            <i class="bi bi-arrow-right"></i>
-
-                        </a>
-
-                    </article>
-
-                </div>
-
-
-                <!-- SELL -->
-
-                <div class="col-md-4 fade-up">
-
-                    <article class="feature-card">
-
-                        <div class="feature-icon">
-                            <i class="bi bi-cash-stack"></i>
-                        </div>
-
-                        <h3>
-                            Sell
-                        </h3>
-
-                        <p>
-                            Turn unused items into money
-                            by listing them for students
-                            who need them.
-                        </p>
-
-
-                        <!-- LOGGED IN -->
-
-                        <a
-                                th:if="${session.currentUser != null}"
-                                th:href="@{/sell}"
-                                class="feature-action">
-
-                            Sell an Item
-                            <i class="bi bi-arrow-right"></i>
-
-                        </a>
-
-
-                        <!-- GUEST -->
-
-                        <a
-                                th:if="${session.currentUser == null}"
-                                th:href="@{/login}"
-                                class="feature-action">
-
-                            Login to Sell
-                            <i class="bi bi-arrow-right"></i>
-
-                        </a>
-
-                    </article>
-
-                </div>
-
-
-                <!-- TRADE -->
-
-                <div class="col-md-4 fade-up">
-
-                    <article class="feature-card">
-
-                        <div class="feature-icon">
-                            <i class="bi bi-arrow-left-right"></i>
-                        </div>
-
-                        <h3>
-                            Trade
-                        </h3>
-
-                        <p>
-                            Exchange useful items with
-                            other students and make better
-                            use of resources.
-                        </p>
-
-                        <a
-                                th:href="@{/browse}"
-                                class="feature-action">
-
-                            Find Items
-                            <i class="bi bi-arrow-right"></i>
-
-                        </a>
-
-                    </article>
-
-                </div>
-
-            </div>
-
+        <p class="ai-drawer-copy">Tell us what you need and your budget. This demo builds a suggested search using your choices; it does not call a live AI model.</p>
+        <div class="ai-field">
+            <label for="aiNeed">What are you looking for?</label>
+            <select id="aiNeed">
+                <option value="books">Textbooks</option>
+                <option value="electronics">Electronics</option>
+                <option value="lab">Lab Tools</option>
+                <option value="furniture">Furniture</option>
+            </select>
         </div>
-
-    </section>
-
-
-    <!-- =========================
-         HOW IT WORKS
-    ========================= -->
-
-    <section class="steps-section">
-
-        <div class="container">
-
-            <div class="section-header fade-up">
-
-                <h2 class="section-title">
-                    How It Works
-                </h2>
-
-                <p class="section-subtitle">
-                    Start trading with your campus
-                    community in three simple steps.
-                </p>
-
-            </div>
-
-
-            <div class="row g-4">
-
-                <!-- STEP 1 -->
-
-                <div class="col-md-4 fade-up">
-
-                    <div class="step-card">
-
-                        <div class="step-number">
-                            1
-                        </div>
-
-                        <h3>
-                            Find an Item
-                        </h3>
-
-                        <p>
-                            Browse available products
-                            and find something you need.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <!-- STEP 2 -->
-
-                <div class="col-md-4 fade-up">
-
-                    <div class="step-card">
-
-                        <div class="step-number">
-                            2
-                        </div>
-
-                        <h3>
-                            Connect
-                        </h3>
-
-                        <p>
-                            Connect with the student
-                            who listed the item.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <!-- STEP 3 -->
-
-                <div class="col-md-4 fade-up">
-
-                    <div class="step-card">
-
-                        <div class="step-number">
-                            3
-                        </div>
-
-                        <h3>
-                            Trade
-                        </h3>
-
-                        <p>
-                            Complete the exchange
-                            and give the item a new life.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
+        <div class="ai-field">
+            <label for="aiBudget">Your budget</label>
+            <select id="aiBudget">
+                <option value="under 200">Under ₹200</option>
+                <option value="under 500" selected>Under ₹500</option>
+                <option value="under 1000">Under ₹1,000</option>
+                <option value="flexible">Flexible budget</option>
+            </select>
         </div>
-
-    </section>
-
-
-    <!-- =========================
-         CTA
-    ========================= -->
-
-    <section class="cta-section">
-
-        <div class="container">
-
-            <div class="cta-card fade-up">
-
-                <div class="cta-content">
-
-                    <h2>
-                        Ready to start trading?
-                    </h2>
-
-                    <p>
-                        Join Campus Trade and discover
-                        affordable items from your
-                        student community.
-                    </p>
-
-
-                    <div class="cta-buttons">
-
-                        <!-- BROWSE -->
-
-                        <a
-                                th:href="@{/browse}"
-                                class="btn-cta">
-
-                            Browse Items
-
-                            <i class="bi bi-arrow-right"></i>
-
-                        </a>
-
-
-                        <!-- SELL LOGGED IN -->
-
-                        <a
-                                th:if="${session.currentUser != null}"
-                                th:href="@{/sell}"
-                                class="btn-cta-outline">
-
-                            <i class="bi bi-plus-circle"></i>
-                            Sell an Item
-
-                        </a>
-
-
-                        <!-- REGISTER GUEST -->
-
-                        <a
-                                th:if="${session.currentUser == null}"
-                                th:href="@{/register}"
-                                class="btn-cta-outline">
-
-                            <i class="bi bi-person-plus"></i>
-                            Join Now
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
+        <div class="ai-field">
+            <label for="aiCondition">Preferred condition</label>
+            <select id="aiCondition">
+                <option value="any">Any condition</option>
+                <option value="like new">Like new</option>
+                <option value="gently used">Gently Used</option>
+            </select>
         </div>
-
-    </section>
-
-</main>
-
-
-<!-- =========================
-     FOOTER
-========================= -->
-
-<footer class="site-footer">
-
-    <div class="container text-center">
-
-        <div class="footer-brand">
-
-            <span class="brand-icon">
-                <i class="bi bi-shop"></i>
-            </span>
-
-            Campus Trade
-
+        <button type="button" class="btn-hero-primary w-100" id="getAiRecommendation" style="border:0">
+            <i class="bi bi-stars"></i> Suggest a search
+        </button>
+        <div class="ai-recommendation" id="aiRecommendation" aria-live="polite"></div>
+        <button type="button" class="btn-hero-secondary w-100 mt-3" id="useAiSearch" style="display:none">
+            Use this search <i class="bi bi-arrow-up-right"></i>
+        </button>
+        <p class="ai-disclaimer">For production AI features, connect a secure backend endpoint. Do not put private API keys in this HTML file.</p>
+    </aside>
+    <button type="button" class="ai-fab" id="openAiFab"><i class="bi bi-stars me-1"></i> Campus AI</button>
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:1200">
+        <div id="aiToast" class="toast align-items-center" role="status" aria-live="polite" aria-atomic="true" data-bs-delay="2800">
+            <div class="d-flex"><div class="toast-body" id="aiToastMessage">Campus Trade update</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button></div>
         </div>
-
-
-        <p class="footer-description mx-auto">
-
-            A student-to-student marketplace designed
-            to make buying, selling and exchanging
-            useful items easier and more affordable.
-
-        </p>
-
-
-        <div class="footer-links">
-
-            <a th:href="@{/}">
-                Home
-            </a>
-
-            <a th:href="@{/browse}">
-                Browse Items
-            </a>
-
-            <a
-                    th:if="${session.currentUser != null}"
-                    th:href="@{/sell}">
-                Sell Item
-            </a>
-
-            <a th:href="@{/register}">
-                Register
-            </a>
-
-            <a th:href="@{/login}">
-                Login
-            </a>
-
-            <a th:href="@{/profile}">
-                Profile
-            </a>
-
-        </div>
-
-
-        <div class="copyright">
-
-            &copy; 2026 Campus Trade.
-            Built for students, by students.
-
-        </div>
-
     </div>
 
-</footer>
-
-
-<!-- =========================
+    <!-- =========================
      BOOTSTRAP JS
 ========================= -->
 
-<script
-        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
-</script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
 
 
-<!-- =========================
+    <!-- =========================
      CAMPUS TRADE JAVASCRIPT
 ========================= -->
 
-<script>
+    <script>
 
-    document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", function () {
 
-        /* =========================
-           SCROLL REVEAL
-        ========================= */
+            /* =========================
+               SCROLL REVEAL
+            ========================= */
 
-        const revealElements =
-            document.querySelectorAll(".fade-up");
-
-        if ("IntersectionObserver" in window) {
-
-            const revealObserver =
-                new IntersectionObserver(
-                    function (entries) {
-
-                        entries.forEach(function (entry) {
-
-                            if (entry.isIntersecting) {
-
-                                entry.target.classList.add("show");
-
-                                revealObserver.unobserve(
-                                    entry.target
-                                );
-                            }
-
-                        });
-
-                    },
-                    {
-                        threshold: 0.12
-                    }
-                );
-
-            revealElements.forEach(function (element) {
-                revealObserver.observe(element);
-            });
-
-        } else {
-
-            revealElements.forEach(function (element) {
-                element.classList.add("show");
-            });
-        }
-
-
-        /* =========================
-           STAGGER CARDS
-        ========================= */
-
-        const cardGroups = [
-            ".category-card",
-            ".feature-card",
-            ".step-card"
-        ];
-
-        cardGroups.forEach(function (selector) {
-
-            const cards =
-                document.querySelectorAll(selector);
-
-            cards.forEach(function (card, index) {
-
-                card.style.transitionDelay =
-                    (index * 70) + "ms";
-
-            });
-
-        });
-
-
-        /* =========================
-           COUNTERS
-        ========================= */
-
-        const counters =
-            document.querySelectorAll(".counter");
-
-        counters.forEach(function (counter) {
-
-            const target =
-                parseInt(
-                    counter.getAttribute("data-target")
-                ) || 0;
-
-            const suffix =
-                counter.getAttribute("data-suffix") || "";
-
-            let started = false;
-
-            function animateCounter() {
-
-                if (started) return;
-
-                started = true;
-
-                const duration = 1200;
-                const startTime = performance.now();
-
-                function updateCounter(currentTime) {
-
-                    const elapsed =
-                        currentTime - startTime;
-
-                    const progress =
-                        Math.min(
-                            elapsed / duration,
-                            1
-                        );
-
-                    const eased =
-                        1 -
-                        Math.pow(
-                            1 - progress,
-                            3
-                        );
-
-                    const currentValue =
-                        Math.floor(
-                            eased * target
-                        );
-
-                    counter.textContent =
-                        currentValue + suffix;
-
-                    if (progress < 1) {
-
-                        requestAnimationFrame(
-                            updateCounter
-                        );
-
-                    } else {
-
-                        counter.textContent =
-                            target + suffix;
-                    }
-                }
-
-                requestAnimationFrame(
-                    updateCounter
-                );
-            }
-
+            const revealElements =
+                document.querySelectorAll(".fade-up");
 
             if ("IntersectionObserver" in window) {
 
-                const counterObserver =
+                const revealObserver =
                     new IntersectionObserver(
                         function (entries) {
 
@@ -2940,9 +2983,9 @@
 
                                 if (entry.isIntersecting) {
 
-                                    animateCounter();
+                                    entry.target.classList.add("show");
 
-                                    counterObserver.unobserve(
+                                    revealObserver.unobserve(
                                         entry.target
                                     );
                                 }
@@ -2951,107 +2994,498 @@
 
                         },
                         {
-                            threshold: 0.5
+                            threshold: 0.12
                         }
                     );
 
-                counterObserver.observe(counter);
+                revealElements.forEach(function (element) {
+                    revealObserver.observe(element);
+                });
 
             } else {
 
-                animateCounter();
-
+                revealElements.forEach(function (element) {
+                    element.classList.add("show");
+                });
             }
 
-        });
+
+            /* =========================
+               STAGGER CARDS
+            ========================= */
+
+            const cardGroups = [
+                ".category-card",
+                ".feature-card",
+                ".step-card"
+            ];
+
+            cardGroups.forEach(function (selector) {
+
+                const cards =
+                    document.querySelectorAll(selector);
+
+                cards.forEach(function (card, index) {
+
+                    card.style.transitionDelay =
+                        (index * 70) + "ms";
+
+                });
+
+            });
 
 
-        /* =========================
-           BUTTON PRESS EFFECT
-        ========================= */
+            /* =========================
+               COUNTERS
+            ========================= */
 
-        const buttons =
-            document.querySelectorAll(
-                ".btn-hero-primary, " +
-                ".btn-hero-secondary, " +
-                ".btn-cta, " +
-                ".btn-cta-outline, " +
-                ".btn-sell-nav"
-            );
+            const counters =
+                document.querySelectorAll(".counter");
 
-        buttons.forEach(function (button) {
+            counters.forEach(function (counter) {
 
-            button.addEventListener(
-                "mousedown",
-                function () {
+                const target =
+                    parseInt(
+                        counter.getAttribute("data-target")
+                    ) || 0;
 
-                    button.style.transform =
-                        "scale(0.97)";
+                const suffix =
+                    counter.getAttribute("data-suffix") || "";
 
-                }
-            );
+                let started = false;
 
-            button.addEventListener(
-                "mouseup",
-                function () {
+                function animateCounter() {
 
-                    button.style.transform = "";
+                    if (started) return;
 
-                }
-            );
+                    started = true;
 
-            button.addEventListener(
-                "mouseleave",
-                function () {
+                    const duration = 1200;
+                    const startTime = performance.now();
 
-                    button.style.transform = "";
+                    function updateCounter(currentTime) {
 
-                }
-            );
+                        const elapsed =
+                            currentTime - startTime;
 
-        });
-
-
-        /* =========================
-           PAGE LOADER
-        ========================= */
-
-        const loader =
-            document.querySelector(".page-loader");
-
-        window.addEventListener(
-            "load",
-            function () {
-
-                if (loader) {
-
-                    setTimeout(
-                        function () {
-
-                            loader.style.opacity = "0";
-
-                            setTimeout(
-                                function () {
-
-                                    loader.style.display =
-                                        "none";
-
-                                },
-                                400
+                        const progress =
+                            Math.min(
+                                elapsed / duration,
+                                1
                             );
 
-                        },
-                        300
+                        const eased =
+                            1 -
+                            Math.pow(
+                                1 - progress,
+                                3
+                            );
+
+                        const currentValue =
+                            Math.floor(
+                                eased * target
+                            );
+
+                        counter.textContent =
+                            currentValue + suffix;
+
+                        if (progress < 1) {
+
+                            requestAnimationFrame(
+                                updateCounter
+                            );
+
+                        } else {
+
+                            counter.textContent =
+                                target + suffix;
+                        }
+                    }
+
+                    requestAnimationFrame(
+                        updateCounter
                     );
+                }
+
+
+                if ("IntersectionObserver" in window) {
+
+                    const counterObserver =
+                        new IntersectionObserver(
+                            function (entries) {
+
+                                entries.forEach(function (entry) {
+
+                                    if (entry.isIntersecting) {
+
+                                        animateCounter();
+
+                                        counterObserver.unobserve(
+                                            entry.target
+                                        );
+                                    }
+
+                                });
+
+                            },
+                            {
+                                threshold: 0.5
+                            }
+                        );
+
+                    counterObserver.observe(counter);
+
+                } else {
+
+                    animateCounter();
 
                 }
 
+            });
+
+
+            /* =========================
+               BUTTON PRESS EFFECT
+            ========================= */
+
+            const buttons =
+                document.querySelectorAll(
+                    ".btn-hero-primary, " +
+                    ".btn-hero-secondary, " +
+                    ".btn-cta, " +
+                    ".btn-cta-outline, " +
+                    ".btn-sell-nav"
+                );
+
+            buttons.forEach(function (button) {
+
+                button.addEventListener(
+                    "mousedown",
+                    function () {
+
+                        button.style.transform =
+                            "scale(0.97)";
+
+                    }
+                );
+
+                button.addEventListener(
+                    "mouseup",
+                    function () {
+
+                        button.style.transform = "";
+
+                    }
+                );
+
+                button.addEventListener(
+                    "mouseleave",
+                    function () {
+
+                        button.style.transform = "";
+
+                    }
+                );
+
+            });
+
+
+            /* =========================
+               AI-NATIVE SEARCH + ASSISTANT
+            ========================= */
+            const searchForm = document.querySelector(".hero-search");
+            const searchInput = searchForm ? searchForm.querySelector('input[name="search"]') : null;
+            const visualInput = document.getElementById("visualSearchInput");
+            const visualButton = document.getElementById("visualSearchButton");
+            const visualPreview = document.getElementById("visualSearchPreview");
+            const visualImage = document.getElementById("visualSearchImage");
+            const visualName = document.getElementById("visualSearchName");
+            const visualMessage = document.getElementById("visualSearchMessage");
+            let selectedImageUrl = "";
+            const searchAutocomplete = document.getElementById("searchAutocomplete");
+            const recentSearchesWrap = document.getElementById("recentSearchesWrap");
+            const recentSearches = document.getElementById("recentSearches");
+            const SEARCH_HISTORY_KEY = "ct_recent_searches";
+            const campusSuggestions = [
+                "Engineering Textbooks", "Arduino Kits", "Lab Coats", "DBMS Notes",
+                "Scientific Calculator", "Mechanical Drawing Tools", "Project Electronics",
+                "Used Laptop", "Sports Equipment", "College Furniture", "Chemistry Lab Tools",
+                "Second Year Textbooks", "Breadboard and Jumper Wires"
+            ];
+
+            function getRecentSearches() {
+                try {
+                    const value = JSON.parse(localStorage.getItem(SEARCH_HISTORY_KEY) || "[]");
+                    return Array.isArray(value) ? value.filter(function (item) { return typeof item === "string" && item.trim(); }).slice(0, 5) : [];
+                } catch (error) { return []; }
             }
-        );
+            function renderRecentSearches() {
+                if (!recentSearches || !recentSearchesWrap) return;
+                const items = getRecentSearches();
+                recentSearches.innerHTML = "";
+                recentSearchesWrap.hidden = items.length === 0;
+                items.forEach(function (query) {
+                    const button = document.createElement("button");
+                    button.type = "button"; button.className = "recent-search-pill"; button.textContent = query;
+                    button.addEventListener("click", function () {
+                        if (searchInput) { searchInput.value = query; saveSearchQuery(query); showAiToast('Searching for “' + query + '”…'); searchForm.requestSubmit(); }
+                    });
+                    recentSearches.appendChild(button);
+                });
+            }
+            function saveSearchQuery(query) {
+                const clean = String(query || "").trim();
+                if (!clean) return;
+                const updated = [clean].concat(getRecentSearches().filter(function (item) { return item.toLowerCase() !== clean.toLowerCase(); })).slice(0, 5);
+                try { localStorage.setItem(SEARCH_HISTORY_KEY, JSON.stringify(updated)); } catch (error) { /* Storage may be unavailable in private browsing. */ }
+                renderRecentSearches();
+            }
+            function hideAutocomplete() { if (searchAutocomplete) searchAutocomplete.hidden = true; }
+            function renderAutocomplete(query) {
+                if (!searchAutocomplete) return;
+                const term = query.trim().toLowerCase();
+                if (term.length < 2) { hideAutocomplete(); return; }
+                const matches = campusSuggestions.filter(function (item) { return item.toLowerCase().includes(term); }).slice(0, 6);
+                searchAutocomplete.innerHTML = "";
+                matches.forEach(function (suggestion) {
+                    const button = document.createElement("button");
+                    button.type = "button"; button.className = "autocomplete-option"; button.setAttribute("role", "option");
+                    const icon = document.createElement("i"); icon.className = "bi bi-search";
+                    const label = document.createElement("span"); label.textContent = suggestion;
+                    button.appendChild(icon); button.appendChild(label);
+                    button.addEventListener("click", function () {
+                        searchInput.value = suggestion; saveSearchQuery(suggestion); hideAutocomplete();
+                        showAiToast('Searching for “' + suggestion + '”…');
+                        window.setTimeout(function () { searchForm.requestSubmit(); }, 180);
+                    });
+                    searchAutocomplete.appendChild(button);
+                });
+                searchAutocomplete.hidden = matches.length === 0;
+            }
+            if (searchInput) {
+                searchInput.addEventListener("input", function () { renderAutocomplete(searchInput.value); });
+                searchInput.addEventListener("focus", function () { renderAutocomplete(searchInput.value); });
+                searchInput.addEventListener("keydown", function (event) { if (event.key === "Escape") hideAutocomplete(); });
+            }
+            if (searchForm) {
+                searchForm.addEventListener("submit", function () {
+                    if (searchInput) saveSearchQuery(searchInput.value);
+                    hideAutocomplete();
+                });
+            }
+            document.addEventListener("click", function (event) {
+                if (searchAutocomplete && !searchAutocomplete.contains(event.target) && event.target !== searchInput) hideAutocomplete();
+            });
+            renderRecentSearches();
 
-    });
+            function showAiToast(message) {
+                const toastElement = document.getElementById("aiToast");
+                const toastMessage = document.getElementById("aiToastMessage");
+                if (!toastElement || !toastMessage) return;
+                toastMessage.textContent = message;
+                if (window.bootstrap && window.bootstrap.Toast) {
+                    window.bootstrap.Toast.getOrCreateInstance(toastElement, { delay: 2800 }).show();
+                } else {
+                    toastElement.classList.add("show");
+                }
+            }
 
-</script>
+            function chooseVisualImage(file) {
+                if (!file) return;
+                if (!file.type || !file.type.startsWith("image/")) {
+                    showAiToast("Please choose an image file.");
+                    return;
+                }
+                if (file.size > 8 * 1024 * 1024) {
+                    showAiToast("Please choose an image smaller than 8 MB.");
+                    return;
+                }
+                if (selectedImageUrl) URL.revokeObjectURL(selectedImageUrl);
+                selectedImageUrl = URL.createObjectURL(file);
+                visualImage.src = selectedImageUrl;
+                visualName.textContent = file.name;
+                visualMessage.textContent = "Image preview ready. Live visual matching needs a connected AI service.";
+                visualPreview.classList.add("visible");
+                showAiToast("Image selected. Preview ready.");
+            }
+
+            if (visualButton && visualInput) {
+                visualButton.addEventListener("click", function () { visualInput.click(); });
+                visualInput.addEventListener("change", function () {
+                    chooseVisualImage(visualInput.files && visualInput.files[0]);
+                });
+            }
+            const visualBentoButton = document.getElementById("visualSearchBento");
+            if (visualBentoButton && visualInput) {
+                visualBentoButton.addEventListener("click", function (event) { event.stopPropagation(); visualInput.click(); });
+            }
+            const visualDropZone = document.getElementById("visualDropZone");
+            if (visualDropZone && visualInput) {
+                visualDropZone.addEventListener("click", function (event) { if (event.target !== visualBentoButton && !visualBentoButton.contains(event.target)) visualInput.click(); });
+                visualDropZone.addEventListener("keydown", function (event) { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); visualInput.click(); } });
+                ["dragenter", "dragover"].forEach(function (eventName) {
+                    visualDropZone.addEventListener(eventName, function (event) { event.preventDefault(); event.stopPropagation(); visualDropZone.classList.add("drag-active"); });
+                });
+                ["dragleave", "drop"].forEach(function (eventName) {
+                    visualDropZone.addEventListener(eventName, function (event) { event.preventDefault(); event.stopPropagation(); visualDropZone.classList.remove("drag-active"); });
+                });
+                visualDropZone.addEventListener("drop", function (event) {
+                    const file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+                    if (file) chooseVisualImage(file);
+                });
+            }
+            const clearVisualSearch = document.getElementById("clearVisualSearch");
+            if (clearVisualSearch) {
+                clearVisualSearch.addEventListener("click", function () {
+                    if (selectedImageUrl) URL.revokeObjectURL(selectedImageUrl);
+                    selectedImageUrl = "";
+                    visualInput.value = "";
+                    visualPreview.classList.remove("visible");
+                });
+            }
+            if (searchForm) {
+                ["dragenter", "dragover"].forEach(function (eventName) {
+                    searchForm.addEventListener(eventName, function (event) {
+                        event.preventDefault();
+                        searchForm.style.borderColor = "#06B6D4";
+                        searchForm.style.boxShadow = "0 0 0 4px rgba(6,182,212,.10)";
+                    });
+                });
+                ["dragleave", "drop"].forEach(function (eventName) {
+                    searchForm.addEventListener(eventName, function (event) {
+                        event.preventDefault();
+                        searchForm.style.borderColor = "";
+                        searchForm.style.boxShadow = "";
+                    });
+                });
+                searchForm.addEventListener("drop", function (event) {
+                    const file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+                    if (file) chooseVisualImage(file);
+                });
+            }
+
+            document.querySelectorAll("[data-search-prompt]").forEach(function (button) {
+                button.addEventListener("click", function () {
+                    if (searchInput) {
+                        searchInput.value = button.getAttribute("data-search-prompt") || "";
+                        saveSearchQuery(searchInput.value);
+                        showAiToast('Searching for “' + searchInput.value + '”…');
+                        window.setTimeout(function () { searchForm.requestSubmit(); }, 180);
+                    }
+                });
+            });
+
+            const aiDrawer = document.getElementById("aiDrawer");
+            const aiDrawerOverlay = document.getElementById("aiDrawerOverlay");
+            const openAiButtons = [
+                document.getElementById("openAiFab"),
+                document.getElementById("openAiFromHero"),
+                document.getElementById("openAiFromBento"),
+                document.getElementById("openAiFromNavGuest"),
+                document.getElementById("openAiFromNavUser")
+            ].filter(Boolean);
+            function openAiDrawer() {
+                if (!aiDrawer || !aiDrawerOverlay) return;
+                aiDrawer.classList.add("open");
+                aiDrawerOverlay.classList.add("open");
+                document.body.style.overflow = "hidden";
+            }
+            function closeAiDrawer() {
+                if (!aiDrawer || !aiDrawerOverlay) return;
+                aiDrawer.classList.remove("open");
+                aiDrawerOverlay.classList.remove("open");
+                document.body.style.overflow = "";
+            }
+            openAiButtons.forEach(function (button) {
+                button.addEventListener("click", openAiDrawer);
+            });
+            const closeAiButton = document.getElementById("closeAiDrawer");
+            if (closeAiButton) closeAiButton.addEventListener("click", closeAiDrawer);
+            if (aiDrawerOverlay) aiDrawerOverlay.addEventListener("click", closeAiDrawer);
+
+            const categoryTerms = {
+                books: "textbooks",
+                electronics: "electronics",
+                lab: "lab tools",
+                furniture: "furniture"
+            };
+            let suggestedAiSearch = "";
+            const recommendButton = document.getElementById("getAiRecommendation");
+            const recommendationBox = document.getElementById("aiRecommendation");
+            const useAiSearchButton = document.getElementById("useAiSearch");
+            if (recommendButton && recommendationBox && useAiSearchButton) {
+                recommendButton.addEventListener("click", function () {
+                    const need = document.getElementById("aiNeed").value;
+                    const budget = document.getElementById("aiBudget").value;
+                    const condition = document.getElementById("aiCondition").value;
+                    const categoryLabel = {
+                        books: "textbooks",
+                        electronics: "electronics",
+                        lab: "lab tools",
+                        furniture: "furniture"
+                    }[need] || "campus items";
+                    const budgetLabel = budget === "flexible" ? "flexible budget" : budget.replace("under ", "under ₹");
+                    suggestedAiSearch = (categoryTerms[need] || "items") + (budget === "flexible" ? "" : " " + budgetLabel) + (condition === "any" ? "" : " " + condition);
+                    recommendationBox.textContent = "Suggested plan: search for " + categoryLabel + " with " + budgetLabel +
+                        (condition === "any" ? "" : " and a preference for " + condition) +
+                        ". These are search suggestions only; price and condition depend on the actual listings.";
+                    recommendationBox.classList.add("show");
+                    useAiSearchButton.style.display = "inline-flex";
+                    showAiToast("Smart Match filters applied to your suggested search.");
+                });
+                useAiSearchButton.addEventListener("click", function () {
+                    saveSearchQuery(suggestedAiSearch);
+                    showAiToast("Opening matching campus listings…");
+                    const query = new URLSearchParams({ search: suggestedAiSearch });
+                    window.location.href = "/browse?" + query.toString();
+                });
+            }
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") closeAiDrawer();
+            });
+
+            /* =========================
+               PAGE LOADER
+            ========================= */
+
+            const loader =
+                document.querySelector(".page-loader");
+
+            window.addEventListener(
+                "load",
+                function () {
+
+                    if (loader) {
+
+                        setTimeout(
+                            function () {
+
+                                loader.style.opacity = "0";
+
+                                setTimeout(
+                                    function () {
+
+                                        loader.style.display =
+                                            "none";
+
+                                    },
+                                    400
+                                );
+
+                            },
+                            300
+                        );
+
+                    }
+
+                }
+            );
+
+        });
+
+    </script>
 
 </body>
+
 </html>
