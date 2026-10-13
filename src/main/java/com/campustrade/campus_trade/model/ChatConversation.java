@@ -1,7 +1,9 @@
+
 package com.campustrade.campus_trade.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 
 @Entity
 @Table(
@@ -12,6 +14,9 @@ import java.time.LocalDateTime;
     }
 )
 public class ChatConversation {
+
+    private static final ZoneId INDIA_ZONE =
+            ZoneId.of("Asia/Kolkata");
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -37,13 +42,15 @@ public class ChatConversation {
     public ChatConversation(User userOne, User userTwo) {
         this.userOne = userOne;
         this.userTwo = userTwo;
-        this.createdAt = LocalDateTime.now();
-        this.updatedAt = this.createdAt;
+
+        LocalDateTime now = LocalDateTime.now(INDIA_ZONE);
+        this.createdAt = now;
+        this.updatedAt = now;
     }
 
     @PrePersist
     protected void onCreate() {
-        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = LocalDateTime.now(INDIA_ZONE);
 
         if (createdAt == null) {
             createdAt = now;
